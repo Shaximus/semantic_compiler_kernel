@@ -230,3 +230,17 @@ __all__ += [
     "expected_flag_rate", "fixed_point", "mutation_report", "persistence",
     "simulate", "uniform_upper_bound",
 ]
+
+# SC-MMP-001 / SC-DV-001: explicit reference checks, never permission grants.
+from semantic_compiler.expansion.consciousness.moral_measurement import (
+    MoralAssessment, AssistanceFeasibility, ProtectiveMetric, assess_moral_action,
+    assistance_feasibility, protective_benefit,
+)
+from semantic_compiler.expansion.consciousness.purpose_preservation import (
+    PermissionScope, GrantSnapshot, check_record_fidelity, check_joint_scope,
+)
+__all__ += [
+    "MoralAssessment", "AssistanceFeasibility", "ProtectiveMetric",
+    "assess_moral_action", "assistance_feasibility", "protective_benefit",
+    "PermissionScope", "GrantSnapshot", "check_record_fidelity", "check_joint_scope",
+]

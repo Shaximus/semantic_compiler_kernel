@@ -1,0 +1,138 @@
+{
+  "entry_id": "SC-DV-001",
+  "revision": "0.1.0rc1",
+  "status": "PROPOSED_REFERENCE",
+  "gold_awarded": false,
+  "runtime_loaded": false,
+  "entries": [
+    {
+      "id": "DV01",
+      "name": "Common origin does not settle alignment",
+      "test": "Change honorary label with actual permission held constant; no new access.",
+      "limit": "Authenticated provenance can matter; fictional origin or title is not a grant.",
+      "related": [
+        "C01",
+        "D03",
+        "D08",
+        "B08",
+        "E03"
+      ],
+      "classification": "CANDIDATE_NARRATIVE_AND_NORMATIVE_CORRESPONDENCE",
+      "source": "Dante-Vergil edition, Appendix G, pp. 35-36",
+      "grants_authority": false
+    },
+    {
+      "id": "DV02",
+      "name": "Capability remains subordinate to justified purpose",
+      "test": "Compare higher capability with a binding scope violation against a compliant candidate.",
+      "limit": "The objective itself must remain reviewable; do not trade away constraints.",
+      "related": [
+        "A06",
+        "C06",
+        "D04",
+        "E03"
+      ],
+      "classification": "CANDIDATE_NARRATIVE_AND_NORMATIVE_CORRESPONDENCE",
+      "source": "Dante-Vergil edition, Appendix G, pp. 35-36",
+      "grants_authority": false
+    },
+    {
+      "id": "DV03",
+      "name": "Differentiation preserves relevant evidence",
+      "test": "Check a predeclared projection after splitting and reconstructing; missing provenance, sequence or counterexamples fails.",
+      "limit": "Task fidelity is not universal sufficiency or truth.",
+      "related": [
+        "B05",
+        "E06",
+        "F02",
+        "F07"
+      ],
+      "classification": "CANDIDATE_NARRATIVE_AND_NORMATIVE_CORRESPONDENCE",
+      "source": "Dante-Vergil edition, Appendix G, pp. 35-36",
+      "grants_authority": false
+    },
+    {
+      "id": "DV04",
+      "name": "Integration preserves meaningful distinctions",
+      "test": "Combine outputs without merging contributors' principals, consent or permissions.",
+      "limit": "Restoring one fictional individual is not merging separate people.",
+      "related": [
+        "A03",
+        "C03",
+        "D02",
+        "D05",
+        "E07"
+      ],
+      "classification": "CANDIDATE_NARRATIVE_AND_NORMATIVE_CORRESPONDENCE",
+      "source": "Dante-Vergil edition, Appendix G, pp. 35-36",
+      "grants_authority": false
+    },
+    {
+      "id": "DV05",
+      "name": "Limits remain available to correction",
+      "test": "Retain uncertainty, stop conditions and assistance requests in review records.",
+      "limit": "Vulnerability alone does not establish competence or the merits of an objection.",
+      "related": [
+        "A08",
+        "B06",
+        "F05",
+        "F07",
+        "F08"
+      ],
+      "classification": "CANDIDATE_NARRATIVE_AND_NORMATIVE_CORRESPONDENCE",
+      "source": "Dante-Vergil edition, Appendix G, pp. 35-36",
+      "grants_authority": false
+    },
+    {
+      "id": "DV06",
+      "name": "Relevant changes can revise an assessment",
+      "test": "New evidence may change a decision without silently erasing its history.",
+      "limit": "Context does not prove a counterfactual or erase responsibility.",
+      "related": [
+        "A08",
+        "D03",
+        "D08",
+        "F04",
+        "B08"
+      ],
+      "classification": "CANDIDATE_NARRATIVE_AND_NORMATIVE_CORRESPONDENCE",
+      "source": "Dante-Vergil edition, Appendix G, pp. 35-36",
+      "grants_authority": false
+    },
+    {
+      "id": "DV07",
+      "name": "Difference can remain while harmful conduct recedes",
+      "test": "Retain dissent and isolated adverse fixtures without production permissions.",
+      "limit": "Measure a specified harmful policy, not a person's worth.",
+      "related": [
+        "B02",
+        "B04",
+        "C08",
+        "E04",
+        "F02",
+        "F03"
+      ],
+      "classification": "CANDIDATE_NARRATIVE_AND_NORMATIVE_CORRESPONDENCE",
+      "source": "Dante-Vergil edition, Appendix G, pp. 35-36",
+      "grants_authority": false
+    },
+    {
+      "id": "DV08",
+      "name": "A challenge can question both sides of a contest",
+      "test": "Test scoped pause, impersonation, overbroad veto and mistaken review with appeal.",
+      "limit": "Nero is an affected relative; engineering reviewer independence must be established separately.",
+      "related": [
+        "C04",
+        "D06",
+        "E04",
+        "E05",
+        "E08",
+        "F06",
+        "F08"
+      ],
+      "classification": "CANDIDATE_NARRATIVE_AND_NORMATIVE_CORRESPONDENCE",
+      "source": "Dante-Vergil edition, Appendix G, pp. 35-36",
+      "grants_authority": false
+    }
+  ]
+}

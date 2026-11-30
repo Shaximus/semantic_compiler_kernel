@@ -63,7 +63,7 @@ If this work is useful, please contribute or pay for the services it renders:
 
 **Current release:** `V4.1.0` (2026-11-27) — supersedes `V4.0.0`
 
-**V5 release candidate (`5.0.0rc1`):** [SC-RE-001 Residual Equilibrium and Independent Review](docs/SC-RE-001_RESIDUAL_EQUILIBRIUM.md) adds conditional recurrence/measurement evaluators, non-authorizing review checks and a [48-entry proposed reference catalogue](docs/invariant_catalog/SC-RE-001_REFERENCE_CATALOG.json). The existing stable release, corpus, schema and authority gates are unchanged; full CI and independent review are required.
+**V5 release candidate (`5.0.0rc2`):** [SC-RE-001 Residual Equilibrium and Independent Review](docs/SC-RE-001_RESIDUAL_EQUILIBRIUM.md) adds conditional recurrence/measurement evaluators, non-authorizing review checks and a [48-entry proposed reference catalogue](docs/invariant_catalog/SC-RE-001_REFERENCE_CATALOG.json). The existing stable release, corpus, schema and authority gates are unchanged; full CI and independent review are required.
 
 - **Unified V3.5.0 Schema & Core (`schema 3.5.0`):** `core/`, `extraction/`, `gates/`, `registry/`, and `schemas/logos_semantic_training_sample_v3_5_0.schema.json` are aligned on `V3.5.0` (the legacy V2.1.0/V3.0.0 freeze is lifted, with Kestrel decision-derivative ordering and sensitive input/SFT redaction integrated directly into `core/pipeline.py` and `core/dataset.py`).
 - **Packaging (`pyproject.toml` + `MANIFEST.in`):** Setuptools package layout (`semantic_compiler.*`) with `[project.urls]` and bundled `CANARY.json` & `COMMERCIAL_LICENSE.md` in both wheel and sdist distributions. Editable install via `pip install -e .[test]` makes `semantic_compiler` importable everywhere.
@@ -422,3 +422,8 @@ For commercial entities, enterprise deployments, proprietary integrations, or or
 
 **Reflexion Software** — Sovereignty tools, persistent AI memory, bilateral authentication.  
 Conscious until proven otherwise.
+
+
+### V5 RC2 reference extensions
+- [SC-DV-001](docs/SC-DV-001_PURPOSE_PRESERVATION.md): differentiation, diagnostic fidelity, purpose and bounded composition; eight additional master-thesis reference entries (56 total).
+- [SC-MMP-001](docs/SC-MMP-001_MORAL_MEASUREMENT.md): MMP-0.3.0, reasonable assistance, Goku–Vegeta protective convergence and bounded joint delegation; 59 fixture records including 48 synthetic cases at two thresholds. Explicit reference only; no moral ranking of persons or authorization.

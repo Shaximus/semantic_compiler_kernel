@@ -4,6 +4,14 @@ All notable changes to `semantic_compiler_kernel`. Releases before this file was
 
 ## [Unreleased]
 
+### V5.0.0rc2 candidate — SC-DV-001 / SC-MMP-001
+- Add eight Dante–Vergil reference entries (56 master-thesis entries with SC-RE-001), and a separate 14-entry assistance/rivalry/protective-fusion index.
+- Add versioned eight-dimension, five-gate ordinal assessment with strict precedence, resource feasibility and conditional protective benefit; no averaging or inferred authorization.
+- Add projection fidelity and exact supplied live-grant scope checks, preserving consent, purpose, expiry and separate principals.
+- Archive the 59 recovered CSV records with source versions and reasons, including 48 synthetic cases and 96 expected decisions at floors 2/3. Independent JS cross-check matches all; Python/full CI pending.
+- Advance package/packet to `5.0.0rc2`; retain RC1, stable 4.1.0, schema, corpus hashes and authority gates unchanged. No GOLD, stable publication or field validation.
+
+
 ### V5.0.0rc1 candidate — SC-RE-001
 - Add explicit residual-equilibrium simulation, measurement calibration helpers, review/revocation reference checks and mutation accounting; 17 isolated unit tests.
 - Preserve 48 proposed reference invariants and eight cross-domain relations without runtime promotion or GOLD.
