@@ -216,3 +216,17 @@ __all__ = [
     "evaluate_spirit_bomb_reflection",
     "evaluate_sustainable_output",
 ]
+
+# SC-RE-001 (explicit, non-executing reference evaluators)
+from semantic_compiler.expansion.consciousness.residual_equilibrium import (
+    ControlInput, ConfusionCounts, ReviewInput, assess_review, assess_revocation,
+    driven_state, estimate_prevalence, expected_flag_rate, fixed_point,
+    mutation_report, persistence, simulate, uniform_upper_bound,
+)
+
+__all__ += [
+    "ControlInput", "ConfusionCounts", "ReviewInput", "assess_review",
+    "assess_revocation", "driven_state", "estimate_prevalence",
+    "expected_flag_rate", "fixed_point", "mutation_report", "persistence",
+    "simulate", "uniform_upper_bound",
+]

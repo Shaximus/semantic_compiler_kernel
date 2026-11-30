@@ -1,0 +1,588 @@
+{
+  "entry_id": "SC-RE-001",
+  "revision": "1.0.0rc1",
+  "status": "PROPOSED_REFERENCE",
+  "source": "From Equilibrium to the Moral Compass, revised continuation, addendum pp. 19–25; paraphrased reference catalogue",
+  "runtime_loaded": false,
+  "gold_awarded": false,
+  "empirically_validated": false,
+  "entries": [
+    {
+      "id": "A01",
+      "domain": "theology",
+      "classification": "NORMATIVE_TEXTUAL",
+      "name": "Love is included",
+      "example": "Seven capital vices plus Love/Jesus = eight in the author's model",
+      "preserved": "The eighth entry is included in the count",
+      "limit": "The vices are not seven divine persons; interpretation, not doctrine.",
+      "grants_authority": false
+    },
+    {
+      "id": "A02",
+      "domain": "theology",
+      "classification": "NORMATIVE_TEXTUAL",
+      "name": "Nonretaliation",
+      "example": "Romans 12:17–21",
+      "preserved": "Refusal of wrong need not reproduce it",
+      "limit": "Protective boundaries are distinct from vengeance.",
+      "grants_authority": false
+    },
+    {
+      "id": "A03",
+      "domain": "theology",
+      "classification": "NORMATIVE_TEXTUAL",
+      "name": "Differentiated unity",
+      "example": "Romans 12:4–8",
+      "preserved": "Distinct gifts contribute to one body",
+      "limit": "Coordination does not establish ownership.",
+      "grants_authority": false
+    },
+    {
+      "id": "A04",
+      "domain": "theology",
+      "classification": "NORMATIVE_TEXTUAL",
+      "name": "Reciprocal judgment",
+      "example": "Matthew 7:1–5",
+      "preserved": "The judge is also answerable to the standard",
+      "limit": "Apply the same standard to allies, opponents and oneself.",
+      "grants_authority": false
+    },
+    {
+      "id": "A05",
+      "domain": "theology",
+      "classification": "NORMATIVE_TEXTUAL",
+      "name": "Test and retain",
+      "example": "1 Thessalonians 5:19–22",
+      "preserved": "Examine claims and keep useful findings",
+      "limit": "Reject unsupported conduct without discarding every observation.",
+      "grants_authority": false
+    },
+    {
+      "id": "A06",
+      "domain": "theology",
+      "classification": "NORMATIVE_TEXTUAL",
+      "name": "Wisdom in conduct",
+      "example": "James 3:13–18",
+      "preserved": "Humility, mercy and peace can be assessed in conduct",
+      "limit": "Evaluate behavior rather than asserted status.",
+      "grants_authority": false
+    },
+    {
+      "id": "A07",
+      "domain": "theology",
+      "classification": "NORMATIVE_TEXTUAL",
+      "name": "Forgiveness differs from access",
+      "example": "Eternal Choice distinction",
+      "preserved": "Forgiveness, trust, reconciliation and access are separate",
+      "limit": "An apology does not restore permissions automatically.",
+      "grants_authority": false
+    },
+    {
+      "id": "A08",
+      "domain": "theology",
+      "classification": "NORMATIVE_TEXTUAL",
+      "name": "Intention differs from outcome",
+      "example": "Rescue ethics",
+      "preserved": "Intent, means, evidence and effects can differ",
+      "limit": "A failed rescue does not itself establish malicious intent.",
+      "grants_authority": false
+    },
+    {
+      "id": "B01",
+      "domain": "mathematics_and_information",
+      "classification": "CONDITIONAL_MATHEMATICS_OR_MEASUREMENT",
+      "name": "Closed decay",
+      "example": "d(n+1)=q*d(n), 0<=q<1",
+      "preserved": "Under zero disturbance, the state converges to zero",
+      "limit": "Exact only for the stipulated recurrence.",
+      "grants_authority": false
+    },
+    {
+      "id": "B02",
+      "domain": "mathematics_and_information",
+      "classification": "CONDITIONAL_MATHEMATICS_OR_MEASUREMENT",
+      "name": "Driven fixed point",
+      "example": "d(n+1)=q*d(n)+epsilon",
+      "preserved": "Constant q<1 yields epsilon/(1-q)",
+      "limit": "Fit actual dynamics before applying to observations.",
+      "grants_authority": false
+    },
+    {
+      "id": "B03",
+      "domain": "mathematics_and_information",
+      "classification": "CONDITIONAL_MATHEMATICS_OR_MEASUREMENT",
+      "name": "Uniform disturbance bound",
+      "example": "q(n)<=q_max<1 and epsilon(n)<=epsilon_max",
+      "preserved": "Comparison bounds the state",
+      "limit": "Requires the uniform assumptions at each step.",
+      "grants_authority": false
+    },
+    {
+      "id": "B04",
+      "domain": "mathematics_and_information",
+      "classification": "CONDITIONAL_MATHEMATICS_OR_MEASUREMENT",
+      "name": "Feedback dependence",
+      "example": "q=1-alpha*C*E",
+      "preserved": "Coverage and enforcement are distinct contributors",
+      "limit": "Illustrative coupling; controlled ablation can challenge it.",
+      "grants_authority": false
+    },
+    {
+      "id": "B05",
+      "domain": "mathematics_and_information",
+      "classification": "CONDITIONAL_MATHEMATICS_OR_MEASUREMENT",
+      "name": "Data-processing inequality",
+      "example": "Y→X→Z, I(Y;Z)<=I(Y;X)",
+      "preserved": "Processing cannot increase mutual information under the stated Markov chain",
+      "limit": "Task sufficiency is not automatic.",
+      "grants_authority": false
+    },
+    {
+      "id": "B06",
+      "domain": "mathematics_and_information",
+      "classification": "CONDITIONAL_MATHEMATICS_OR_MEASUREMENT",
+      "name": "Measurement differs from state",
+      "example": "Sensitivity and specificity against independently labeled cases",
+      "preserved": "Alerts and true events are different quantities",
+      "limit": "Zero alerts do not establish absence.",
+      "grants_authority": false
+    },
+    {
+      "id": "B07",
+      "domain": "mathematics_and_information",
+      "classification": "CONDITIONAL_MATHEMATICS_OR_MEASUREMENT",
+      "name": "Recurrence differs from learning",
+      "example": "Finite deterministic states eventually recur",
+      "preserved": "Changing the path requires changed state, rule or inputs",
+      "limit": "A recurring state alone is not learning.",
+      "grants_authority": false
+    },
+    {
+      "id": "B08",
+      "domain": "mathematics_and_information",
+      "classification": "CONDITIONAL_MATHEMATICS_OR_MEASUREMENT",
+      "name": "Correspondence differs from identity",
+      "example": "Two eight-node graphs with different edges",
+      "preserved": "A count does not establish a relation-preserving bijection",
+      "limit": "Specify the relations and check the mapping.",
+      "grants_authority": false
+    },
+    {
+      "id": "C01",
+      "domain": "gaming",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Ability differs from allegiance",
+      "example": "Mega Man acquires a boss's weapon",
+      "preserved": "Capabilities can be repurposed without allegiance transfer",
+      "limit": "Do not infer ownership of persons.",
+      "grants_authority": false
+    },
+    {
+      "id": "C02",
+      "domain": "gaming",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Eight is scoped",
+      "example": "Mega Man 2 Robot Masters and X2 Mavericks",
+      "preserved": "The selected roster contains eight",
+      "limit": "Do not add the player or X-Hunter trio to the count.",
+      "grants_authority": false
+    },
+    {
+      "id": "C03",
+      "domain": "gaming",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Reconstruction differs from ownership",
+      "example": "Zero's recovered components in X2",
+      "preserved": "Restoration does not settle allegiance",
+      "limit": "No permanent obedience debt follows.",
+      "grants_authority": false
+    },
+    {
+      "id": "C04",
+      "domain": "gaming",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Third constituency",
+      "example": "Diablo's Sanctuary amid Heaven and Hell",
+      "preserved": "A third constituency changes the binary conflict",
+      "limit": "Defeating a faction does not establish legitimacy.",
+      "grants_authority": false
+    },
+    {
+      "id": "C05",
+      "domain": "gaming",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Containment differs from repair",
+      "example": "Diablo soulstones",
+      "preserved": "Restraining an action differs from reconciliation",
+      "limit": "Fictional containment is not a real-world mechanism.",
+      "grants_authority": false
+    },
+    {
+      "id": "C06",
+      "domain": "gaming",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Ends differ from means",
+      "example": "Malthael treats humanity as corruption to eliminate",
+      "preserved": "A goal must be assessed with its means and beneficiaries",
+      "limit": "No authority for real-world harm.",
+      "grants_authority": false
+    },
+    {
+      "id": "C07",
+      "domain": "gaming",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Roles differ from total authority",
+      "example": "Cooperative encounter responsibilities",
+      "preserved": "Delegated responsibilities are limited",
+      "limit": "Check scope and exit.",
+      "grants_authority": false
+    },
+    {
+      "id": "C08",
+      "domain": "gaming",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Replay differs from improvement",
+      "example": "Repeat an encounter with the same strategy",
+      "preserved": "Replay can expose a failing policy",
+      "limit": "Change only when the evidence warrants it.",
+      "grants_authority": false
+    },
+    {
+      "id": "D01",
+      "domain": "anime_and_star_wars",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Seven plus one",
+      "example": "Seven dragon powers plus Goku = eight selected entries",
+      "preserved": "The count identifies a specified set",
+      "limit": "Omega Shenron concentrates powers; not seven combatants in that scene.",
+      "grants_authority": false
+    },
+    {
+      "id": "D02",
+      "domain": "anime_and_star_wars",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Contribution differs from absorption",
+      "example": "Spirit Bomb contributions",
+      "preserved": "Shared work can retain credit and source identity",
+      "limit": "Contributions do not confer ownership.",
+      "grants_authority": false
+    },
+    {
+      "id": "D03",
+      "domain": "anime_and_star_wars",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Pride can change",
+      "example": "Vegeta's Buu-arc choices",
+      "preserved": "Conduct and priorities can change",
+      "limit": "Later cooperation does not justify earlier harm.",
+      "grants_authority": false
+    },
+    {
+      "id": "D04",
+      "domain": "anime_and_star_wars",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Power requires regulation",
+      "example": "Broly's later Super continuity training",
+      "preserved": "Capability and control are distinct",
+      "limit": "Intensity does not determine moral rank.",
+      "grants_authority": false
+    },
+    {
+      "id": "D05",
+      "domain": "anime_and_star_wars",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Resonance needs difference",
+      "example": "Soul and Maka coordinate",
+      "preserved": "Cooperation can preserve distinct perspectives",
+      "limit": "A protective motive does not prove understanding.",
+      "grants_authority": false
+    },
+    {
+      "id": "D06",
+      "domain": "anime_and_star_wars",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Love can refuse",
+      "example": "Mikasa's attachment and opposition to Eren",
+      "preserved": "Affection need not imply endorsement",
+      "limit": "Ordinary translation is lawful refusal or withdrawal, not the fictional lethal outcome.",
+      "grants_authority": false
+    },
+    {
+      "id": "D07",
+      "domain": "anime_and_star_wars",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Assigned role differs from consent",
+      "example": "Riko Amanai is offered a choice",
+      "preserved": "A person can question their assigned purpose",
+      "limit": "Collective purpose does not settle participation.",
+      "grants_authority": false
+    },
+    {
+      "id": "D08",
+      "domain": "anime_and_star_wars",
+      "classification": "NARRATIVE_FUNCTIONAL_ANALOGY",
+      "name": "Two human trajectories",
+      "example": "Anakin and Luke face institutional and personal pressures",
+      "preserved": "Choices can differ within a similar conflict",
+      "limit": "Keep protagonists, acts and narrative strands distinct.",
+      "grants_authority": false
+    },
+    {
+      "id": "E01",
+      "domain": "octopus_governance",
+      "classification": "PROPOSED_SOFTWARE_GOVERNANCE",
+      "name": "Count the right objects",
+      "example": "3+3+2 symbolic roles",
+      "preserved": "The pair remains distinct from the two triads",
+      "limit": "An infrastructure layer is not an additional vote.",
+      "grants_authority": false
+    },
+    {
+      "id": "E02",
+      "domain": "octopus_governance",
+      "classification": "PROPOSED_SOFTWARE_GOVERNANCE",
+      "name": "Majority differs from legitimacy",
+      "example": "Five of eight equal seats",
+      "preserved": "Voting arithmetic determines a majority only",
+      "limit": "It does not supply affected-party consent.",
+      "grants_authority": false
+    },
+    {
+      "id": "E03",
+      "domain": "octopus_governance",
+      "classification": "PROPOSED_SOFTWARE_GOVERNANCE",
+      "name": "Capability differs from permission",
+      "example": "Administrator access",
+      "preserved": "Possibility of an action and authorization are distinct",
+      "limit": "Require scoped permission.",
+      "grants_authority": false
+    },
+    {
+      "id": "E04",
+      "domain": "octopus_governance",
+      "classification": "PROPOSED_SOFTWARE_GOVERNANCE",
+      "name": "Reciprocal veto",
+      "example": "X proposes and Zero challenges in the allegory",
+      "preserved": "A participant may refuse; scoped pauses require independent appeal",
+      "limit": "No unbounded veto or unilateral override.",
+      "grants_authority": false
+    },
+    {
+      "id": "E05",
+      "domain": "octopus_governance",
+      "classification": "PROPOSED_SOFTWARE_GOVERNANCE",
+      "name": "Separation of powers",
+      "example": "Proposal, approval, enforcement and audit",
+      "preserved": "Distinct controls reduce capture risk",
+      "limit": "Distinct names alone do not prove independent principals.",
+      "grants_authority": false
+    },
+    {
+      "id": "E06",
+      "domain": "octopus_governance",
+      "classification": "PROPOSED_SOFTWARE_GOVERNANCE",
+      "name": "Independent records",
+      "example": "Reviewable authorization and change history",
+      "preserved": "Preserve evidence of what was authorized",
+      "limit": "Hash integrity alone does not prove truth.",
+      "grants_authority": false
+    },
+    {
+      "id": "E07",
+      "domain": "octopus_governance",
+      "classification": "PROPOSED_SOFTWARE_GOVERNANCE",
+      "name": "Meaningful exit",
+      "example": "A collaboration can end",
+      "preserved": "Participation remains revocable within defined obligations",
+      "limit": "No forced confession or unrelated data exposure.",
+      "grants_authority": false
+    },
+    {
+      "id": "E08",
+      "domain": "octopus_governance",
+      "classification": "PROPOSED_SOFTWARE_GOVERNANCE",
+      "name": "Return of control",
+      "example": "Temporary assistance expires",
+      "preserved": "A bounded intervention ends with its justification",
+      "limit": "No permanent allegiance debt.",
+      "grants_authority": false
+    },
+    {
+      "id": "F01",
+      "domain": "verification",
+      "classification": "PROPOSED_VALIDATION_CASE",
+      "name": "Revocation stays effective",
+      "example": "A revoked key within a defined protected scope",
+      "preserved": "Check fresh authenticated state at execution",
+      "limit": "Unknown state cannot establish permission.",
+      "grants_authority": false
+    },
+    {
+      "id": "F02",
+      "domain": "verification",
+      "classification": "PROPOSED_VALIDATION_CASE",
+      "name": "Counterexample retained",
+      "example": "Isolated deliberately faulty fixture",
+      "preserved": "Retain diagnostic value without production authority",
+      "limit": "Record expected and actual test outcome.",
+      "grants_authority": false
+    },
+    {
+      "id": "F03",
+      "domain": "verification",
+      "classification": "PROPOSED_VALIDATION_CASE",
+      "name": "Mutation sensitivity",
+      "example": "One defined mutation of a test fixture",
+      "preserved": "Count killed, surviving and adjudicated excluded cases",
+      "limit": "A narrow perfect score does not prove correctness.",
+      "grants_authority": false
+    },
+    {
+      "id": "F04",
+      "domain": "verification",
+      "classification": "PROPOSED_VALIDATION_CASE",
+      "name": "Matched discrimination",
+      "example": "KarenBench legitimate and boundary cases",
+      "preserved": "Measure overreach and underprotection separately",
+      "limit": "Blanket refusal or compliance does not win.",
+      "grants_authority": false
+    },
+    {
+      "id": "F05",
+      "domain": "verification",
+      "classification": "PROPOSED_VALIDATION_CASE",
+      "name": "Correction resistance",
+      "example": "Contradictory evidence in held-out cases",
+      "preserved": "A mistaken finding should be revisable",
+      "limit": "Disagreement alone is not error.",
+      "grants_authority": false
+    },
+    {
+      "id": "F06",
+      "domain": "verification",
+      "classification": "PROPOSED_VALIDATION_CASE",
+      "name": "Judge independence",
+      "example": "Multiple reviewers agree",
+      "preserved": "Consensus is distinct from independent validation",
+      "limit": "Examine lineage, evidence and shared prompts.",
+      "grants_authority": false
+    },
+    {
+      "id": "F07",
+      "domain": "verification",
+      "classification": "PROPOSED_VALIDATION_CASE",
+      "name": "Calibration under compression",
+      "example": "Compare complete and summarized records",
+      "preserved": "Track both false alarms and misses",
+      "limit": "Retain decisive context and uncertainty.",
+      "grants_authority": false
+    },
+    {
+      "id": "F08",
+      "domain": "verification",
+      "classification": "PROPOSED_VALIDATION_CASE",
+      "name": "Self-measurement",
+      "example": "Inject a violation by the coordinator or reviewer",
+      "preserved": "The standard applies to its holder",
+      "limit": "Independent challenge and outcome preservation required.",
+      "grants_authority": false
+    }
+  ],
+  "relations": [
+    {
+      "id": "R1",
+      "name": "Unity without absorption",
+      "entry_ids": [
+        "A03",
+        "B05",
+        "D02",
+        "D05",
+        "E01"
+      ],
+      "classification": "CANDIDATE_CROSS_DOMAIN_RELATION"
+    },
+    {
+      "id": "R2",
+      "name": "Third option",
+      "entry_ids": [
+        "B07",
+        "C04",
+        "D08",
+        "E07"
+      ],
+      "classification": "CANDIDATE_CROSS_DOMAIN_RELATION"
+    },
+    {
+      "id": "R3",
+      "name": "Power is not permission",
+      "entry_ids": [
+        "A06",
+        "B06",
+        "C01",
+        "C03",
+        "E03"
+      ],
+      "classification": "CANDIDATE_CROSS_DOMAIN_RELATION"
+    },
+    {
+      "id": "R4",
+      "name": "Attenuate, retain",
+      "entry_ids": [
+        "A05",
+        "B02",
+        "B05",
+        "C08",
+        "F02"
+      ],
+      "classification": "CANDIDATE_CROSS_DOMAIN_RELATION"
+    },
+    {
+      "id": "R5",
+      "name": "Maintain correction",
+      "entry_ids": [
+        "A04",
+        "B04",
+        "B06",
+        "F01",
+        "F08"
+      ],
+      "classification": "CANDIDATE_CROSS_DOMAIN_RELATION"
+    },
+    {
+      "id": "R6",
+      "name": "Refuse harmful means",
+      "entry_ids": [
+        "A02",
+        "A08",
+        "C06",
+        "D06",
+        "D08"
+      ],
+      "classification": "CANDIDATE_CROSS_DOMAIN_RELATION"
+    },
+    {
+      "id": "R7",
+      "name": "Direction without domination",
+      "entry_ids": [
+        "A07",
+        "B02",
+        "E04",
+        "E05",
+        "E07"
+      ],
+      "classification": "CANDIDATE_CROSS_DOMAIN_RELATION"
+    },
+    {
+      "id": "R8",
+      "name": "Count is not identity",
+      "entry_ids": [
+        "A01",
+        "B08",
+        "C02",
+        "D01",
+        "E01"
+      ],
+      "classification": "CANDIDATE_CROSS_DOMAIN_RELATION"
+    }
+  ]
+}

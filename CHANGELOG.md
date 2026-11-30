@@ -4,6 +4,13 @@ All notable changes to `semantic_compiler_kernel`. Releases before this file was
 
 ## [Unreleased]
 
+### V5.0.0rc1 candidate — SC-RE-001
+- Add explicit residual-equilibrium simulation, measurement calibration helpers, review/revocation reference checks and mutation accounting; 17 isolated unit tests.
+- Preserve 48 proposed reference invariants and eight cross-domain relations without runtime promotion or GOLD.
+- Bump package and packet metadata to `5.0.0rc1` on the candidate branch; add candidate manifest and RC-aware release provenance test. Stable release and compiled entries remain `4.1.0` and schema `3.5.0`. No stable release or authorization changes.
+- Full CI, independent review, deployment calibration and actual authorization enforcement remain open.
+
+
 ### Added
 - SC-SOV-TRADE-001 **Sovereign Bilateral Authentication Exchange** (Shax t612u specification, t613u "build it"). The source is `docs/evidence/source-2026-11-27d/sc_sov_trade_001_v0.1_attachment.md` (sha256 `4abd1c3c…9311`, 29,621 bytes; scanned for personal data, no redaction). Spec doc: `docs/SC-SOV-TRADE-001_SOVEREIGN_BILATERAL_AUTH_EXCHANGE.md` (compiler header, component-reconciliation table and cross-links; specification text unaltered).
   - **Reference package** `sov_trade/`: trust anchors and recognition records, Signed Assertion Envelope (RFC 8785 canonicalization, Ed25519), scoped delegation with anti-capture (no self-escalation, no proxy laundering, bounded emergency, advisory-only scoring, national override the verifier cannot quarantine), challenge-bound exchange with eight checks, Bilateral Verification Receipts, append-only hash-chained ledgers with Merkle checkpoints and inclusion proofs, a translation layer that cannot mutate a signed source, in-process dual-control key custody, and disputes.
