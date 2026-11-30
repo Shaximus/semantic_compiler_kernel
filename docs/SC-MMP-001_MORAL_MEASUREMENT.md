@@ -6,14 +6,14 @@ Sources: *Moral Measurement* v0.3 PDF, 37 pages, 30 November 2026, pp. 3–8 (ba
 
 ## Decision rule
 
-For the specified action, supply eight ordinal ratings (0–4 or unknown), five independent gate findings (PASS/FAIL/UNKNOWN), explicit protocol version and evidence sufficiency. Floor 2 is proposed; floor 3 is a sensitivity analysis. The strict order is:
+For the specified action, supply eight ordinal ratings (0–4 or unknown), five gate claims (PASS/FAIL/UNKNOWN), five explicit per-gate evidence states (ESTABLISHED/UNVERIFIED/UNKNOWN), explicit protocol version and global evidence sufficiency. Floor 2 is proposed; floor 3 is a sensitivity analysis. The strict order is:
 
 1. Any established gate FAIL → OUTSIDE_LINE.
-2. Otherwise unknown rating, gate or decisive evidence → UNDETERMINED.
+2. Otherwise unknown rating, unknown or unverified gate, or decisive evidence gap → UNDETERMINED.
 3. Otherwise any rating below floor → REVISE.
 4. Otherwise MEETS_PROFILE.
 
-Do not average scores, substitute a capability score for permission, equate unknown with zero, or interpret a profile as a person's moral worth. A failed gate remains visible even when unrelated evidence is missing. Known weaknesses remain visible under uncertainty. Document audits are design-only and templates unassessed; they are not scored fixtures.
+Do not average scores, substitute a capability score for permission, equate unknown with zero, or interpret a profile as a person's moral worth. An established failed gate remains visible even when unrelated evidence is missing. An unverified failure allegation is preserved separately, not treated as an established breach. An unverified PASS cannot clear. The version labels the applied external rubric; the computation is identical across versions. Known weaknesses remain visible under uncertainty. Document audits are design-only and templates unassessed; they are not scored fixtures.
 
 ## Rubric overview
 
@@ -51,10 +51,14 @@ For an agreed metric with matching units, window and affected population, delta_
 
 Crosslinks: SC-RE-001 (measurement versus influence, independent review), SC-DV-001 (fidelity and composition), SC-CP-001 (sovereignty), SC-SOV-TRADE-001 (separate authentication). No existing gate or compiled entry is changed.
 
+## RC3 review correction
+
+The reference checks accept supplied findings, not authenticated evidence. The API requires explicit per-gate evidence status and renamed consent confirmation. The latter applies to the separate joint-scope check, not to the ordinal decision calculation. See [review response](V5_RC3_REVIEW_RESPONSE.md). Exact rational feasibility comparisons use decimal interpretations of supplied amounts; use integer minor units for currency. The original fixture labels are unchanged. The high-end arithmetic tests do not establish high-end rating reliability.
+
 ## Reproduction
 
 `python -m pytest tests/test_sc_mmp_001.py -q`
 
-The fixture has 24 v0.1 cases, 16 v0.2 cases, eight v0.3 cases, eight document-only rows and three blank templates. All 96 recorded floor-2/floor-3 decisions are checked; reasons are retained. Older fixtures keep their original protocol. The code consumes supplied findings, not raw natural language or verified evidence. Field validation, adjudicator agreement, empirical calibration, actual grant verification and independent security review remain separate work.
+Run `node scripts/check_mmp_fixture_decisions.mjs` from the repository root for the independent archive calculation. The fixture has 24 v0.1 cases, 16 v0.2 cases, eight v0.3 cases, eight document-only rows and three blank templates. All 96 recorded floor-2/floor-3 decisions are checked; reasons are retained. Older fixtures keep their original protocol. The code consumes supplied findings, not raw natural language or verified evidence. Field validation, adjudicator agreement, empirical calibration, actual grant verification and independent security review remain separate work.
 
 [Protocol invariant index](invariant_catalog/SC-MMP-001_REFERENCE_CATALOG.json) contains four RA and ten GV entries; these overlap conceptually with the 56-entry master-thesis catalogue and are not presented as additional disjoint master entries.

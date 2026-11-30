@@ -1,4 +1,4 @@
-"""SC-RE-001 v1.0.0rc1: residual influence and independent review.
+"""SC-RE-001 v1.0.0rc2: residual influence and independent review.
 
 Non-executing reference evaluators for a specified software policy. Inputs are
 supplied observations or assumptions, not verified facts or authority grants.
@@ -11,15 +11,15 @@ from dataclasses import dataclass
 from math import isfinite
 from typing import Iterable
 
+from ._reference_validation import finite_float, principal_collision_key
+
 ENTRY_ID = "SC-RE-001"
-ENTRY_VERSION = "1.0.0rc1"
+ENTRY_VERSION = "1.0.0rc2"
 
 
 def _number(name: str, value: float, upper: float | None = None) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError(f"{name} must be a finite real number")
-    value = float(value)
-    if not isfinite(value) or value < 0 or (upper is not None and value > upper):
+    value = finite_float(value, name)
+    if value < 0 or (upper is not None and value > upper):
         raise ValueError(f"{name} outside permitted range")
     return value
 
@@ -46,9 +46,12 @@ def driven_state(d0: float, q: float, epsilon: float, n: int) -> float:
     q = _number("q", q, 1)
     eps = _number("epsilon", epsilon)
     n = _count("n", n)
-    if q == 1:
-        return _number("state", d + n * eps)
-    return _number("state", q**n * d + eps * (1 - q**n) / (1 - q))
+    try:
+        if q == 1:
+            return _number("state", d + n * eps)
+        return _number("state", q**n * d + eps * (1 - q**n) / (1 - q))
+    except OverflowError as exc:
+        raise ValueError("state outside supported finite range") from exc
 
 
 def fixed_point(q: float, epsilon: float) -> dict:
@@ -131,16 +134,30 @@ def estimate_prevalence(flag_rate: float, sensitivity: float, specificity: float
 
 
 def assess_revocation(*, revoked: bool | None, fresh: bool, authenticated: bool) -> dict:
-    """Diagnostic only: an unverified or stale record cannot clear a check."""
+    """Unconfirmed claims block reference clearance, not establish revocation.
+
+    Freshness and authentication are supplied assertions, not verified here.
+    Retain the reported state even when its current validity is unresolved.
+    """
     if (revoked is not None and type(revoked) is not bool) or type(fresh) is not bool or type(authenticated) is not bool:
         raise ValueError("invalid revocation observation")
-    if revoked is True:
-        status = "REVOKED"
-    elif not fresh or not authenticated or revoked is None:
+    reasons = []
+    if not fresh:
+        reasons.append("STALE_REVOCATION_RECORD")
+    if not authenticated:
+        reasons.append("UNAUTHENTICATED_REVOCATION_RECORD")
+    if revoked is None:
+        reasons.append("UNKNOWN_REVOCATION_STATE")
+    if reasons:
         status = "REVIEW_REQUIRED"
+        if revoked is True:
+            reasons.append("UNVERIFIED_REVOCATION_CLAIM")
+    elif revoked:
+        status = "REVOKED"
     else:
         status = "NOT_REVOKED_IN_SUPPLIED_RECORD"
-    return {"status": status, "grants_authority": False}
+    return {"status": status, "reasons": tuple(reasons),
+            "reported_revoked": revoked, "grants_authority": False}
 
 
 @dataclass(frozen=True)
@@ -178,7 +195,7 @@ def assess_review(review: ReviewInput) -> dict:
     if any(type(getattr(review, f)) is not bool for f in flags):
         raise ValueError("review flags must be booleans")
     reasons = []
-    if len(set(ids)) != len(ids):
+    if len({principal_collision_key(x) for x in ids}) != len(ids):
         reasons.append("ROLE_COLLISION")
     for field in flags[:-1]:
         if not getattr(review, field):
@@ -191,14 +208,25 @@ def assess_review(review: ReviewInput) -> dict:
 
 
 def mutation_report(*, killed: int, survived: int, equivalent: int = 0,
-                    invalid: int = 0, unexecuted: int = 0) -> dict:
-    """Summarize adjudicated outcomes; equivalent/invalid are not scored."""
+                    invalid: int = 0, unexecuted: int = 0, timed_out: int = 0,
+                    equivalence_adjudicator: str | None = None) -> dict:
+    """Account for every outcome; timeout is neither killed nor equivalent.
+
+    The score is conditional on adjudicated killed/survived cases only.
+    An adjudicator label is supplied provenance, not independent validation.
+    """
     for k, v in (("killed", killed), ("survived", survived), ("equivalent", equivalent),
-                 ("invalid", invalid), ("unexecuted", unexecuted)):
+                 ("invalid", invalid), ("unexecuted", unexecuted), ("timed_out", timed_out)):
         _count(k, v)
+    if equivalence_adjudicator is not None and (
+        not isinstance(equivalence_adjudicator, str) or not equivalence_adjudicator.strip()
+    ):
+        raise ValueError("adjudicator reference must be nonempty or None")
     scored = killed + survived
-    total = scored + equivalent + invalid + unexecuted
+    total = scored + equivalent + invalid + unexecuted + timed_out
     return {"score": killed / scored if scored else None, "scored": scored,
             "total": total, "killed": killed, "survived": survived,
             "equivalent": equivalent, "invalid": invalid, "unexecuted": unexecuted,
+            "timed_out": timed_out, "equivalence_adjudicator": equivalence_adjudicator,
+            "equivalence_review_required": equivalent > 0 and equivalence_adjudicator is None,
             "comprehensive_correctness_proven": False}

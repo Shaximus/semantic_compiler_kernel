@@ -4,6 +4,13 @@ All notable changes to `semantic_compiler_kernel`. Releases before this file was
 
 ## [Unreleased]
 
+### V5.0.0rc3 candidate — review remediation
+- Address blocking F1–F4: deny-overrides conflicts, explicit consent confirmation, distinguish allegations from established gate/revocation findings, normalized role collision checks.
+- Fix exact allocation thresholds, overflow error normalization, strict JSON fidelity and mutation timeout accounting. Document rubric version semantics and separate, non-authorizing checks.
+- Expand targeted regression and high-end decision boundary tests; add reproducible archive check and condition sweep. No new mutation score or empirical validation claimed.
+- Preserve RC2 fixture, catalogue, schema and operational gates. Keep stable main unchanged; no merge or promotion.
+
+
 ### V5.0.0rc2 candidate — SC-DV-001 / SC-MMP-001
 - Add eight Dante–Vergil reference entries (56 master-thesis entries with SC-RE-001), and a separate 14-entry assistance/rivalry/protective-fusion index.
 - Add versioned eight-dimension, five-gate ordinal assessment with strict precedence, resource feasibility and conditional protective benefit; no averaging or inferred authorization.

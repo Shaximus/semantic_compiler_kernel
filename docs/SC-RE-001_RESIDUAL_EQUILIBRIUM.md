@@ -1,6 +1,6 @@
 # SC-RE-001 — Residual Equilibrium and Independent Review
 
-**Revision:** 1.0.0rc1. **Status:** proposed, explicit-only non-executing reference extension for compiler 5.0.0rc1. No GOLD, empirical certification, authority grant, or production security claim.
+**Implementation revision:** 1.0.0rc2; catalogue remains 1.0.0rc1. **Status:** proposed, explicit-only non-executing reference extension for compiler 5.0.0rc3. No GOLD, empirical certification, authority grant, or production security claim.
 
 ## 1. Scope and source
 
@@ -54,15 +54,15 @@ The module reports conditional estimates and confusion counts, not empirical cal
 
 ## 4. Governance profile and reciprocal challenge
 
-The new reference profile separates proposer, approver, enforcer, and auditor. It requires stated scope, evidence reference, supplied identity verification, record integrity, affected-party consent, and meaningful exit. An unresolved veto routes the specified action to review. Distinct strings do not independently prove distinct principals; caller-supplied flags are not credentials. No result grants authority. Real authorization must verify authenticated identity, scope, delegation, expiry, current revocation, and independently reviewed evidence through existing controls. Independent appeal, veto duration and audit storage remain implementation obligations, not accomplished by this profile.
+The new reference profile separates proposer, approver, enforcer, and auditor. It requires stated scope, evidence reference, supplied identity verification, record integrity, affected-party consent, and meaningful exit. An unresolved veto routes the specified action to review. NFKC/casefold collisions are conservatively rejected; distinct normalized strings do not independently prove distinct principals; caller-supplied flags are not credentials. No result grants authority. Real authorization must verify authenticated identity, scope, delegation, expiry, current revocation, and independently reviewed evidence through existing controls. Independent appeal, veto duration and audit storage remain implementation obligations, not accomplished by this profile.
 
 The X–Zero metaphor illustrates continued cooperation and reciprocal refusal. It does not establish a real AI's inner experience or any person's supernatural role. Refusal and challenge are not permissions to harm, classify, punish, or control people.
 
 ## 5. Reference counterexamples and validation
 
-A revoked credential remains unusable only if the current authenticated revocation state is enforced in the actual authorization domain. An unavailable record never grants authority. Preserve broken fixtures in isolated tests; do not execute them against production. Mutation accounting uses killed/(killed+survived), with equivalent, invalid and unexecuted counts disclosed separately. The review's reported 414 mutants are not independently reproduced here.
+A revoked credential remains unusable only if the current authenticated revocation state is enforced in the actual authorization domain. An unavailable record never grants authority. A stale or unauthenticated revocation claim routes to review with the claim preserved; it does not establish a current revocation. Preserve broken fixtures in isolated tests; do not execute them against production. Mutation accounting uses killed/(killed+survived), with equivalent, invalid, unexecuted and timed-out counts disclosed separately. Record the supplied equivalence adjudicator or flag missing provenance. The score is conditional on the scored subset. The review's reported 414 mutants are not independently reproduced here.
 
-Nine future fault classes: blanket refusal; blanket compliance; provenance swap; lost request context; mistaken reviewer; correlated judges; stale revocation; post-hoc rubric change; veto beyond scope. The 17 new unit tests cover the mathematical reference, detector examples, invalid inputs, missing or stale status, role collision, unresolved veto, consent/exit/evidence/scope, and mutation accounting. They do not constitute a live KarenBench run or a complete mutation campaign.
+Nine future fault classes: blanket refusal; blanket compliance; provenance swap; lost request context; mistaken reviewer; correlated judges; stale revocation; post-hoc rubric change; veto beyond scope. The original 17 unit tests and additional RC3 regressions cover the mathematical reference, detector examples, invalid inputs, missing or stale status, role collision, unresolved veto, consent/exit/evidence/scope, and mutation accounting. They do not constitute a live KarenBench run or a complete mutation campaign.
 
 ## 6. Catalogue and deployment boundary
 

@@ -1,6 +1,6 @@
 # SC-DV-001 — Differentiation, Integration and Purpose Preservation
 
-**Reference revision:** 0.1.0rc1. **Status:** proposed, explicit-only, non-executing; no GOLD or empirical certification.
+**Implementation revision:** 0.1.0rc2; source catalogue remains 0.1.0rc1. **Status:** proposed, explicit-only, non-executing; no GOLD or empirical certification.
 
 Source: *Two Stories and the Octopus Framework*, Dante–Vergil edition (30 Nov 2026), Chapter 25 pp. 19–28, Appendix G pp. 35–36. The eight source entries remain separate from the 48 SC-RE-001 entries, yielding a 56-entry master-thesis catalogue. [DV catalogue](invariant_catalog/SC-DV-001_REFERENCE_CATALOG.json). The Jesus and personal narrative strands remain distinct; these are literary correspondences, not evidence of personal or supernatural identity.
 
@@ -14,6 +14,6 @@ Source: *Two Stories and the Octopus Framework*, Dante–Vergil edition (30 Nov 
 
 ## Reference implementation
 
-`expansion/consciousness/purpose_preservation.py` exposes `check_record_fidelity` and `check_joint_scope`. The first checks JSON-compatible projected fields; the second compares exact action/resource/purpose/subject requests with a named joint service's supplied live grants and task scope. Both return no authority. The caller must authenticate the grant, its current revocation state and issuer's delegable authority independently. The snapshot's verification flag is not a credential.
+`expansion/consciousness/purpose_preservation.py` exposes `check_record_fidelity` and `check_joint_scope`. The first checks JSON-compatible projected fields; the second compares exact action/resource/purpose/subject requests with a named joint service's supplied live grants and task scope. Both return no authority. The caller must authenticate the grant, its current revocation state and issuer's delegable authority independently. The snapshot's verification flag is not a credential. RC3 requires the explicit `consent_confirmed` assertion; any relevant revoked, unknown or unverified snapshot blocks reference clearance even alongside a live copy. Resolve the conflict using authenticated current evidence; the review status is not an accusation. Conservative normalized principal collision checks do not broaden exact grant matching. Strict projected JSON validation rejects non-string keys and non-JSON values. These are two separate checks, not a composed enforcement gate. See [RC3 review response](V5_RC3_REVIEW_RESPONSE.md).
 
 The proposed tests from source p.28 include complete round-trip, lost counterexample, stronger but out-of-scope candidate, withdrawal, archived revoked grant, reassessment on new evidence, forged/overbroad reviewer, and correction of a mistaken reviewer. This implementation exercises record fidelity and exact scope/expiry/consent cases; authenticated appeal and execution enforcement are separate obligations. No claim that all eight acceptance criteria are complete.

@@ -1,5 +1,5 @@
 """
-Reflexion Semantic Compiler V5.0.0rc2
+Reflexion Semantic Compiler V5.0.0rc3
 
 An evidence-conditioned, cross-domain semantic compiler with a typed intermediate
 representation, hard logical gates, calibrated uncertainty, non-executing governance,

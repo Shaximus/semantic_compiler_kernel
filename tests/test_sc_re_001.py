@@ -124,5 +124,85 @@ class GovernanceTests(unittest.TestCase):
         self.assertIsNone(mutation_report(killed=0, survived=0)["score"])
 
 
+    def test_unverified_revocation_never_establishes_finding(self):
+        for revoked in (True,False,None):
+            for fresh in (True,False):
+                for authenticated in (True,False):
+                    with self.subTest(revoked=revoked,fresh=fresh,authenticated=authenticated):
+                        result=assess_revocation(revoked=revoked,fresh=fresh,authenticated=authenticated)
+                        self.assertEqual(result["reported_revoked"],revoked)
+                        self.assertFalse(result["grants_authority"])
+                        if not fresh or not authenticated or revoked is None:
+                            self.assertEqual(result["status"],"REVIEW_REQUIRED")
+                            self.assertEqual("UNVERIFIED_REVOCATION_CLAIM" in result["reasons"],revoked is True)
+                        else:
+                            self.assertEqual(result["status"],"REVOKED" if revoked else "NOT_REVOKED_IN_SUPPLIED_RECORD")
+        for args in ({"revoked":"false","fresh":True,"authenticated":True},
+                     {"revoked":False,"fresh":1,"authenticated":True},
+                     {"revoked":False,"fresh":True,"authenticated":"true"}):
+            with self.assertRaises(ValueError):
+                assess_revocation(**args)
+
+    def test_normalized_role_collision_and_input_validation(self):
+        for alias in ("P","Ｐ"):
+            for role in ("approver","enforcer","auditor"):
+                self.assertIn("ROLE_COLLISION",assess_review(replace(self.review,**{role:alias}))["reasons"])
+        with self.assertRaises(ValueError):
+            assess_review({})
+        for field in ("proposer","approver","enforcer","auditor","action_scope","evidence_ref"):
+            for bad in (""," ",None,1):
+                with self.subTest(field=field,bad=bad), self.assertRaises(ValueError):
+                    assess_review(replace(self.review,**{field:bad}))
+        for role in ("proposer","approver","enforcer","auditor"):
+            with self.assertRaises(ValueError):
+                assess_review(replace(self.review,**{role:" p "}))
+        for field in ("scope_authorized","affected_party_consent","meaningful_exit",
+                      "identities_verified","record_integrity_checked","unresolved_veto"):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                assess_review(replace(self.review,**{field:"false"}))
+
+    def test_mutation_timeout_and_equivalence_provenance(self):
+        r=mutation_report(killed=381,survived=4,equivalent=28,timed_out=1)
+        self.assertEqual(r["total"],414)
+        self.assertEqual(r["timed_out"],1)
+        self.assertEqual(r["scored"],385)
+        self.assertAlmostEqual(r["score"],381/385)
+        self.assertTrue(r["equivalence_review_required"])
+        self.assertIsNone(r["equivalence_adjudicator"])
+        r=mutation_report(killed=381,survived=4,equivalent=28,timed_out=1,
+                          equivalence_adjudicator="review-record-1")
+        self.assertEqual(r["equivalence_adjudicator"],"review-record-1")
+        self.assertFalse(r["equivalence_review_required"])
+        for field in ("killed","survived","equivalent","invalid","unexecuted","timed_out"):
+            for bad in (True,-1,1.5):
+                with self.subTest(field=field,bad=bad), self.assertRaises(ValueError):
+                    mutation_report(**{**dict(killed=1,survived=0),field:bad})
+        for bad in (" ",1):
+            with self.assertRaises(ValueError):
+                mutation_report(killed=1,survived=0,equivalence_adjudicator=bad)
+
+    def test_overflow_contract_and_validation(self):
+        for d in (10**400, "1", True, -1, float("inf")):
+            with self.assertRaises(ValueError):
+                driven_state(d,.5,.01,1)
+        with self.assertRaises(ValueError):
+            driven_state(1,1,1,10**400)
+        with self.assertRaises(ValueError):
+            simulate(1,[{}])
+        for bad in (-1, True, 1.2):
+            with self.assertRaises(ValueError):
+                driven_state(1,.5,1,bad)
+        for field in ("coverage","enforcement","alpha"):
+            with self.assertRaises(ValueError):
+                persistence(**{**dict(coverage=1,enforcement=1,alpha=.5),field:1.01})
+        for field in ("tp","fp","tn","fn"):
+            for bad in (-1,True,1.1):
+                with self.assertRaises(ValueError):
+                    ConfusionCounts(**{**dict(tp=1,fp=1,tn=1,fn=1),field:bad})
+        self.assertIsNone(ConfusionCounts(0,0,3,0).metrics()["false_negative_rate"])
+        self.assertIsNone(ConfusionCounts(3,0,0,0).metrics()["false_positive_rate"])
+        self.assertIsNone(ConfusionCounts(0,0,0,0).metrics()["flag_rate"])
+
+
 if __name__ == "__main__":
     unittest.main()
