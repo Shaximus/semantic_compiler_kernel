@@ -7,3 +7,4 @@ recursive-include schemas *.json
 recursive-include expansion/schemas *.json
 recursive-include expansion/templates *.yaml
 recursive-include expansion/gem_forge/data *.json
+recursive-include calibration_output/compiled_entries *.jsonl manifest.json

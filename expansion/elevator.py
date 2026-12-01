@@ -35,6 +35,7 @@ import os
 import re
 import threading
 import time
+import warnings
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -42,6 +43,11 @@ from typing import Any, Mapping, Sequence
 
 from semantic_compiler.core.packet import SemanticPacket
 from semantic_compiler.expansion.advisor import generate_advice
+from semantic_compiler.expansion.corpus_integrity import (
+    CorpusIntegrityError,
+    strict_corpus_from_environment,
+    verify_compiled_corpus,
+)
 from semantic_compiler.expansion.consciousness.domain_expansion import (
     INVARIANT_CLASS_SIGNATURES,
     PRIMITIVE_GRAMMAR_KEYS,
@@ -1210,7 +1216,15 @@ class DomainElevator:
         compiled_entries_dir: Path | str | None = None,
         auto_refresh: bool = True,
         staleness_check_interval: float = 2.0,
+        strict_corpus: bool | None = None,
     ) -> None:
+        # strict_corpus=True refuses to build unless the compiled-entry directory matches its
+        # manifest exactly (see expansion/corpus_integrity.py). None defers to the environment
+        # variable SEMANTIC_COMPILER_STRICT_CORPUS; the default remains permissive.
+        self._strict_corpus = (
+            strict_corpus_from_environment() if strict_corpus is None else bool(strict_corpus)
+        )
+        self._compiled_dir_is_default = compiled_entries_dir is None
         self._template_dir = Path(template_dir) if template_dir is not None else TEMPLATE_DIR
         self._compiled_dir = (
             Path(compiled_entries_dir)
@@ -1306,7 +1320,21 @@ class DomainElevator:
 
     def _load_compiled_entries(self) -> dict[str, dict[str, Any]]:
         entries: dict[str, dict[str, Any]] = {}
+        if self._strict_corpus:
+            report = verify_compiled_corpus(self._compiled_dir)
+            if not report["ok"]:
+                raise CorpusIntegrityError(report)
         if not self._compiled_dir.is_dir():
+            if self._compiled_dir_is_default:
+                # An installation without its corpus routes and decides differently from the
+                # tested source tree. Say so instead of silently building an empty rack.
+                warnings.warn(
+                    f"compiled-entry corpus not found at {self._compiled_dir}; the Domain "
+                    "Elevator is running without compiled entries and compile decisions "
+                    "will differ from a complete installation",
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
             return entries
 
         manifest_path = self._compiled_dir / "manifest.json"

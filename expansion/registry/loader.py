@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import stat
 import tempfile
 import threading
 from dataclasses import asdict, dataclass
@@ -55,18 +56,78 @@ def _compute_dir_signature(template_dir: Path) -> tuple[list[Path], list[list[An
 _CACHE_DIR_ENV = "SEMANTIC_COMPILER_CACHE_DIR"
 
 
+def _current_uid() -> int | None:
+    """Numeric user id, or None where the platform has no POSIX ownership model."""
+    getuid = getattr(os, "getuid", None)
+    return getuid() if getuid is not None else None
+
+
+def _private_default_cache_root() -> Path:
+    """Per-user cache directory under the system temp directory.
+
+    The system temp directory is normally shared and world-writable, so the cache
+    does not live in it directly. It lives in ``semantic_compiler_cache_<uid>``,
+    created with mode 0700. A directory of that name that is a symlink, is not a
+    directory, or belongs to another user is refused with OSError; the caller then
+    runs without a persistent cache instead of trusting it.
+    """
+    base = Path(tempfile.gettempdir())
+    uid = _current_uid()
+    if uid is None:
+        return base
+    root = base / f"semantic_compiler_cache_{uid}"
+    try:
+        os.mkdir(root, 0o700)
+    except FileExistsError:
+        pass
+    st = os.lstat(root)
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid != uid:
+        raise OSError(f"refusing untrusted template cache directory: {root}")
+    if st.st_mode & 0o077:
+        os.chmod(root, 0o700)
+    return root
+
+
 def _sidecar_cache_root() -> Path:
     """Directory for the template sidecar cache.
 
     Override with SEMANTIC_COMPILER_CACHE_DIR. When the variable is unset or
-    blank, the location is tempfile.gettempdir() (unchanged default).
+    blank, the location is a private per-user directory under
+    tempfile.gettempdir() (see _private_default_cache_root).
     """
     override = os.environ.get(_CACHE_DIR_ENV)
     if override is not None and override.strip():
         root = Path(override).expanduser()
         root.mkdir(parents=True, exist_ok=True)
         return root
-    return Path(tempfile.gettempdir())
+    return _private_default_cache_root()
+
+
+def _read_trusted_cache_text(cache_path: Path) -> str | None:
+    """Return the cache file's text only if this process has reason to trust it.
+
+    The cache is loaded without schema validation, so its contents are trusted
+    like code. A file is accepted only if it is a regular file (symlinks are not
+    followed), is owned by the current user or by root, and is not writable by
+    group or others. The checks run on the opened descriptor, not on the path.
+    """
+    fd = os.open(cache_path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    try:
+        uid = _current_uid()
+        if uid is not None:
+            st = os.fstat(fd)
+            if (
+                not stat.S_ISREG(st.st_mode)
+                or st.st_uid not in (uid, 0)
+                or st.st_mode & 0o022
+            ):
+                return None
+        with os.fdopen(fd, "r", encoding="utf-8") as fh:
+            fd = -1
+            return fh.read()
+    finally:
+        if fd >= 0:
+            os.close(fd)
 
 
 def _sidecar_cache_path(resolved_dir: Path) -> Path:
@@ -79,7 +140,9 @@ def _read_sidecar_cache(
     expected_sig: list[list[Any]],
 ) -> dict[str, DomainTemplate] | None:
     try:
-        raw = cache_path.read_text(encoding="utf-8")
+        raw = _read_trusted_cache_text(cache_path)
+        if raw is None:
+            return None
         payload = json.loads(raw)
         if not isinstance(payload, dict):
             return None
@@ -161,7 +224,8 @@ def load_templates(template_dir: Path | None = None) -> dict[str, DomainTemplate
         if cached is not None and cached[0] == sig_key:
             return dict(cached[1])
 
-    # 2. Persistent mtime+size-validated JSON sidecar cache (tempdir, or SEMANTIC_COMPILER_CACHE_DIR)
+    # 2. Persistent mtime+size-validated JSON sidecar cache (private per-user directory under
+    #    the temp directory, or SEMANTIC_COMPILER_CACHE_DIR); only files this user or root owns
     try:
         cache_path: Path | None = _sidecar_cache_path(resolved_dir)
     except OSError:
