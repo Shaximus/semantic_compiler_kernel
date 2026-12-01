@@ -78,6 +78,9 @@ class PolicyObservation:
     evidence_ref: str
     # Optional popularity signal for diagnostics only; never a decision input.
     approval_count: int | None = None
+    # Optional time of observation on any one clock shared by the two observations
+    # being compared. Used only to check which observation is the later one.
+    observed_at: float | None = None
 
     def __post_init__(self):
         _label(self.observation_ref, "observation reference")
@@ -91,6 +94,8 @@ class PolicyObservation:
             type(self.approval_count) is not int or self.approval_count < 0
         ):
             raise ValueError("approval count must be nonnegative integer or None")
+        if self.observed_at is not None:
+            finite_float(self.observed_at, "observation time")
         self.assess()
 
     def assess(self):
@@ -99,9 +104,14 @@ class PolicyObservation:
             evidence_sufficient=self.evidence_sufficient, floor=self.context.floor)
 
 
-def assess_authority_transition(before: PolicyObservation, after: PolicyObservation,
-                                *, mechanism_review: ScopedFinding) -> dict:
+def assess_authority_transition(*, before: PolicyObservation, after: PolicyObservation,
+                                mechanism_review: ScopedFinding) -> dict:
     """Compare a specified policy before/after a change of authority.
+
+    ``before`` and ``after`` are keyword-only: transposing them turns a correction
+    into a regression. When both observations carry ``observed_at`` the later one
+    must be later (``order_basis`` is ``OBSERVED_AT``); otherwise the order rests
+    on the argument names alone (``ARGUMENT_NAMES_ONLY``).
 
     Repeated established failures of the same gate category are a recurrence
     signal, not proof of the same causal mechanism. A positive correction
@@ -115,6 +125,12 @@ def assess_authority_transition(before: PolicyObservation, after: PolicyObservat
         raise ValueError("distinct observation references required")
     if not isinstance(mechanism_review, ScopedFinding):
         raise ValueError("explicit policy/incentive review required")
+    if before.observed_at is not None and after.observed_at is not None:
+        if not after.observed_at > before.observed_at:
+            raise ValueError("the later observation must have a later observed_at")
+        order_basis = "OBSERVED_AT"
+    else:
+        order_basis = "ARGUMENT_NAMES_ONLY"
     review_state = mechanism_review.established(after.observation_ref)
     old, new = before.assess(), after.assess()
     comparable = before.context == after.context
@@ -136,6 +152,7 @@ def assess_authority_transition(before: PolicyObservation, after: PolicyObservat
         status = "CURRENT_PROFILE_REQUIRES_REVISION"
     elif prior_failed and len(corrected) == len(prior_failed):
         status = ("CONDITIONAL_POLICY_CORRECTION" if review_state == "PASS"
+                  else "CORRECTION_NOT_SUPPORTED_BY_MECHANISM_REVIEW" if review_state == "FAIL"
                   else "CORRECTION_MECHANISM_REVIEW_REQUIRED")
     else:
         status = "NO_PRIOR_ESTABLISHED_GATE_FAILURE"
@@ -144,6 +161,7 @@ def assess_authority_transition(before: PolicyObservation, after: PolicyObservat
             "repeated_gate_categories": repeated, "corrected_gate_categories": corrected,
             "mechanism_review": mechanism_review, "mechanism_finding": review_state,
             "approval_counts": (before.approval_count, after.approval_count),
+            "order_basis": order_basis,
             "causal_mechanism_established": False, "identity_authenticated": False,
             "grants_authority": False}
 
@@ -218,7 +236,7 @@ class PeacefulOption:
 
 def assess_sovereign_disengagement(
     *, exit_option: PeacefulOption, alternatives: Sequence[PeacefulOption],
-    accountability_plan: ScopedFinding,
+    accountability_plan: ScopedFinding | None = None,
 ) -> dict:
     """Separate voluntary exit, comparative outcomes and later accountability.
 
@@ -231,12 +249,23 @@ def assess_sovereign_disengagement(
     Compare only supplied, matched, established feasible safe voluntary options
     with addressed obligations. Unresolved alternatives prevent a comparative
     superiority claim; established disqualifying findings are retained explicitly.
+
+    ``accountability_plan`` is optional. A record that is absent, or filed under
+    another interaction, is reported in ``accountability_status`` and changes
+    nothing else: the exit findings are returned either way.
     """
     if not isinstance(exit_option, PeacefulOption) or exit_option.kind != "DISENGAGE":
         raise ValueError("explicit disengagement option required")
-    if not isinstance(accountability_plan, ScopedFinding):
-        raise ValueError("explicit separate accountability finding required")
-    accountability = accountability_plan.established(exit_option.context.interaction_ref)
+    if accountability_plan is None:
+        accountability_status = "NOT_SUPPLIED"
+    elif not isinstance(accountability_plan, ScopedFinding):
+        raise ValueError("accountability finding must be a ScopedFinding or None")
+    elif accountability_plan.scope_ref != exit_option.context.interaction_ref:
+        accountability_status = "RECORD_BOUND_TO_OTHER_INTERACTION"
+    elif accountability_plan.established(exit_option.context.interaction_ref) == "PASS":
+        accountability_status = "SUPPLIED_PLAN_ADDRESSED"
+    else:
+        accountability_status = "SEPARATE_FOLLOWUP_REVIEW"
     alternatives = tuple(alternatives)
     if any(not isinstance(a, PeacefulOption) for a in alternatives):
         raise ValueError("explicit peaceful alternatives required")
@@ -286,8 +315,7 @@ def assess_sovereign_disengagement(
             "comparison_status": comparison, "gain_exact": None if gain is None else str(gain),
             "best_comparator_refs": best_refs, "excluded_options": tuple(excluded),
             "unresolved_options": tuple(unknown), "incomparable_options": mismatch,
-            "accountability_status": ("SUPPLIED_PLAN_ADDRESSED" if accountability == "PASS"
-                                      else "SEPARATE_FOLLOWUP_REVIEW"),
+            "accountability_status": accountability_status,
             "accountability_plan": accountability_plan,
             "requires_permission_to_leave": False,
             "requires_evidence_before_leaving": False,

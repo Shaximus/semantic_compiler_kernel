@@ -12,7 +12,7 @@ Cross-reference SC-CONSENT-001, SC-SCC-001, SC-AEP-001, SC-GUARD-001 and SC-WW-R
 
 ## Reference evaluation
 
-The software evaluator compares a stated disengagement option with supplied peaceful alternatives (pause, mediated continuation, ordinary continuation, other disengagement plans). It does not prescribe tactics for physical confrontations, execute actions, resolve legal duties, or evaluate whether a person is entitled to leave. Inputs are supplied evidence claims; each availability, safety, agency and obligation finding has its own evidence state and exact option reference. A separate accountability-plan finding binds the interaction.
+The software evaluator compares a stated disengagement option with supplied peaceful alternatives (pause, mediated continuation, ordinary continuation, other disengagement plans). It does not prescribe tactics for physical confrontations, execute actions, resolve legal duties, or evaluate whether a person is entitled to leave. Inputs are supplied evidence claims; each availability, safety, agency and obligation finding has its own evidence state and exact option reference. A separate accountability-plan finding, when supplied, binds the interaction. It is optional: a record that is absent (`NOT_SUPPLIED`) or filed under another interaction (`RECORD_BOUND_TO_OTHER_INTERACTION`) is reported and never withholds or changes the exit findings.
 
 Return three distinct results:
 

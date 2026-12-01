@@ -57,7 +57,7 @@ class CycleInterruptionTests(unittest.TestCase):
         r=self.transition(after=fixed)
         self.assertEqual(r["status"],"CONDITIONAL_POLICY_CORRECTION")
         self.assertEqual(r["corrected_gate_categories"],("G2",))
-        for f in (replace(self.mechanism,finding="FAIL"),replace(self.mechanism,finding="UNKNOWN"),
+        for f in (replace(self.mechanism,finding="UNKNOWN"),
                   replace(self.mechanism,evidence_state="UNVERIFIED")):
             self.assertEqual(self.transition(after=fixed,mechanism_review=f)["status"],
                              "CORRECTION_MECHANISM_REVIEW_REQUIRED")
@@ -159,7 +159,7 @@ class CycleInterruptionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 replace(self.exit,remaining_need=val)
         for kwargs in (dict(exit_option=self.pause),dict(alternatives=(self.pause,self.pause)),
-                       dict(alternatives=({},)),dict(accountability_plan=replace(self.accountability,scope_ref="other"))):
+                       dict(alternatives=({},)),dict(accountability_plan={})):
             with self.assertRaises(ValueError):
                 self.assess_exit(**kwargs)
         for field in ("availability","safety","agency","obligations"):

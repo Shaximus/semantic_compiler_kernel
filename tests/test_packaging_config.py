@@ -53,6 +53,30 @@ class PackagingConfigTests(unittest.TestCase):
         self.assertTrue((REPO / "CANARY.json").is_file())
         self.assertTrue((REPO / "COMMERCIAL_LICENSE.md").is_file())
 
+    def test_compiled_corpus_ships_with_the_package(self) -> None:
+        """The router and Domain Elevator load calibration_output/compiled_entries at run time.
+
+        A wheel without it compiles the same input to a different decision than the
+        source tree, so the corpus and its manifest are package data, not optional extras.
+        """
+        import fnmatch
+        import json
+
+        corpus = REPO / "calibration_output" / "compiled_entries"
+        prefix = "calibration_output/compiled_entries/"
+        globs = [g for g in self.setuptools["package-data"]["semantic_compiler"] if g.startswith(prefix)]
+        self.assertIn(prefix + "manifest.json", globs)
+        listed = [e["file"] for e in json.loads((corpus / "manifest.json").read_text())["entries"]]
+        self.assertTrue(listed)
+        on_disk = sorted(p.name for p in corpus.glob("*.jsonl"))
+        self.assertEqual(sorted(listed), on_disk, "manifest and directory disagree")
+        for name in listed:
+            self.assertTrue(
+                any(fnmatch.fnmatch(prefix + name, g) for g in globs),
+                f"{name} is not matched by any package-data pattern",
+            )
+        self.assertIn("calibration_output/compiled_entries", (REPO / "MANIFEST.in").read_text())
+
     def test_sdist_manifest_includes_provenance_and_commercial_license(self) -> None:
         manifest_path = REPO / "MANIFEST.in"
         self.assertTrue(manifest_path.is_file(), "MANIFEST.in must exist for sdist packaging")
