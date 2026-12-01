@@ -1,6 +1,6 @@
 # Release status and documentation maintenance
 
-**Verified snapshot:** 2026-11-30. This file records source and publication state, not a release or deployment.
+**Verified snapshot:** 2026-12-01. This file records source and publication state, not a release or deployment.
 
 | Surface | State at checkpoint | Authority |
 |---|---|---|
@@ -23,18 +23,18 @@ V5's reference evaluators and proposed entries are not canonical corpus addition
 - For the current default-branch source, clone main and inspect the installed package version.
 - For experimental V5 work, explicitly switch to the candidate branch. Review the RC3 migration notes and RC6 scope. Do not install candidate software expecting production authorization or stable behavior.
 
-The [README](../README.md) documents the checkout and links to the active candidate. Historical evidence READMEs, patch provenance, source hashes, commercial plan entitlements and frozen release manifests are not rolling version dashboards.
+The [README](../README.md) documents the checkout and links to the active candidate. See [production integration and readiness](PRODUCTION_READINESS.md) for the packaging gap, API boundaries and deployment acceptance checklist. Historical evidence READMEs, patch provenance, source hashes, commercial plan entitlements and frozen release manifests are not rolling version dashboards.
 
 ## About description
 
 Recommended version-neutral GitHub About text (to avoid repeating stale counts and version strings):
 
-> Reflexion Semantic Compiler Kernel: evidence-conditioned semantic compilation, schema-validated training data, cross-domain invariant mapping, indexed retrieval, consent and authority reference checks, and bilateral authentication. See README for release and candidate status.
+> Reflexion Semantic Compiler Kernel: evidence-conditioned semantic compilation, schema-checked dataset export, cross-domain invariant mapping, indexed retrieval, consent and authority reference checks, and a bilateral authentication reference. See README for release and candidate status.
 
 A maintainer can change the About text using the settings gear beside About, or the authenticated GitHub CLI:
 
 ```bash
-gh repo edit Shaximus/semantic_compiler_kernel --description 'Reflexion Semantic Compiler Kernel: evidence-conditioned semantic compilation, schema-validated training data, cross-domain invariant mapping, indexed retrieval, consent and authority reference checks, and bilateral authentication. See README for release and candidate status.'
+gh repo edit Shaximus/semantic_compiler_kernel --description 'Reflexion Semantic Compiler Kernel: evidence-conditioned semantic compilation, schema-checked dataset export, cross-domain invariant mapping, indexed retrieval, consent and authority reference checks, and a bilateral authentication reference. See README for release and candidate status.'
 ```
 
 The repository file-editing connection cannot update the About setting or publish releases. This documentation refresh does not claim either action.

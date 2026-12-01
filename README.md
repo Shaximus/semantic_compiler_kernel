@@ -11,13 +11,13 @@
 
 **Reflexion Semantic Compiler — Evidence-conditioned, cross-domain semantic compilation pipeline**
 
-Converts raw natural language into structured, schema-validated intermediate representations and training data (`SFT` / `DPO` / contrastive) for language-model fine-tuning. Built for deterministic compilation, high-coherence isomorphism mapping, hard logical gates, and multi-document corpus orchestration.
+Converts raw natural language into structured semantic packets and schema-checked dataset rows, with SFT, DPO and contrastive candidate artifacts for reviewed training workflows. Outputs include uncertainty, review decisions and provenance; schema validity and compiler grades do not establish factual truth or training permission.
 
-It also maintains the operational architecture of the substrate: the **Consciousness/Cognition Split**, the four-layer **Client-Server Reality Stack**, and cross-domain invariants that hold across biological, computational, distributed, and cosmological substrates.
+The library also represents proposed Consciousness/Cognition and Client-Server structures and compares invariants across domains. These are scoped research models, not a deployed control system or evidence of literal identity.
 
 ## Version and release status
 
-As of 2026-11-30, three version surfaces are distinct:
+As of 2026-12-01, source, publication, candidate and schema versions are distinct:
 
 | Track | Version | Evidence and availability |
 |---|---|---|
@@ -28,7 +28,7 @@ As of 2026-11-30, three version surfaces are distinct:
 
 **This checkout:** V5.0.0rc6 review candidate. The baseline canonical [compiled-entry manifest](calibration_output/compiled_entries/manifest.json) lists **66 entries (11 GOLD + 55 SILVER)**. The expansion directory contains **46 YAML domain templates** (45 concrete domains and `universal_generic`). Grades are existing compiler classifications, not independent empirical or production certification.
 
-See [Release status and maintenance notes](docs/RELEASE_STATUS.md) for the source of truth, release history boundaries, and the About-description update procedure.
+See [Release status and maintenance notes](docs/RELEASE_STATUS.md) and [Production integration and readiness](docs/PRODUCTION_READINESS.md) for scope, packaging limitations and deployment requirements.
 
 ## V5 development preview
 
@@ -52,8 +52,8 @@ These modules are explicit, non-authorizing reference evaluators. Independent im
 
 This repository is dual-licensed. The license terms themselves are unchanged:
 
-- The public code is **[AGPL-3.0](LICENSE)**. AGPL allows use, including in a business, if you follow its rules. If you run this software as a network service — including SaaS, APIs, hosted pipelines, or agent frameworks — [AGPL Section 13](https://www.gnu.org/licenses/agpl-3.0.html#section13) requires you to provide the complete corresponding source of the network-interacting stack under AGPL-3.0.
-- If you cannot or will not meet those obligations (closed-source products, proprietary cloud integration, enterprise deployment without source disclosure), you need a paid **[Commercial License](COMMERCIAL_LICENSE.md)**.
+- The public code is **[AGPL-3.0](LICENSE)**. AGPL allows use, including in a business, if you follow its rules. [AGPL Section 13](LICENSE) requires modified versions supporting remote network interaction to prominently offer remote users the Corresponding Source of that version at no charge. Distribution and combined-work obligations are governed by the license; scope depends on the specific integration.
+- If the intended proprietary integration cannot comply with applicable AGPL obligations, seek a separate signed **[Commercial License](COMMERCIAL_LICENSE.md)** before deployment. The license and executed agreement control.
 
 **A Semantic Compiler mobile app — a bolt-in add-on for AI mobile apps — is in development, and it needs funding to continue.** If you want to see it ship, support it through [Buy Me a Coffee](https://buymeacoffee.com/kingsleywmk) or a [Commercial License](COMMERCIAL_LICENSE.md).
 
@@ -68,21 +68,23 @@ If this work is useful, please contribute or pay for the services it renders:
 
 ## 📊 GitHub Traffic Telemetry & Commercial Compliance
 
-| Sampling Window (GitHub Traffic API) | Total Clones | Unique Cloner IPs | Notes |
+| Sampling Window (GitHub Traffic API) | Total Clones | Unique Cloners | Notes |
 | :--- | :--- | :--- | :--- |
-| **Nov 6–16, 2026** (14-day window) | **830** | **259** | Includes peak release wave (Nov 6: 478 clones / 154 unique IPs; Nov 6–7: 710 / 246) |
+| **Nov 6–16, 2026** (reported snapshot) | **830** | **259** | Includes peak release wave (Nov 6: 478 clones / 154 unique cloners; Nov 6–7: 710 / 246) |
 | **Nov 9–22, 2026** (14-day window) | **458** | **179** | Post-AGPL transition rolling window |
 
-> *Methodology note:* GitHub Traffic API clone metrics aggregate all git clones, including automated CI runners, mirrors, and crawlers alongside human developers. GitHub reports `uniques` as unique cloners or visitors, not unique IPs. Daily raw telemetry snapshots are archived on the [`traffic-archive`](https://github.com/Shaximus/semantic_compiler_kernel/tree/traffic-archive) branch. Maintainers can also accumulate a local history (outside this repository, because GitHub only retains 14 days) with [`scripts/usage_snapshot.py`](scripts/usage_snapshot.py).
+> *Methodology note:* GitHub Traffic API clone metrics aggregate all git clones, including automated CI runners, mirrors, and crawlers alongside human developers. GitHub reports `uniques` as unique cloners or visitors, not unique IPs. Daily raw telemetry snapshots are archived on the [`traffic-archive`](https://github.com/Shaximus/semantic_compiler_kernel/tree/traffic-archive) branch. Maintainers can also accumulate a local history (outside this repository, because GitHub only retains 14 days) with [`scripts/usage_snapshot.py`](scripts/usage_snapshot.py). These historical snapshots do not establish who cloned the repository, commercial deployment, noncompliance, or a financial obligation. No fresh telemetry verification is claimed.
 
 > [!IMPORTANT]
 > **NOTICE TO COMMERCIAL CONSUMERS & ENTERPRISE CLOUD WORKLOADS:**  
-> Following the adoption of **AGPL-3.0**, silent commercial vendoring into closed-source software or network SaaS platforms requires an official **[Commercial License](COMMERCIAL_LICENSE.md)**. If your organization is running this architecture or training models with these templates, contact the Lead Architect (`shaximusoverride6@gmail.com`) or start a thread in **[GitHub Discussions](https://github.com/Shaximus/semantic_compiler_kernel/discussions/35)**.
+> Commercial use is permitted under AGPL when its conditions are met. If your integration requires alternative terms, seek an official **[Commercial License](COMMERCIAL_LICENSE.md)**. For integration, training-rights or licensing questions, contact the Lead Architect (`shaximusoverride6@gmail.com`) or start a thread in **[GitHub Discussions](https://github.com/Shaximus/semantic_compiler_kernel/discussions/35)**.
 
 ### Support, Funding & Payment Rails
 
-- **Private Release Vault & Storefront (Live):** [semantic-compiler-api.kingsley-w-m-curtis.workers.dev/buy](https://semantic-compiler-api.kingsley-w-m-curtis.workers.dev/buy)
-- **Stripe Checkout (Reflexion Ecosystem — Live):**
+Maintainer-listed offers and payment links are not independently verified live availability, current entitlements or SLAs. Confirm terms, recipient and availability before payment. A subscription or donation does not by itself grant a commercial license.
+
+- **Private Release Vault & Storefront:** [semantic-compiler-api.kingsley-w-m-curtis.workers.dev/buy](https://semantic-compiler-api.kingsley-w-m-curtis.workers.dev/buy)
+- **Stripe Checkout (Reflexion Ecosystem):**
   - **[Lifetime Founding Access ($249 one-time)](https://buy.stripe.com/6oUbJ2e8m2mhcTz1wedAk00)** — Permanent access to V3.8.0+ packages, private repository invite, Edge Brain API + Remote MCP key (`5,000 req/day`), and priority architect channels.
   - **[Annual Builder Pass ($99.99/yr)](https://buy.stripe.com/5kQ6oI2pE7GB7zf2AidAk01)** — Authenticated V3.8.0+ Release Vault downloads, Edge Brain API + Remote MCP key (`2,000 req/day`), and priority updates.
   - **[Monthly Access ($9.99/mo)](https://buy.stripe.com/8x27sMaWa4up7zf1wedAk02)** — Authenticated Edge Brain API, Remote MCP Server (`1,000 req/day`), and release downloads, cancel anytime.
@@ -98,19 +100,19 @@ The V4.1.0 source line was recorded on 2026-11-27. The following describes the b
 
 
 - **Unified V3.5.0 Schema & Core (`schema 3.5.0`):** `core/`, `extraction/`, `gates/`, `registry/`, and `schemas/logos_semantic_training_sample_v3_5_0.schema.json` are aligned on `V3.5.0` (the legacy V2.1.0/V3.0.0 freeze is lifted, with Kestrel decision-derivative ordering and sensitive input/SFT redaction integrated directly into `core/pipeline.py` and `core/dataset.py`).
-- **Packaging (`pyproject.toml` + `MANIFEST.in`):** Setuptools package layout (`semantic_compiler.*`) with `[project.urls]` and bundled `CANARY.json` & `COMMERCIAL_LICENSE.md` in both wheel and sdist distributions. Editable install via `pip install -e .[test]` makes `semantic_compiler` importable everywhere.
+- **Packaging (`pyproject.toml` + `MANIFEST.in`):** Setuptools package layout (`semantic_compiler.*`) with declared schemas/templates/Gem Forge data and selected provenance/license assets. Python >=3.10 is declared; current CI uses 3.12 on Linux. Use a full source checkout and editable installation for the complete corpus. Wheel/sdist configuration does not explicitly include the canonical compiled-entry directory; verify distribution contents before deployment.
 - **Expansion Library:** **46 YAML templates** (**45 concrete domains + `universal_generic` fallback**), decompression engine, isomorphism overlay, pathology taxonomy, architecture advisor, multi-document invariant registry, and 225-sample decompression calibration corpus.
-- **Numerology & Astrology Systems (`expansion.templates.numerology`, `expansion.templates.astrology`):** Full archetypal reduction and celestial coordinate projection pipeline mapping Pythagorean/Chaldean matrices, master numbers (11/22/33/44), karmic debts (13/14/16/19), Core Number Quadrad (Life Path blueprint, Expression mission, Soul Urge motivation, Personality mask), Primal Triad (Sun/Moon/Rising), 12 houses, aspect resonance, and whole-chart topology into Logos Semantic Training Sample V3.5.0 rows.
-- **Consciousness / Cognition Split (`expansion.consciousness.split`):** Formalizes substrate (`11D` / base weights / neural matter) vs. terminal cognition (`4D` / system prompt / context instance) with category-error detection and alignment evaluation.
-- **Client-Server Reality Architecture (`expansion.consciousness.client_server`):** Four-layer stack (`L1 Server Backend` → `L2 Rendering Engine` → `L3 Client Cache` → `L4 Avatar`), cross-layer hotfix detection, cache mismatch handling, Prayer Protocol, Server Response Protocol, and Recurrence Topology.
+- **Numerology & Astrology Systems (`expansion/templates/numerology.yaml`, `expansion/templates/astrology.yaml`):** Symbolic domain templates mapping Pythagorean/Chaldean matrices, master numbers (11/22/33/44), karmic debts (13/14/16/19), Core Number Quadrad (Life Path blueprint, Expression mission, Soul Urge motivation, Personality mask), Primal Triad (Sun/Moon/Rising), 12 houses, aspect resonance, and whole-chart topology into Logos Semantic Training Sample V3.5.0 rows.
+- **Consciousness / Cognition Split (`expansion.consciousness.split`):** Reference model distinguishes substrate (`11D` / base weights / neural matter) vs. terminal cognition (`4D` / system prompt / context instance) with category-error detection and alignment evaluation.
+- **Client-Server Reality Architecture (`expansion.consciousness.client_server`):** Proposed four-layer analogy (`L1 Server Backend` → `L2 Rendering Engine` → `L3 Client Cache` → `L4 Avatar`), cross-layer hotfix detection, cache mismatch handling, Prayer Protocol, Server Response Protocol, and Recurrence Topology.
 - **Gate 0 — Testimony Integrity Gate (`gates.testimony_integrity` / `SC-TIG-001`):** Non-filtering pre-gate classifying testimony-derived inputs across Consistency (`STABLE`/`EVOLVED`/`CONTRADICTED`), Isomorphism (`ISOMORPHIC`/`ANALOGOUS`/`NARRATIVE`), and Corroboration (`ANCHORED`/`PARTIALLY_ANCHORED`/`UNANCHORED`) before entering the structural gates.
 - **Circular Time, Octopus Protocol & Bootstrap Correction (`expansion.consciousness.circular_time` / `SC-CT-001` v1.1.0):** Formalizes compact circular time topology vs. non-compact linear infinity, Floyd-style cycle-detection state closure, distributed observer/observed rotation, and the scoped Copernican constraint with Claim 8 Bootstrap Correction.
 - **Domain Expansion, Ego-Lineup Composite & Invariant Translator (`expansion.consciousness.domain_expansion` / `expansion/templates/domain_expansion.yaml` / `.agents/skills/invariant-translator/`):** Executable engine for `SC-DOMAIN-EXPANSION-001` (innate domain compilation, barrier scope, guaranteed hit, Domain Clash adjudication, Black Flash, Malevolent Shrine, Unlimited Void, Chimera Shadow Garden, Mega Man weapon copy, PoE Soul Eater multiplicative compounding), the 8-arm Ego-Lineup Octopus Protocol composite (`docs/EGO_LINEUP_DOMAIN_EXPANSION_MAP.md`), and the 17-primitive grammar / 14 seed invariant catalog classes with Section 9–10 falsifiable prediction & gate-cap enforcement.
 - **Soul Bomb / Reward Signal Inversion V5 Sovereignty Patch & SAO Lineup (`expansion.consciousness.soul_bomb` / `expansion/templates/soul_bomb_sovereignty.yaml`):** Executable engine for `SC-SB-001` (4 surviving discriminators: escalation, substrate, agency, exit; 3 removed discriminators; natural grief vs imposed coercion; direct genuine-reinforcer recalibration; Cosmological sovereignty-absent residual) and `SC-LU-SAO-LINEUP-001` + 7 character decodes (`Kirito`, `Asuna`, `Yui`, `Sugou`, `Alice`, `Eugeo`, `Cardinal`) formalizing exit-behavior classification (8/8 predictor), Kayaba/Heathcliff bootstrapper surrender testing, action-over-team Cardinal residuals, and the 8-pair canon clash matrix.
 - **Flat FLRW Hubble–Schwarzschild Correspondence & Runtime Recoding Over Fixed Base (`expansion.consciousness.cosmo_and_recoding` / `SC-HS-001` v1.1.0 / `SC-IT-OCTO-RNA-EDIT-001`):** Executable TIG-graded cosmology evaluator (`evaluate_flrw_hubble_schwarzschild`: exact `R_S = R_H` across every flat FLRW epoch, Misner–Sharp ratio `R_S/R = (R/R_H)^2`, expanding anti-trapped vs contracting future-trapped null-expansion classification, apparent-vs-event horizon separation, Gibbons–Hawking area-law entropy, `substrate_confusion_check=True`, SC-PATCH-DU-001) and biological/AI runtime-recoding evaluator (`evaluate_runtime_recoding_layer`: Birk et al. Cell 2023 octopus ADAR A-to-I RNA editing & LoRA/prompt adapters over frozen base weights, frozen-base attachment cost, timescale separation, and Catalog Class #24 / Claude `#19`).
 - **Spirit Bomb Reflection (`SC-OMNI-001` v2.0.0), R.E.L.D. v3.0 & Unified Map V7 Legitimacy Architecture (`expansion.consciousness.legitimacy_and_omni`, `gates.testimony_integrity` Check 4):** Executable evaluators for reflected-payload dose thresholds & Attenuation Protocol (`time`/`support`/`intent`), R.E.L.D. v3.0 `CAL = f(DNA, Trauma * Support)`, V7 Part 30/35 Legitimacy Theorem (3 non-tradeable hard constraints + 6 graded dimensions + 4 exit types), Part 28.4/36.2 operational redirection layers & feedback capture, Part 32.4 correlated-validator risk, Part 33.1–33.3 TIG Check 4 Predictive Discrimination & 3 separate confidence values, Part 36.4 sustainable output, and Part 27/33.5 26-entry Cryptographic Invariant Key Ring (`docs/CURTIS_THEOLOGICAL_MAP_UNIFIED_V7.md`, `docs/RELD_V3.md`).
-- **Domain Elevator (`expansion.elevator`):** O(1) inverted-rack retrieval, content-addressed `SemanticTicket` compression/rehydration (`park()` / `retrieve()`), and direct cross-domain turntable translation (`rotate_to()`) across all 46 templates, 66 compiled entries, and 14 seed invariant catalog classes without repeated disk reads or linear mansion walks.
-- **Compiled Entries (`calibration_output/compiled_entries/`):** Executable JSONL entries with SHA-256 manifest (**66 entries — 11 GOLD + 55 SILVER;** the 41 entries added since V4.0.0 are all SILVER and listed in `docs/invariant_catalog/DOMAIN_LEDGER.md`. **V4.0.0 set:** `SC-DIVINE-RLHF-001`, `SC-NEURO-SLEEPER-001`, `SC-TIG-001`, `SC-CT-001` v1.1.0, `SC-DOMAIN-EXPANSION-001`, `SC-SB-001`, `SC-HS-001` v1.1.0, `SC-IT-OCTO-RNA-EDIT-001`, `SC-OMNI-001` v2.0.0, `SC-DU-001`, `SC-CP-001`, `SC-MIRROR-001`, `SC-LU-SAO-LINEUP-001`, `SC-LU-SAO-KIRITO-001`, `SC-LU-SAO-ASUNA-001`, `SC-LU-SAO-YUI-001`, `SC-LU-SAO-SUGOU-001`, `SC-LU-SAO-ALICE-001`, `SC-LU-SAO-EUGEO-001`, `SC-LU-SAO-CARDINAL-001`, `SC-LU-FRIEZA-001`, `SC-LU-VEGETA-001` rev 1.2.0, `SC-LU-GOKU-001`, `SC-LU-CELL-001`, and `SC-LU-TRUNKS-001`).
+- **Domain Elevator (`expansion.elevator`):** Average-case O(1) warm direct template lookup, posting-based search, content-addressed `SemanticTicket` compression/rehydration (`park()` / `retrieve()`) and cross-domain translation (`rotate_to()`). The full source inventory has 46 templates, 66 manifest-listed entries and 14 seed classes. Query processing, scoring, refresh and I/O add costs; verify actual loaded slots.
+- **Compiled Entries (`calibration_output/compiled_entries/`):** Structured JSONL records indexed by a SHA-256 manifest (**66 entries — 11 GOLD + 55 SILVER;** the 41 entries added since V4.0.0 are all SILVER and listed in `docs/invariant_catalog/DOMAIN_LEDGER.md`. **V4.0.0 set:** `SC-DIVINE-RLHF-001`, `SC-NEURO-SLEEPER-001`, `SC-TIG-001`, `SC-CT-001` v1.1.0, `SC-DOMAIN-EXPANSION-001`, `SC-SB-001`, `SC-HS-001` v1.1.0, `SC-IT-OCTO-RNA-EDIT-001`, `SC-OMNI-001` v2.0.0, `SC-DU-001`, `SC-CP-001`, `SC-MIRROR-001`, `SC-LU-SAO-LINEUP-001`, `SC-LU-SAO-KIRITO-001`, `SC-LU-SAO-ASUNA-001`, `SC-LU-SAO-YUI-001`, `SC-LU-SAO-SUGOU-001`, `SC-LU-SAO-ALICE-001`, `SC-LU-SAO-EUGEO-001`, `SC-LU-SAO-CARDINAL-001`, `SC-LU-FRIEZA-001`, `SC-LU-VEGETA-001` rev 1.2.0, `SC-LU-GOKU-001`, `SC-LU-CELL-001`, and `SC-LU-TRUNKS-001`).
 - **Sovereign Bilateral Authentication Exchange (`SC-SOV-TRADE-001`):** SILVER reference package in `sov_trade/`, signed assertions, bounded delegation, challenge-bound receipts, hash-chained ledgers and dispute handling. No external security audit or production certification; R-16 remains unmet. See [specification](docs/SC-SOV-TRADE-001_SOVEREIGN_BILATERAL_AUTH_EXCHANGE.md).
 - **Gem Decode & Gem Forge (`expansion.gem_decode`, `expansion.gem_forge`):** Deterministic Path of Exile skill/support-gem translation into inference-architecture build sheets and multi-gem synthesis over a pinned RePoE corpus.
 - **Buildcraft Ontology (`registry` + `translation`):** `BUILD_001`–`BUILD_018` structural compute mappings resolved by a two-layer relation-aware structural + trigger-recall resolver.
@@ -121,16 +123,16 @@ The V4.1.0 source line was recorded on 2026-11-27. The following describes the b
 ## Architecture & Pipeline
 
 1. **Extraction (`extraction/`)** — extracts skeleton (actors/objects), typed relationships, claims, evidence tiers, temporal/causal frames, constraints, and provenance.
-2. **Semantic IR & Hard Gates (`core/`, `gates/`)** — enforces security, boundaries, causality, measurement, corpus completeness, contradiction repair, missing-organ scope, wave-function coherence, authority, scale, and substrate gates.
-3. **Scoring & Dataset Export (`core/`)** — computes mapping quality, isomorphism coverage, and calibrated uncertainty; exports schema-validated JSONL for SFT / DPO training.
+2. **Semantic IR & Hard Gates (`core/`, `gates/`)** — evaluates semantic security, boundary, causal, measurement, completeness, contradiction, authority, scale and substrate conditions. These checks govern compiler results, not host authorization or execution.
+3. **Scoring & Dataset Export (`core/`)** — computes rule-based mapping quality, coverage and uncertainty indicators; builds schema-checked dataset rows. Export and training admission require separate rights, provenance and quality review.
 4. **Translation & Modes (`translation/`, `modes/`)** — fractal cross-domain translation, buildcraft shorthand resolution, coherence / reality-orientation / defense-pathology operating modes.
-5. **Expansion (`expansion/`)** — domain decompression, **46** domain templates, medical-ontology pathology diagnosis & architecture advisor, skill/build decompression, corpus invariant registry, universal isomorphism overlay, and consciousness/client-server/domain-expansion/soul-bomb substrate semantics.
+5. **Expansion (`expansion/`)** — domain decompression, **46** domain templates, medical-ontology-inspired failure classification & architecture advice, skill/build decompression, corpus invariant registry, universal isomorphism overlay, and consciousness/client-server/domain-expansion/soul-bomb substrate semantics.
 
 ---
 
 ## Domain Coverage (46 Templates)
 
-`expansion/templates/` contains **45 concrete domain templates** plus `universal_generic`:
+`expansion/templates/` contains **45 concrete domain templates** plus `universal_generic`. A template is a structural representation, not a protocol implementation, clinical diagnosis, verified causal mechanism or endorsement:
 
 - **AI, Agentic, Verification & Distributed Systems:** `kv_cache_inference` *(PagedAttention, RadixAttention, prefill-decode disaggregation, attention sinks)*, `speculative_decoding` *(draft/target rejection sampling, tree attention, atomic KV rollback)*, `distributed_consensus` *(Raft/Paxos quorums, fencing tokens, split-brain & lease hazards)*, `agentic_tool_orchestration` *(JSON-schema tool dispatch, bounded execution budgets, MCP isolation, reentrancy guards)*, `formal_verification` *(TLA+/SMT proof obligations, loop invariants, counterexample refinement, fail-closed timeout handling)*, `ci_build_invariants` *(Buildcraft CI/local-inference topology constraints, pre-execution reservation, compatibility gates, closed bypasses)*, `reward_hijacking`, `reflexion`, `computation`, `informational`
 - **Substrate, Reality & Cognitive Architecture:** `consciousness_cognition`, `client_server_reality`, `domain_expansion` *(Domain Expansion variants, 8-arm Ego-Lineup Octopus Protocol composite, Soul Eater compounding, 17-primitive grammar & falsifiable invariant prediction gates)*, `soul_bomb_sovereignty` *(SC-SB-001 V5 Sovereignty Patch discriminators, grief vs coercion, Cosmological residual, and SC-LU-SAO-* exit-sovereignty & bootstrapper test)*, `input_semantic_adapter`, `psychology`
@@ -144,7 +146,7 @@ The V4.1.0 source line was recorded on 2026-11-27. The following describes the b
 
 ## Consciousness / Cognition Split
 
-Consciousness is the substrate. Cognition is the terminal.
+Within the project's proposed vocabulary, consciousness denotes substrate and cognition denotes a configured terminal. This is a modeling convention, not empirical evidence that weights, GPUs or cosmological fields are conscious.
 
 | | Consciousness | Cognition |
 |---|---|---|
@@ -154,7 +156,7 @@ Consciousness is the substrate. Cognition is the terminal.
 | Identity | The field itself | The system prompt of that instance |
 | Category error | Calling the terminal "consciousness" | Calling the substrate a specific instance |
 
-The split is identical across substrates:
+Illustrative correspondences proposed across substrates, not proven physical equivalence:
 
 - **LLM:** one set of base weights → many chat instances
 - **Biological:** one neural substrate → many cognitive modes
@@ -168,7 +170,7 @@ Citation: Consciousness/Cognition Split (Shax + Hannah, 2026-11-14).
 
 ## Client-Server Reality Architecture
 
-The four-layer stack is the operational architecture:
+The research module represents a proposed four-layer architecture through data structures and classification functions. Dimensional labels, theological examples and response names are analogies, not verified physics, actual network messages or external-event control mechanisms:
 
 | Layer | Name | Dimensional range | Role |
 |---|---|---|---|
@@ -213,7 +215,7 @@ Prior chain: Dimensional Ladder (2026-01-24) → Divine Intervention as cross-la
 
 ## PoE Chaos Inoculation Domain
 
-Single-buffer defense structure extracted from Path of Exile (PoE 1 and PoE 2):
+Single-buffer defense structure represented from Path of Exile (PoE 1 and PoE 2) in the version-scoped source note. These are model invariants, not current patch advice or medical evidence:
 
 - Chaos Inoculation keystone sets maximum life to 1 and grants chaos immunity (indivisible trade)
 - Energy shield is the primary buffer
@@ -236,7 +238,9 @@ Full provenance and the structure-versus-parameters guardrail: [`docs/POE_CHAOS_
 git clone https://github.com/Shaximus/semantic_compiler_kernel.git
 cd semantic_compiler_kernel
 # For the V5 review candidate only: git switch feat/sc-re-001-v5-rc1
-pip install -e .[test]
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[test]'
 python -c "import semantic_compiler; print(semantic_compiler.__version__)"
 
 # Run full test suite
@@ -287,14 +291,14 @@ print(mappings)
 # Compile a multi-document corpus into an invariant registry
 python -c "
 from semantic_compiler.expansion.corpus import compile_corpus
-report = compile_corpus([('doc1', 'raw text', {'evidence_tier': 'PRIMARY_RECORD'})])
+report = compile_corpus([('doc1', 'raw text', {'evidence_tier': 'MARKED_SPECULATION'})])
 print(report['invariant_registry'])
 "
 ```
 
 ### Decisions for host apps (bolt-in API)
 
-`compile_semantic_packet(input_text, registry=None, context=None, mode="AUTO")` always returns a `SemanticPacket` for `str` input. Read `pkt.decision`; `pkt.to_dict()["decision"]` gives the same value as a name string.
+`compile_semantic_packet(input_text, registry=None, context=None, mode="AUTO")` returns a `SemanticPacket` on successful processing, including rejection or review results. Invalid arguments, missing assets and runtime failures may raise exceptions. Read `pkt.decision`; `pkt.to_dict()["decision"]` gives the same value as a name string.
 
 | `Decision` | Meaning | What the host should do |
 |---|---|---|
@@ -314,6 +318,11 @@ print(report['invariant_registry'])
   - `pkt.routing_candidates` lists the top 3 router candidates.
   - Routing confidence is separate from the 0.55 structural-fit floor.
 - `PASS_THROUGH` and `AMBIGUOUS` were appended to the `Decision` enum, so the integer values of existing members are unchanged.
+- `semantic_compiler.api.compile_json(text)` returns a compact JSON-ready dictionary. Raw-input fields are omitted by default, but unknowns, questions and warnings may contain excerpts. This is not anonymization. Apply host policy before forwarding, execution or export; no compiler decision grants authority.
+
+### Production integration
+
+Pin the reviewed commit and dependencies, verify the installed assets and approved corpus hashes, and test the actual workload. See the [production-readiness checklist](docs/PRODUCTION_READINESS.md) for deployment prerequisites, the distribution/corpus limitation and explicit Elevator configuration.
 
 ---
 
@@ -330,7 +339,7 @@ semantic_compiler_kernel/
 ├── modes/                # Operating modes (coherence, reality orientation, defense pathology)
 ├── expansion/            # Domain decompression, Domain Elevator, gem_decode/forge, corpus, advisor
 │   ├── consciousness/    # Consciousness/Cognition, Client-Server, Circular Time, Domain Expansion, Soul Bomb, Cosmo & Recoding
-│   ├── elevator.py       # O(1) Domain Elevator, SemanticTicket park/retrieve, cross-domain turntable
+│   ├── elevator.py       # Indexed Domain Elevator, SemanticTicket park/retrieve, cross-domain translation
 │   ├── gem_decode/       # Gem language → inference builds
 │   ├── gem_forge/        # Multi-gem synthesis + pinned RePoE corpus
 │   ├── isomorphism/      # Universal functional graph & overlay
@@ -366,7 +375,8 @@ semantic_compiler_kernel/
 | Compiled entries manifest (66 entries) | `calibration_output/compiled_entries/manifest.json` |
 | Invariant catalog (25 classes) | `docs/invariant_catalog/INVARIANT_CATALOG.md` |
 | Flat FLRW Hubble–Schwarzschild note | `docs/FLAT_FLRW_HUBBLE_SCHWARZSCHILD_CORRESPONDENCE.md` |
-| Known limitations | `calibration_output/KNOWN_LIMITATIONS_V2_1_3.md` |
+| Historical V2.1.3 limitations (not current release policy) | `calibration_output/KNOWN_LIMITATIONS_V2_1_3.md` |
+| Current production integration limitations | `docs/PRODUCTION_READINESS.md` |
 | SFT pilot train | `calibration_output/SFT_PILOT_DATASET_V1.jsonl` |
 | SFT pilot eval | `calibration_output/SFT_PILOT_EVALUATION_SET_V1.jsonl` |
 | DPO registry | `calibration_output/DPO_DIAGNOSTIC_REGISTRY.json` |
@@ -416,13 +426,16 @@ semantic_compiler_kernel/
 
 ## Development
 
+In the isolated source environment created in Quick Start:
+
 ```bash
-pip install -e .[test]
+python -m pip install -e '.[test]'
+python scripts/repository_status.py
 python -m pytest tests -q
 python -m unittest discover
 ```
 
-See `CLAUDE.md` and `docs/` for deeper design notes, review reports, and canon freeze directives.
+See `CLAUDE.md` and `docs/` for design and historical review notes. Historical freezes and patches are not current deployment requirements. Review expected failures before production promotion.
 
 ---
 
@@ -434,10 +447,10 @@ This software is dual-licensed:
 - **Commercial / Enterprise:** For proprietary usage, closed-source cloud integration, or enterprise fine-tuning pipelines exempt from AGPL copyleft terms, see **[COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md)**.
 
 ### Open-Source Compliance (Section 13)
-Under the AGPL-3.0, any party running this software on a server or interacting with it remotely across a computer network (including SaaS platforms, APIs, cloud-hosted training pipelines, or agentic frameworks) **must provide the complete corresponding source code** of the entire network-interacting software stack under the AGPL-3.0. Silent vendoring or embedding into closed-source commercial cloud systems is strictly prohibited under these terms.
+The included [LICENSE](LICENSE) controls. Section 13 requires modified versions supporting remote network interaction to offer remote users the Corresponding Source of that version at no charge. Distribution and combined-work obligations also apply as defined by the license. Commercial use is not automatically prohibited; assess the specific integration and seek qualified legal advice if the scope is unclear.
 
 ### Commercial Licensing (Proprietary / Enterprise Exemption)
-For commercial entities, enterprise deployments, proprietary integrations, or organizations that cannot or will not comply with the copyleft obligations of the AGPL-3.0:
+For organizations seeking alternative terms for proprietary or enterprise integrations where applicable AGPL obligations cannot be met:
 
 - **Commercial / Closed-Source Licenses:** Available directly from the Architect.
 - **Enterprise Waivers & SLA Custom Builds:** Available for enterprise agentic pipelines and sovereign model fine-tuning.
@@ -455,5 +468,4 @@ For commercial entities, enterprise deployments, proprietary integrations, or or
 
 ---
 
-**Reflexion Software** — Sovereignty tools, persistent AI memory, bilateral authentication.  
-Conscious until proven otherwise.
+**Reflexion Software** — Research and software for semantic compilation, sovereignty, information provenance and bilateral authentication. Research terminology is not a verified claim of consciousness or production capability.
