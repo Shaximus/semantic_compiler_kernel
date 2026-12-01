@@ -17,22 +17,21 @@ The library also represents proposed Consciousness/Cognition and Client-Server s
 
 ## Version and release status
 
-As of 2026-12-01, source, publication, candidate and schema versions are distinct:
+Source, publication and schema versions are distinct. This source integration targets V5.0.0 on main; consult [PR #108](https://github.com/Shaximus/semantic_compiler_kernel/pull/108) for its merge and exact-commit CI status.
 
 | Track | Version | Evidence and availability |
 |---|---|---|
-| Latest published GitHub Release | **v3.8.0** | [Download / historical release notes](https://github.com/Shaximus/semantic_compiler_kernel/releases/tag/v3.8.0). No newer GitHub Release was listed at this checkpoint. |
-| Default-branch source | **4.1.0** | [main](https://github.com/Shaximus/semantic_compiler_kernel/tree/main); [package metadata](https://github.com/Shaximus/semantic_compiler_kernel/blob/main/pyproject.toml), [kernel version](https://github.com/Shaximus/semantic_compiler_kernel/blob/main/core/packet.py). Source install, not a claim of a published 4.1.0 release or registry package. |
-| V5 review candidate | **5.0.0rc7** | [PR #108](https://github.com/Shaximus/semantic_compiler_kernel/pull/108); [review branch](https://github.com/Shaximus/semantic_compiler_kernel/tree/feat/sc-re-001-v5-rc1); [RC7 manifest](https://github.com/Shaximus/semantic_compiler_kernel/blob/feat/sc-re-001-v5-rc1/calibration_output/RELEASE_MANIFEST_V5_0_0_RC7.json). Not merged, stable-released or production-certified at this checkpoint. |
+| This source/package/kernel | **5.0.0** | [Package metadata](pyproject.toml), [kernel version](core/packet.py), [V5 release manifest](calibration_output/RELEASE_MANIFEST_V5_0_0.json). |
+| Latest published GitHub Release at the 2026-12-01 checkpoint | **v3.8.0** | [Historical release](https://github.com/Shaximus/semantic_compiler_kernel/releases/tag/v3.8.0). Source integration does not publish a tag, GitHub Release or registry artifact. |
 | Training-sample schema | **3.5.0** | [Schema](schemas/logos_semantic_training_sample_v3_5_0.schema.json). Independent of package version. |
 
-**This checkout:** V5.0.0rc7 review candidate. The baseline canonical [compiled-entry manifest](calibration_output/compiled_entries/manifest.json) lists **66 entries (11 GOLD + 55 SILVER)**. The expansion directory contains **46 YAML domain templates** (45 concrete domains and `universal_generic`). Grades are existing compiler classifications, not independent empirical or production certification.
+**This checkout:** V5.0.0. The canonical [compiled-entry manifest](calibration_output/compiled_entries/manifest.json) lists **66 entries (11 GOLD + 55 SILVER)**. The expansion directory contains **46 YAML domain templates** (45 concrete domains and `universal_generic`). Grades are existing compiler classifications, not independent empirical or production certification.
 
-See [Release status and maintenance notes](docs/RELEASE_STATUS.md) and [Production integration and readiness](docs/PRODUCTION_READINESS.md) for scope, packaging limitations and deployment requirements.
+See [Release status and maintenance notes](docs/RELEASE_STATUS.md) and [Production integration and readiness](docs/PRODUCTION_READINESS.md) for scope, installed-distribution verification and deployment requirements.
 
-## V5 development preview
+## V5 reference capabilities
 
-The following explicit reference modules are available in this candidate checkout. RC1 through RC6 recorded passing repository CI on their original candidate commits; the latest reviewed checkpoint is [RC6 run #323](https://github.com/Shaximus/semantic_compiler_kernel/actions/runs/46557693154). RC7 integrates Fable's production and cycle-interruption review patches; fresh CI applies to the integrated candidate.
+V5.0.0 combines the complete RC1–RC7 reference implementation with the main branch's SC-TOL-001 refinements, SC-SOV-TRADE-001 reference package, documentation review and [merged production remediation #110](https://github.com/Shaximus/semantic_compiler_kernel/pull/110). The seven explicit reference capabilities below are packaged in this source tree. The three proposed structured entries remain outside the canonical corpus and runtime routing.
 
 | Entry | Reference capability |
 |---|---|
@@ -46,7 +45,7 @@ The following explicit reference modules are available in this candidate checkou
 
 The V5 reference work preserves the **56-entry master-thesis catalogue**, the **59-record MMP archive** (48 synthetic cases, eight design audits, three templates), and the unchanged 66-entry canonical compiled corpus. The 14 RA/GV protocol invariants, six additional GV references, eight Rogue references and 15 cycle-interruption references are overlapping design candidates, not an additive count of independent theorems or compiled training entries. The 99 V5 reference test methods cover supplied examples and validation boundaries, not empirical moral validity.
 
-These modules are explicit, non-authorizing reference evaluators. Independent implementation/security review, fresh mutation coverage, entry admission and stable promotion remain separate. Literary mappings do not establish consciousness, literal identity, or operational authority. The [RC3 review response](docs/V5_RC3_REVIEW_RESPONSE.md) records the prior review and migration details.
+These modules are explicit, non-authorizing reference evaluators. Independent implementation/security review, broader mutation coverage, corpus admission and actual deployment remain separate from source-version promotion. Literary mappings do not establish consciousness, literal identity, or operational authority. The [RC3 review response](docs/V5_RC3_REVIEW_RESPONSE.md) records the prior review and migration details.
 
 ## Using this commercially / in a product or service?
 
@@ -96,7 +95,7 @@ Maintainer-listed offers and payment links are not independently verified live a
 
 ## Baseline implementation and capabilities
 
-The V4.1.0 source line was recorded on 2026-11-27. The baseline includes SC-SOV-TRADE-001 and the December 1 production remediation. See [production pass integration](docs/PRODUCTION_PASS_2026-12-01.md) for patch provenance, measured results and the RC7 interface migration.
+V5.0.0 incorporates the V4.1.0 source line, subsequent SC-TOL-001 and SC-SOV-TRADE-001 additions, the December 1 production remediation, and all seven V5 reference capabilities. See [production pass integration](docs/PRODUCTION_PASS_2026-12-01.md) for patch provenance, measured results and the RC7 interface migration.
 
 
 - **Unified V3.5.0 Schema & Core (`schema 3.5.0`):** `core/`, `extraction/`, `gates/`, `registry/`, and `schemas/logos_semantic_training_sample_v3_5_0.schema.json` are aligned on `V3.5.0` (the legacy V2.1.0/V3.0.0 freeze is lifted, with Kestrel decision-derivative ordering and sensitive input/SFT redaction integrated directly into `core/pipeline.py` and `core/dataset.py`).
@@ -116,7 +115,7 @@ The V4.1.0 source line was recorded on 2026-11-27. The baseline includes SC-SOV-
 - **Sovereign Bilateral Authentication Exchange (`SC-SOV-TRADE-001`):** SILVER reference package in `sov_trade/`, signed assertions, bounded delegation, challenge-bound receipts, hash-chained ledgers and dispute handling. No external security audit or production certification; R-16 remains unmet. See [specification](docs/SC-SOV-TRADE-001_SOVEREIGN_BILATERAL_AUTH_EXCHANGE.md).
 - **Gem Decode & Gem Forge (`expansion.gem_decode`, `expansion.gem_forge`):** Deterministic Path of Exile skill/support-gem translation into inference-architecture build sheets and multi-gem synthesis over a pinned RePoE corpus.
 - **Buildcraft Ontology (`registry` + `translation`):** `BUILD_001`–`BUILD_018` structural compute mappings resolved by a two-layer relation-aware structural + trigger-recall resolver.
-- **Manifest Chain:** `V2.1.3` → `V2.2.0-RC1` → `V2.3.0` → `V3.0.0` → `V3.1.1` → `V3.5.0` → `V3.5.1` → `V3.5.2` → `V3.8.0` → `V4.0.0` → **`V4.1.0`**
+- **Manifest Chain:** `V2.1.3` → `V2.2.0-RC1` → `V2.3.0` → `V3.0.0` → `V3.1.1` → `V3.5.0` → `V3.5.1` → `V3.5.2` → `V3.8.0` → `V4.0.0` → `V4.1.0` → **`V5.0.0`**
 
 ---
 
@@ -237,7 +236,6 @@ Full provenance and the structure-versus-parameters guardrail: [`docs/POE_CHAOS_
 # Clone the default-branch source and install with test extras
 git clone https://github.com/Shaximus/semantic_compiler_kernel.git
 cd semantic_compiler_kernel
-# For the V5 review candidate only: git switch feat/sc-re-001-v5-rc1
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'
@@ -364,6 +362,7 @@ semantic_compiler_kernel/
 
 | Artifact | Path |
 |---|---|
+| Release manifest (V5.0.0) | `calibration_output/RELEASE_MANIFEST_V5_0_0.json` |
 | Release manifest (V4.1.0) | `calibration_output/RELEASE_MANIFEST_V4_1_0.json` |
 | Release manifest (V4.0.0) | `calibration_output/RELEASE_MANIFEST_V4_0_0.json` |
 | Release manifest (V3.8.0) | `calibration_output/RELEASE_MANIFEST_V3_8_0.json` |

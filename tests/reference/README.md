@@ -1,6 +1,6 @@
 # Reference helpers (not kernel enforcement)
 
-See [release status](../../docs/RELEASE_STATUS.md) for package, schema, published release and V5 review-candidate distinctions. This directory contains test-only helpers, not the full inventory of packaged reference evaluators. The V4.1.0 source also includes the [sov_trade reference package](../../sov_trade/), and the [V5 candidate](https://github.com/Shaximus/semantic_compiler_kernel/pull/108) has separate explicit-only expansion modules and regression tests. Neither is implied to enforce the kernel's authority gates merely by being importable.
+See [release status](../../docs/RELEASE_STATUS.md) for package, schema, published release and V5 reference-entry distinctions. This directory contains test-only helpers, not the full inventory of packaged reference evaluators. The V5.0.0 source includes the [sov_trade reference package](../../sov_trade/) and separate [explicit-only expansion modules](../../expansion/consciousness/) and regression tests. Neither is implied to enforce the kernel's authority gates merely by being importable.
 
 `tests/reference/sc_mafuba_001/` contains small, dependency-light helpers used
 by `tests/test_sc_mafuba_001_reference.py`.

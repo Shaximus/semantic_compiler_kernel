@@ -48,3 +48,14 @@ The RC7 condition sweep covered only `cycle_interruption.py`: 64 killed, 19 surv
 The follow-up reproduced a missing-PyYAML error when the distribution harness's launching interpreter lacked runtime dependencies. Patch `05-distribution-check-source-probe-in-venv.patch` (SHA-256 `6006a676805222ec1661db502f0529358d886705bc8fe59ebe46339bb7341493`) runs both probes using the installed virtual environment's interpreter and independently verifies the import locations. The reviewer reported 7/7 checks with the corrected harness from a dependency-less launcher and in the normal offline run. The old corpus-less tree still failed three checks, preserving the negative control.
 
 Live GitHub Actions [run 46645283729](https://github.com/Shaximus/semantic_compiler_kernel/actions/runs/46645283729) on af7ed42 independently reported success for the required test job (3.12) and compatibility jobs (3.10, 3.11, 3.13), with failure in the distribution job. Fresh checks on the corrected heads remain separate. No new artifact was published, and a future main release must receive a distinct version (main has changed since the historical 4.1.0 release tree).
+
+## Corrected-head review and V5 source integration
+
+The external reviewer subsequently reported exact script blob `289ff76030c3f2e34b2762505550620af79b917a` on both corrected heads, and fresh results:
+
+| Reviewed commit | pytest | unittest | Distribution normal / dependency-less launcher |
+|---|---|---|---|
+| bf75ed8 (PR #110) | 1245 passed, 6 xfailed | 854 tests | 7/7 / 7/7 |
+| d9bdf46 (RC7) | 1344 passed, 6 xfailed | 953 tests | 7/7 / 7/7 |
+
+GitHub reported [run 46669735871](https://github.com/Shaximus/semantic_compiler_kernel/actions/runs/46669735871) completed successfully for bf75ed8; [PR #110](https://github.com/Shaximus/semantic_compiler_kernel/pull/110) merged into main at [d9bac31](https://github.com/Shaximus/semantic_compiler_kernel/commit/d9bac3154364f45a72964ee4f102176c0664c08b). The maintainer directed the next source version to be 5.0.0, rather than an intermediate 4.2.0. The V5 integration reconciles main and RC7 through [PR #108](https://github.com/Shaximus/semantic_compiler_kernel/pull/108). The corrected implementation and corpus payloads are preserved; version metadata, documentation and the new manifest are reconciled. Earlier candidate statements above describe their historical checkpoints. Fresh CI on the integrated version, independent security assurance and any publication are separate.

@@ -1,29 +1,24 @@
 # Release status and documentation maintenance
 
-**Verified snapshot:** 2026-12-01. This file records source and publication state, not a release or deployment.
+**Integration checkpoint:** 2026-12-01. Source, publication and deployment are distinct.
 
-| Surface | State at checkpoint | Authority |
+| Surface | State | Authority |
 |---|---|---|
-| GitHub Release | v3.8.0, published 2026-11-25 | [Releases](https://github.com/Shaximus/semantic_compiler_kernel/releases) |
-| Main package/kernel | 4.1.0 | [pyproject.toml](https://github.com/Shaximus/semantic_compiler_kernel/blob/main/pyproject.toml), [core/packet.py](https://github.com/Shaximus/semantic_compiler_kernel/blob/main/core/packet.py) |
-| Main code checkpoint before documentation refresh | `02d577c485dba6ec9e8162d76b3d8f9336c511fc` | [Commit](https://github.com/Shaximus/semantic_compiler_kernel/commit/02d577c485dba6ec9e8162d76b3d8f9336c511fc) |
-| V5 development | 5.0.0rc7, PR #108 open | [PR](https://github.com/Shaximus/semantic_compiler_kernel/pull/108), [candidate manifest](https://github.com/Shaximus/semantic_compiler_kernel/blob/feat/sc-re-001-v5-rc1/calibration_output/RELEASE_MANIFEST_V5_0_0_RC7.json) |
-| RC6 code checkpoint | `9d56b97a13ef60f039d37ee7607cbb41c4848c3d` | [Commit](https://github.com/Shaximus/semantic_compiler_kernel/commit/9d56b97a13ef60f039d37ee7607cbb41c4848c3d), [CI #323](https://github.com/Shaximus/semantic_compiler_kernel/actions/runs/46557693154) (passed) |
+| Source/package/kernel | 5.0.0 | [Package](../pyproject.toml), [kernel](../core/packet.py), [manifest](../calibration_output/RELEASE_MANIFEST_V5_0_0.json) |
+| Main production remediation | PR #110 merged at d9bac31 | [Merge commit](https://github.com/Shaximus/semantic_compiler_kernel/commit/d9bac3154364f45a72964ee4f102176c0664c08b), [CI](https://github.com/Shaximus/semantic_compiler_kernel/actions/runs/46669735871) |
+| V5 integration | PR #108; live merge/check status on GitHub | [Integration PR](https://github.com/Shaximus/semantic_compiler_kernel/pull/108) |
+| Published GitHub Release at checkpoint | v3.8.0 | [Releases](https://github.com/Shaximus/semantic_compiler_kernel/releases) |
 | Schema | 3.5.0 | [Schema](../schemas/logos_semantic_training_sample_v3_5_0.schema.json) |
-| Baseline corpus | 66 compiled entries: 11 GOLD, 55 SILVER | [Manifest](../calibration_output/compiled_entries/manifest.json) |
-| Expansion templates | 46 YAML files (45 domains + generic fallback) | [Directory](../expansion/templates/) |
+| Canonical corpus | 66 entries: 11 GOLD, 55 SILVER | [Manifest](../calibration_output/compiled_entries/manifest.json) |
+| Expansion | 46 YAML templates (45 domains + generic fallback) | [Directory](../expansion/templates/) |
 
-V4.1.0's historical release manifest describes 65 entries at its original checkpoint, with no GitHub Release or registry publication accompanying that manifest. The later SC-SOV-TRADE-001 integration adds the 66th entry, SILVER. Do not rewrite a historical manifest to reflect a subsequent source state. The v4.1.0 tag was not found by the Git reference lookup at this checkpoint. Do not imply that a manifest alone creates a tag, release, downloadable wheel or registry publication.
+The historical V4.1.0 manifest describes 65 entries at its original checkpoint; the subsequent SC-SOV-TRADE-001 addition is the 66th SILVER entry. The V5 source integrates those changes and all RC1–RC7 work. The seven V5 reference capabilities are packaged, while the three proposed structured entries remain ungraded and outside canonical routing and training admission. The 99 V5 reference test methods are a code inventory, not empirical validation. SC-SOV-TRADE-001 remains an unaudited reference with R-16 unmet.
 
-V5's reference evaluators and proposed entries are not canonical corpus additions. RC6 CI success does not establish empirical validation, complete mutation coverage, external security certification or authorization. The 99 V5 reference test methods are a code inventory, not a separate count of verified pytest assertions.
+Historical release manifests and per-entry payload hashes are preserved. The current compiled manifest's compiler version is advanced to 5.0.0 without altering entry payloads, grades, or the schema. A source version record is not a tag, published artifact or registry release.
 
 ## Which version should a reader install?
 
-- For the published release, use the historical release page and its actual tag.
-- For the current default-branch source, clone main and inspect the installed package version.
-- For experimental V5 work, explicitly switch to the candidate branch. Review the RC3 migration notes, RC6 scope and RC7 production-pass migration. Do not install candidate software expecting production authorization or stable behavior.
-
-The [README](../README.md) documents the checkout and links to the active candidate. See [production integration and readiness](PRODUCTION_READINESS.md) for installed-distribution verification, cache trust, strict corpus validation, API boundaries and deployment acceptance. [Production pass integration](PRODUCTION_PASS_2026-12-01.md) records measured external evidence and the exact patch checkpoints. Historical evidence READMEs, patch provenance, source hashes, commercial plan entitlements and frozen release manifests are not rolling version dashboards.
+Use the actual release page for published artifacts. For V5 source, clone the repository, verify the desired reviewed commit and inspect installed package metadata. See PR #108 for the integration state, [production integration and readiness](PRODUCTION_READINESS.md) for deployment boundaries, and [production pass evidence](PRODUCTION_PASS_2026-12-01.md) for exact independently tested commits. Do not infer production authorization from compiler grades or a passing build.
 
 ## About description
 

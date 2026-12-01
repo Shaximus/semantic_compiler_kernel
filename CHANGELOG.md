@@ -4,6 +4,19 @@ All notable changes to `semantic_compiler_kernel`. Releases before this file was
 
 ## [Unreleased]
 
+## [5.0.0] — 2026-12-01
+
+Source integration of PR #108 with main through merged PR #110 (d9bac31). All earlier main changes are retained. This version record does not publish a GitHub Release or registry package.
+
+- Package and kernel version 5.0.0; schema 3.5.0; unchanged canonical entry payloads (66: 11 GOLD and 55 SILVER); 46 templates. Preserve all historical manifests and seven RC checkpoints.
+- Include SC-TOL-001 structural/epistemic refinements and the SC-SOV-TRADE-001 bilateral authentication reference (SILVER, R-16 independent assurance unmet).
+- Integrate SC-RE-001, SC-DV-001, SC-MMP-001, SC-GV-001, SC-ROGUE-001, SC-CIRCUS-001 and SC-EXIT-001 as explicit, non-authorizing reference evaluators, including the RC3 and RC7 review corrections.
+- Integrate production fixes from #110: ship corpus, harden template cache trust, add opt-in corpus integrity and distribution/compatibility CI; run both distribution probes in the same virtual environment with independent import paths.
+- The external reviewer reported 1344 pytest passes, six xfails, 953 unittest tests and 7/7 distribution checks on corrected RC7 d9bdf46, including a dependency-less launching interpreter. Main's production remediation passed [CI run 46669735871](https://github.com/Shaximus/semantic_compiler_kernel/actions/runs/46669735871). Fresh 5.0.0 CI is required on the reconciled source.
+- No new GOLD, canonical admission for the three proposed entries, automatic authorization, full independent security audit or empirical certification. See [production evidence](docs/PRODUCTION_PASS_2026-12-01.md) and [V5 manifest](calibration_output/RELEASE_MANIFEST_V5_0_0.json).
+
+The following RC sections record historical development and review checkpoints, not the current release state.
+
 ### V5.0.0rc7 candidate — production and cycle-interruption review
 - Integrate Fable P1–P4 and G1–G3 exactly at the patch-only checkpoint cbf8fb4. Ship the corpus, harden cache trust, add opt-in integrity verification and distribution/compatibility CI.
 - Make before/after keyword-only, validate supplied observation ordering, make exit accountability optional, and distinguish negative mechanism review from pending review. Candidate callers must migrate.
