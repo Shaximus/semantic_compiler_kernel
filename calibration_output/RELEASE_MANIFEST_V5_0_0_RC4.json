@@ -1,0 +1,29 @@
+{
+  "manifest_version": "5.0.0rc4",
+  "semantic_compiler_version": "5.0.0rc4",
+  "schema_version": "3.5.0",
+  "status": "RELEASE_CANDIDATE",
+  "base_commit": "987d37407e64e3627c46f4403c1fafd7d9f429e5",
+  "previous_candidate": "5.0.0rc3",
+  "stable_release": "4.1.0",
+  "compiled_corpus_version": "4.1.0",
+  "compiled_entries_changed": false,
+  "master_thesis_reference_count": 56,
+  "protocol_invariants": 14,
+  "additional_overlapping_gv_reference_candidates": 6,
+  "fixture_records": 59,
+  "synthetic_cases": 48,
+  "entry_id": "SC-GV-001",
+  "entry_revision": "0.1.0rc1",
+  "prior_ci": {
+    "candidate": "5.0.0rc3",
+    "run_id": 46541048925,
+    "conclusion": "success"
+  },
+  "new_test_methods": 13,
+  "full_ci": "PENDING",
+  "mutation_sweep": "NOT_RUN",
+  "gold_awarded": false,
+  "production_certified": false,
+  "notes": "Explicit non-authorizing reference comparison. No change to MMP archive, schema, canonical corpus, existing gates or stable release."
+}

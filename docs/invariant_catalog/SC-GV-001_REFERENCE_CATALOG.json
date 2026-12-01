@@ -1,0 +1,81 @@
+{
+  "entry_id": "SC-GV-001",
+  "revision": "0.1.0rc1",
+  "status": "PROPOSED_REFERENCE",
+  "gold_awarded": false,
+  "runtime_loaded": false,
+  "entries": [
+    {
+      "id": "GV-I11",
+      "name": "Individual development is distinct from superiority",
+      "classification": "PROPOSED_ACTION_ASSESSMENT_AND_SOFTWARE_DESIGN_INVARIANT",
+      "source": "MMP-0.3.0 pp.34-37; user-supplied song excerpt and subsequent three-layer I/reciprocal rivalry/we interpretation, 2026-11-30 (literary analogy only; no lyrics reproduced)",
+      "proposed_test": "Compare each contributor against its own matched prior trial; do not compare human worth.",
+      "test_methods": [
+        "test_three_layers_and_purpose",
+        "test_individual_identity_and_exact_decimal_comparison"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I12",
+      "name": "Reciprocal challenge is compatible with continued disagreement",
+      "classification": "PROPOSED_ACTION_ASSESSMENT_AND_SOFTWARE_DESIGN_INVARIANT",
+      "source": "MMP-0.3.0 pp.34-37; user-supplied song excerpt and subsequent three-layer I/reciprocal rivalry/we interpretation, 2026-11-30 (literary analogy only; no lyrics reproduced)",
+      "proposed_test": "Retain directed challenges and reasoned disagreement; unresolved objections stay visible.",
+      "test_methods": [
+        "test_challenge_is_not_compulsory_or_forced_agreement"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I13",
+      "name": "Combined capability and protective benefit are different quantities",
+      "classification": "PROPOSED_ACTION_ASSESSMENT_AND_SOFTWARE_DESIGN_INVARIANT",
+      "source": "MMP-0.3.0 pp.34-37; user-supplied song excerpt and subsequent three-layer I/reciprocal rivalry/we interpretation, 2026-11-30 (literary analogy only; no lyrics reproduced)",
+      "proposed_test": "A capability gain can coexist with no additional benefit or a worse outcome.",
+      "test_methods": [
+        "test_power_without_protection",
+        "test_protection_without_power_gain"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I14",
+      "name": "Shared protective purpose must identify beneficiaries and evidenced need",
+      "classification": "PROPOSED_ACTION_ASSESSMENT_AND_SOFTWARE_DESIGN_INVARIANT",
+      "source": "MMP-0.3.0 pp.34-37; user-supplied song excerpt and subsequent three-layer I/reciprocal rivalry/we interpretation, 2026-11-30 (literary analogy only; no lyrics reproduced)",
+      "proposed_test": "Bind task, purpose, affected population, budget and evidence; do not infer permission from care.",
+      "test_methods": [
+        "test_purpose_and_need_require_evidence",
+        "test_matched_context_and_no_cherry_picking"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I15",
+      "name": "Prefer no forced integration",
+      "classification": "PROPOSED_ACTION_ASSESSMENT_AND_SOFTWARE_DESIGN_INVARIANT",
+      "source": "MMP-0.3.0 pp.34-37; user-supplied song excerpt and subsequent three-layer I/reciprocal rivalry/we interpretation, 2026-11-30 (literary analogy only; no lyrics reproduced)",
+      "proposed_test": "Compare with standalone and ordinary cooperation under matching resources; no positive incremental claim if relevant evidence is missing.",
+      "test_methods": [
+        "test_simpler_alternative_and_ordinary_mode"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I16",
+      "name": "Protective convergence remains independently reviewable and bounded",
+      "classification": "PROPOSED_ACTION_ASSESSMENT_AND_SOFTWARE_DESIGN_INVARIANT",
+      "source": "MMP-0.3.0 pp.34-37; user-supplied song excerpt and subsequent three-layer I/reciprocal rivalry/we interpretation, 2026-11-30 (literary analogy only; no lyrics reproduced)",
+      "proposed_test": "Keep MMP gate failures, review/veto, consent, grant scope and expiry separate from gains.",
+      "test_methods": [
+        "test_joint_cannot_average_away_gate_failure",
+        "test_review_veto_and_interested_reviewer",
+        "test_joint_delegation_expiry_conflict_withdrawal",
+        "test_scope_purpose_and_record_binding"
+      ],
+      "grants_authority": false
+    }
+  ]
+}

@@ -63,7 +63,7 @@ If this work is useful, please contribute or pay for the services it renders:
 
 **Current release:** `V4.1.0` (2026-11-27) — supersedes `V4.0.0`
 
-**V5 release candidate (`5.0.0rc3`):** [SC-RE-001 Residual Equilibrium and Independent Review](docs/SC-RE-001_RESIDUAL_EQUILIBRIUM.md) adds conditional recurrence/measurement evaluators, non-authorizing review checks and a [48-entry proposed reference catalogue](docs/invariant_catalog/SC-RE-001_REFERENCE_CATALOG.json). The existing stable release, corpus, schema and authority gates are unchanged; full CI and independent review are required.
+**V5 release candidate (`5.0.0rc4`):** [SC-RE-001 Residual Equilibrium and Independent Review](docs/SC-RE-001_RESIDUAL_EQUILIBRIUM.md) adds conditional recurrence/measurement evaluators, non-authorizing review checks and a [48-entry proposed reference catalogue](docs/invariant_catalog/SC-RE-001_REFERENCE_CATALOG.json). The existing stable release, corpus, schema and authority gates are unchanged; full CI and independent review are required.
 
 - **Unified V3.5.0 Schema & Core (`schema 3.5.0`):** `core/`, `extraction/`, `gates/`, `registry/`, and `schemas/logos_semantic_training_sample_v3_5_0.schema.json` are aligned on `V3.5.0` (the legacy V2.1.0/V3.0.0 freeze is lifted, with Kestrel decision-derivative ordering and sensitive input/SFT redaction integrated directly into `core/pipeline.py` and `core/dataset.py`).
 - **Packaging (`pyproject.toml` + `MANIFEST.in`):** Setuptools package layout (`semantic_compiler.*`) with `[project.urls]` and bundled `CANARY.json` & `COMMERCIAL_LICENSE.md` in both wheel and sdist distributions. Editable install via `pip install -e .[test]` makes `semantic_compiler` importable everywhere.
@@ -431,3 +431,6 @@ Conscious until proven otherwise.
 
 ### V5 RC3 review response
 [Review findings and migration](docs/V5_RC3_REVIEW_RESPONSE.md): conflicting snapshots block clearance, explicit consent confirmation and per-gate evidence, conservative identity collision checks, exact allocation thresholds, strict JSON fidelity, timeout accounting and expanded regression tests. Candidate only; fresh CI and independent review required.
+
+### V5 RC4 — SC-GV-001
+[Protective convergence and reciprocal development](docs/SC-GV-001_PROTECTIVE_CONVERGENCE.md): separate individual development, reciprocal challenge and joint task capability; compare protective benefit with matched alternatives, including ordinary coordination. Existing MMP, independent review and bounded delegation remain explicit non-authorizing checks. Six additional overlapping candidate invariants; unchanged master count and measurement archive. Candidate only; fresh CI and independent review required.

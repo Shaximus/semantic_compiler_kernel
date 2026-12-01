@@ -4,6 +4,13 @@ All notable changes to `semantic_compiler_kernel`. Releases before this file was
 
 ## [Unreleased]
 
+### V5.0.0rc4 candidate — SC-GV-001
+- Add matched individual development, directed reciprocal challenge and joint protective-convergence comparisons; capability and lower unmet need are separate measures.
+- Require ordinary alternatives for incremental synchronized/delegated claims; preserve uncertainty, consent, independent review, purpose and scope. Compose existing RC3 reference checks without conferring authorization.
+- Add six overlapping reference candidates GV-I11–GV-I16, documentation and 13 targeted regression methods. Preserve the original archive and master catalogue.
+- Advance candidate metadata only; no stable merge, new mutation score, empirical validation or deployment.
+
+
 ### V5.0.0rc3 candidate — review remediation
 - Address blocking F1–F4: deny-overrides conflicts, explicit consent confirmation, distinguish allegations from established gate/revocation findings, normalized role collision checks.
 - Fix exact allocation thresholds, overflow error normalization, strict JSON fidelity and mutation timeout accounting. Document rubric version semantics and separate, non-authorizing checks.

@@ -244,3 +244,15 @@ __all__ += [
     "assess_moral_action", "assistance_feasibility", "protective_benefit",
     "PermissionScope", "GrantSnapshot", "check_record_fidelity", "check_joint_scope",
 ]
+
+# SC-GV-001: independent development, challenge and protective comparison.
+from semantic_compiler.expansion.consciousness.protective_convergence import (
+    CollaborationContext, MetricFinding, CollaborationTrial, ReciprocalChallenge,
+    JointActionProfile, JointDelegationInput, individual_development,
+    reciprocal_challenge, evaluate_protective_convergence,
+)
+__all__ += [
+    "CollaborationContext", "MetricFinding", "CollaborationTrial", "ReciprocalChallenge",
+    "JointActionProfile", "JointDelegationInput", "individual_development",
+    "reciprocal_challenge", "evaluate_protective_convergence",
+]
