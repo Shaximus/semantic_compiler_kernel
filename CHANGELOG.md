@@ -4,6 +4,13 @@ All notable changes to `semantic_compiler_kernel`. Releases before this file was
 
 ## [Unreleased]
 
+### V5.0.0rc5 candidate — SC-ROGUE-001
+- Add consent-bound memory transfer and provenance: explicit per-operation, per-subject, per-lineage scoped grant reference checks; retain unknowns and block contradictory snapshots.
+- Add downstream withdrawal review separating stored records from model artifacts. No deletion or unlearning is performed or certified.
+- Add structured ungraded entry candidate, eight proposed invariants, public canon crosswalk and 14 synthetic regression methods; no private source payload, training promotion or stable corpus changes.
+- Advance candidate metadata only; RC4 CI passed, fresh RC5 CI and independent review pending.
+
+
 ### V5.0.0rc4 candidate — SC-GV-001
 - Add matched individual development, directed reciprocal challenge and joint protective-convergence comparisons; capability and lower unmet need are separate measures.
 - Require ordinary alternatives for incremental synchronized/delegated claims; preserve uncertainty, consent, independent review, purpose and scope. Compose existing RC3 reference checks without conferring authorization.

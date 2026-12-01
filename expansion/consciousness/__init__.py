@@ -256,3 +256,13 @@ __all__ += [
     "JointActionProfile", "JointDelegationInput", "individual_development",
     "reciprocal_challenge", "evaluate_protective_convergence",
 ]
+
+# SC-ROGUE-001: metadata-only, non-authorizing memory reference checks.
+from semantic_compiler.expansion.consciousness.memory_transfer import (
+    MemoryRecord, MemoryUseScope, MemoryGrantSnapshot, MemoryUseRequest,
+    evaluate_memory_use, trace_memory_withdrawal,
+)
+__all__ += [
+    "MemoryRecord", "MemoryUseScope", "MemoryGrantSnapshot", "MemoryUseRequest",
+    "evaluate_memory_use", "trace_memory_withdrawal",
+]

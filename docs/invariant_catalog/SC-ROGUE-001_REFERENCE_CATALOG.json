@@ -1,0 +1,92 @@
+{
+  "entry_id": "SC-ROGUE-001",
+  "revision": "0.1.0rc1",
+  "status": "PROPOSED_REFERENCE",
+  "gold_awarded": false,
+  "runtime_loaded": false,
+  "entries": [
+    {
+      "id": "RG-I01",
+      "name": "Contact is not consent for persistence",
+      "proposed_test": "An input can be processed under a context-only grant without granting RETAIN, RETRIEVE, DERIVE, DISCLOSE or TRAIN.",
+      "test_methods": [
+        "test_context_is_not_retention_disclosure_training_or_other_use"
+      ],
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "grants_authority": false
+    },
+    {
+      "id": "RG-I02",
+      "name": "A new purpose or destination requires its own basis",
+      "proposed_test": "Grants match operation, subject, recipient, purpose, tenant, record, destination and time exactly.",
+      "test_methods": [
+        "test_no_purpose_destination_tenant_or_agent_widening"
+      ],
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "grants_authority": false
+    },
+    {
+      "id": "RG-I03",
+      "name": "Absorbed information is not established truth",
+      "proposed_test": "Keep provenance, origin type and uncertainty; an inference is not user testimony, and a valid grant is not proof of truth.",
+      "test_methods": [
+        "test_exact_grant_and_expiration"
+      ],
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "grants_authority": false
+    },
+    {
+      "id": "RG-I04",
+      "name": "Transformation does not launder restrictions",
+      "proposed_test": "A summary, embedding or training example retains the ancestor obligations; combining records preserves each parent's subjects.",
+      "test_methods": [
+        "test_derived_records_require_source_scope",
+        "test_merged_lineage_preserves_all_ancestors"
+      ],
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "grants_authority": false
+    },
+    {
+      "id": "RG-I05",
+      "name": "The uploader is not every data subject",
+      "proposed_test": "Do not infer permission for another person's information from the contributor's consent.",
+      "test_methods": [
+        "test_all_affected_subjects_not_only_uploader"
+      ],
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "grants_authority": false
+    },
+    {
+      "id": "RG-I06",
+      "name": "Withdrawal follows the known derivation graph",
+      "proposed_test": "Trace known dependent records and model artifacts separately; incomplete inventory prevents a completeness claim.",
+      "test_methods": [
+        "test_withdrawal_traces_storage_and_model_effects_separately",
+        "test_withdrawal_uncertainty_cross_tenant_and_unrelated_parent"
+      ],
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "grants_authority": false
+    },
+    {
+      "id": "RG-I07",
+      "name": "Unknown permission cannot clear, and unresolved evidence is not an accusation",
+      "proposed_test": "An absent, expired, contradicted or unverified grant routes to review without claiming misconduct.",
+      "test_methods": [
+        "test_conflicting_copy_blocks_regardless_of_order",
+        "test_no_grant_or_unverified_positive"
+      ],
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "grants_authority": false
+    },
+    {
+      "id": "RG-I08",
+      "name": "Continuity is not ownership or consciousness",
+      "proposed_test": "Memory access and persistence do not establish authority, identity transfer, emotional attachment or subjective experience.",
+      "test_methods": [
+        "test_exact_grant_and_expiration"
+      ],
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "grants_authority": false
+    }
+  ]
+}

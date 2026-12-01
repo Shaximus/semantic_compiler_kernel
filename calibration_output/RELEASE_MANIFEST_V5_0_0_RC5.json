@@ -1,0 +1,33 @@
+{
+  "manifest_version": "5.0.0rc5",
+  "semantic_compiler_version": "5.0.0rc5",
+  "schema_version": "3.5.0",
+  "status": "RELEASE_CANDIDATE",
+  "base_commit": "d251939876ff8c985abcca4f8e11b7604e612a9c",
+  "previous_candidate": "5.0.0rc4",
+  "stable_release": "4.1.0",
+  "compiled_corpus_version": "4.1.0",
+  "compiled_entries_changed": false,
+  "master_thesis_reference_count": 56,
+  "protocol_invariants": 14,
+  "additional_overlapping_gv_reference_candidates": 6,
+  "additional_rogue_reference_candidates": 8,
+  "fixture_records": 59,
+  "synthetic_cases": 48,
+  "entry_id": "SC-ROGUE-001",
+  "entry_revision": "0.1.0rc1",
+  "entry_status": "PROPOSED_UNGRADED",
+  "candidate_path": "calibration_output/proposed_entries/SC-ROGUE-001.jsonl",
+  "training_ready": false,
+  "prior_ci": {
+    "candidate": "5.0.0rc4",
+    "run_id": 46546829983,
+    "conclusion": "success"
+  },
+  "new_test_methods": 14,
+  "full_ci": "PENDING",
+  "mutation_sweep": "NOT_RUN",
+  "gold_awarded": false,
+  "production_certified": false,
+  "notes": "Metadata-only reference, no personal source payload. No runtime/corpus promotion, actual authorization, memory operation or deletion claim."
+}
