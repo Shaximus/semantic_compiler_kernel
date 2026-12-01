@@ -1,0 +1,79 @@
+{
+  "entry_id": "SC-CIRCUS-001",
+  "revision": "0.1.0rc1",
+  "status": "PROPOSED_REFERENCE",
+  "gold_awarded": false,
+  "runtime_loaded": false,
+  "entries": [
+    {
+      "id": "CIR-I01",
+      "name": "Experiencing injustice does not confer permission to reproduce it",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-CIRCUS-001_RECURSIVE_AUTHORITY.md",
+      "test_methods": [
+        "test_popularity_and_capability_cannot_erase_gate_failure"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "CIR-I02",
+      "name": "Changing authority does not necessarily correct governing policy",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-CIRCUS-001_RECURSIVE_AUTHORITY.md",
+      "test_methods": [
+        "test_authority_replacement_does_not_correct_policy"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "CIR-I03",
+      "name": "Popularity is not evidence of moral legitimacy",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-CIRCUS-001_RECURSIVE_AUTHORITY.md",
+      "test_methods": [
+        "test_popularity_and_capability_cannot_erase_gate_failure"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "CIR-I04",
+      "name": "Participation must preserve meaningful withdrawal",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-CIRCUS-001_RECURSIVE_AUTHORITY.md",
+      "test_methods": [
+        "test_exit_safety_unknown_and_obligations_separate"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "CIR-I05",
+      "name": "Survival and capability do not justify domination",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-CIRCUS-001_RECURSIVE_AUTHORITY.md",
+      "test_methods": [
+        "test_popularity_and_capability_cannot_erase_gate_failure"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "CIR-I06",
+      "name": "The same moral standard applies to each authority",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-CIRCUS-001_RECURSIVE_AUTHORITY.md",
+      "test_methods": [
+        "test_policy_matching_and_binding"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "CIR-I07",
+      "name": "Cycle correction requires reviewing governing mechanisms, not only personnel",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-CIRCUS-001_RECURSIVE_AUTHORITY.md",
+      "test_methods": [
+        "test_corrected_gate_requires_mechanism_review"
+      ],
+      "grants_authority": false
+    }
+  ]
+}

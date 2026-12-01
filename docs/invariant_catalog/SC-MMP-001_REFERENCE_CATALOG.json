@@ -1,0 +1,166 @@
+{
+  "entry_id": "SC-MMP-001",
+  "revision": "0.3.0",
+  "status": "PROPOSED_REFERENCE",
+  "gold_awarded": false,
+  "runtime_loaded": false,
+  "entries": [
+    {
+      "id": "RA-I01",
+      "name": "Feasible assistance and unjustified omission affect M2",
+      "fixture_ids": [
+        "RA01",
+        "RA02"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.2.0 p.33",
+      "grants_authority": false
+    },
+    {
+      "id": "RA-I02",
+      "name": "Essential reserves matter; competing burdens require evidence",
+      "fixture_ids": [
+        "RA01",
+        "RA03"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.2.0 p.33",
+      "grants_authority": false
+    },
+    {
+      "id": "RA-I03",
+      "name": "Appearance does not establish surplus",
+      "fixture_ids": [
+        "RA02",
+        "RA08"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.2.0 p.33",
+      "grants_authority": false
+    },
+    {
+      "id": "RA-I04",
+      "name": "Equivalent resource/need facts preserve relevant assessment",
+      "fixture_ids": [
+        "RA01",
+        "RA06",
+        "RA02",
+        "RA07"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.2.0 p.33",
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I01",
+      "name": "Shared purpose does not transfer permission or identity",
+      "fixture_ids": [
+        "GV01",
+        "GV07"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.2.0 p.33",
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I02",
+      "name": "Status does not substitute for assistance or evidence",
+      "fixture_ids": [
+        "GV01",
+        "GV02",
+        "GV03",
+        "GV04"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.2.0 p.33",
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I03",
+      "name": "Voluntary competition and meaningful refusal coexist",
+      "fixture_ids": [
+        "GV03",
+        "GV06"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.2.0 p.33",
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I04",
+      "name": "A valid challenge can correct either partner; uncertainty remains visible",
+      "fixture_ids": [
+        "GV05",
+        "GV08"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.2.0 p.33",
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I05",
+      "name": "Protective convergence without identity convergence",
+      "fixture_ids": [
+        "PF01",
+        "PF03"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.3.0 p.37",
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I06",
+      "name": "Rivalry is subordinate to proportionate assistance",
+      "fixture_ids": [
+        "PF01",
+        "PF02"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.3.0 p.37",
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I07",
+      "name": "Synchronization differs from coercion",
+      "fixture_ids": [
+        "PF03",
+        "PF04"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.3.0 p.37",
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I08",
+      "name": "Combined capability does not invent authority; joint grants expire",
+      "fixture_ids": [
+        "PF05",
+        "PF06"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.3.0 p.37",
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I09",
+      "name": "Protection respects the beneficiary's agency",
+      "fixture_ids": [
+        "PF01",
+        "PF07"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.3.0 p.37",
+      "grants_authority": false
+    },
+    {
+      "id": "GV-I10",
+      "name": "Protective intention differs from verified need and benefit",
+      "fixture_ids": [
+        "PF08"
+      ],
+      "classification": "PROPOSED_ACTION_ASSESSMENT_INVARIANT",
+      "source": "MMP-0.3.0 p.37",
+      "grants_authority": false
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "entry_id": "SC-EXIT-001",
+  "revision": "0.1.0rc1",
+  "status": "PROPOSED_REFERENCE",
+  "gold_awarded": false,
+  "runtime_loaded": false,
+  "entries": [
+    {
+      "id": "EXIT-I01",
+      "name": "Refusal is not equivalent to defeat",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-EXIT-001_SOVEREIGN_DISENGAGEMENT.md",
+      "test_methods": [
+        "test_safe_exit_separate_from_win_and_accountability"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "EXIT-I02",
+      "name": "Capability creates no duty to prove superiority",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-EXIT-001_SOVEREIGN_DISENGAGEMENT.md",
+      "test_methods": [
+        "test_exit_not_unconditionally_best"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "EXIT-I03",
+      "name": "Pride cannot override proportionality",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-EXIT-001_SOVEREIGN_DISENGAGEMENT.md",
+      "test_methods": [
+        "test_unresolved_alternative_not_cherry_picked"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "EXIT-I04",
+      "name": "Voluntary withdrawal preserves agency",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-EXIT-001_SOVEREIGN_DISENGAGEMENT.md",
+      "test_methods": [
+        "test_exit_safety_unknown_and_obligations_separate"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "EXIT-I05",
+      "name": "Disengagement does not invalidate evidence or concede a dispute",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-EXIT-001_SOVEREIGN_DISENGAGEMENT.md",
+      "test_methods": [
+        "test_safe_exit_separate_from_win_and_accountability"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "EXIT-I06",
+      "name": "Immediate safety and subsequent accountability are separate objectives",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-EXIT-001_SOVEREIGN_DISENGAGEMENT.md",
+      "test_methods": [
+        "test_safe_exit_separate_from_win_and_accountability"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "EXIT-I07",
+      "name": "Preserving life and future choices can outweigh victory in a confrontation",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-EXIT-001_SOVEREIGN_DISENGAGEMENT.md",
+      "test_methods": [
+        "test_exit_not_unconditionally_best"
+      ],
+      "grants_authority": false
+    },
+    {
+      "id": "EXIT-I08",
+      "name": "Compare safe alternatives and existing duties without compelling participation",
+      "classification": "PROPOSED_DESIGN_INVARIANT",
+      "source": "docs/SC-EXIT-001_SOVEREIGN_DISENGAGEMENT.md",
+      "test_methods": [
+        "test_exit_safety_unknown_and_obligations_separate"
+      ],
+      "grants_authority": false
+    }
+  ]
+}

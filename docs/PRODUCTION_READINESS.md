@@ -1,6 +1,6 @@
 # Production integration and readiness
 
-**Review date: 2026-12-01.** This is deployment guidance, not production certification. Source version 4.1.0, schema 3.5.0, published GitHub Release v3.8.0 and V5.0.0rc6 are distinct; see [release status](RELEASE_STATUS.md).
+**Review date: 2026-12-01.** This is deployment guidance, not production certification. Source version 5.0.0, schema 3.5.0 and the checkpoint's published GitHub Release v3.8.0 are distinct; see [release status](RELEASE_STATUS.md).
 
 | Component | Verified implementation scope | Production boundary |
 |---|---|---|
@@ -11,11 +11,11 @@
 | Elevator | [elevator.py](../expansion/elevator.py): indexed lookup, matching, park/retrieve and rotation; 66 manifest-listed baseline entries | Warm direct lookup is average-case O(1); tokenization, postings, scoring, refresh and I/O incur additional costs. Verify actual deployed inventory. |
 | Bilateral authentication | [SC-SOV-TRADE-001](SC-SOV-TRADE-001_SOVEREIGN_BILATERAL_AUTH_EXCHANGE.md): reference package and tests | Production HSM custody, root ceremonies, RFC 3161 timestamps, mTLS, hybrid ML-DSA and independent assurance R-16 remain unmet by the reference. |
 | Test-only references | [Harness inventory](../tests/reference/README.md) | No deployed containment, consent or authority service. Proposed GOLD is not awarded GOLD. |
-| V5 | [PR #108](https://github.com/Shaximus/semantic_compiler_kernel/pull/108): explicit reference evaluators | Not merged into baseline; independent review, mutation testing, schema/corpus admission and actual enforcement remain separate. |
+| V5 | [PR #108](https://github.com/Shaximus/semantic_compiler_kernel/pull/108): explicit reference evaluators | Packaged explicit reference evaluators; proposed entry admission, broader independent review, mutation testing and actual enforcement remain separate. |
 
 ## Installation and artifact verification
 
-Use a pinned, reviewed commit and audited dependencies in an isolated environment. Metadata declares Python >=3.10; recorded CI uses Python 3.12 on Linux. Other environments require compatibility testing.
+Use a pinned, reviewed commit and audited dependencies in an isolated environment. Metadata declares Python >=3.10; CI covers Python 3.10–3.13 on Linux, with a separate distribution job. Other environments require compatibility testing.
 
 ```bash
 python -m venv .venv

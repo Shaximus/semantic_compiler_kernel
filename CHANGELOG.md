@@ -4,10 +4,67 @@ All notable changes to `semantic_compiler_kernel`. Releases before this file was
 
 ## [Unreleased]
 
-### Production remediation (2026-12-01)
-- Integrate Fable P1–P4: package all canonical compiled entries, harden template sidecar trust, provide opt-in strict corpus integrity, and add distribution and Python compatibility CI.
-- Keep the 4.1.0 source version and historical manifest unchanged; no stable publication. External review measured 1245 pytest passes, six xfails and 7/7 distribution checks on the patched review base; fresh CI is required for this integration.
-- Document provenance, compatibility and remaining production assurance in `docs/PRODUCTION_PASS_2026-12-01.md`.
+## [5.0.0] — 2026-12-01
+
+Source integration of PR #108 with main through merged PR #110 (d9bac31). All earlier main changes are retained. This version record does not publish a GitHub Release or registry package.
+
+- Package and kernel version 5.0.0; schema 3.5.0; unchanged canonical entry payloads (66: 11 GOLD and 55 SILVER); 46 templates. Preserve all historical manifests and seven RC checkpoints.
+- Include SC-TOL-001 structural/epistemic refinements and the SC-SOV-TRADE-001 bilateral authentication reference (SILVER, R-16 independent assurance unmet).
+- Integrate SC-RE-001, SC-DV-001, SC-MMP-001, SC-GV-001, SC-ROGUE-001, SC-CIRCUS-001 and SC-EXIT-001 as explicit, non-authorizing reference evaluators, including the RC3 and RC7 review corrections.
+- Integrate production fixes from #110: ship corpus, harden template cache trust, add opt-in corpus integrity and distribution/compatibility CI; run both distribution probes in the same virtual environment with independent import paths.
+- The external reviewer reported 1344 pytest passes, six xfails, 953 unittest tests and 7/7 distribution checks on corrected RC7 d9bdf46, including a dependency-less launching interpreter. Main's production remediation passed [CI run 46669735871](https://github.com/Shaximus/semantic_compiler_kernel/actions/runs/46669735871). Fresh 5.0.0 CI is required on the reconciled source.
+- No new GOLD, canonical admission for the three proposed entries, automatic authorization, full independent security audit or empirical certification. See [production evidence](docs/PRODUCTION_PASS_2026-12-01.md) and [V5 manifest](calibration_output/RELEASE_MANIFEST_V5_0_0.json).
+
+The following RC sections record historical development and review checkpoints, not the current release state.
+
+### V5.0.0rc7 candidate — production and cycle-interruption review
+- Integrate Fable P1–P4 and G1–G3 exactly at the patch-only checkpoint cbf8fb4. Ship the corpus, harden cache trust, add opt-in integrity verification and distribution/compatibility CI.
+- Make before/after keyword-only, validate supplied observation ordering, make exit accountability optional, and distinguish negative mechanism review from pending review. Candidate callers must migrate.
+- Add 13 V5-specific and 18 shared test methods; 99 V5 reference methods total. External review reported 1344 pytest passes, six xfails, 7/7 distribution checks and 64/83 pinned cycle conditions on the combined patched RC6 tree. Fresh RC7 CI pending.
+- No canonical corpus, schema, operational gate, or stable release promotion. See `docs/PRODUCTION_PASS_2026-12-01.md`.
+
+
+### V5.0.0rc6 candidate — SC-CIRCUS-001 / SC-EXIT-001
+- Compare established MMP gate failures under matched policy contexts across authority changes; require supplied mechanism review for conditional correction. Popularity does not affect the decision.
+- Add peaceful disengagement reference comparisons with distinct immediate safety, voluntary agency, responsibility handoffs and later accountability. No permission or evidence-collection requirement before leaving danger.
+- Add two proposed ungraded entry candidates, 15 overlapping design invariants and 14 synthetic test methods; preserve prior corpus, schema and operational gates.
+- RC5 CI passed. Advance candidate metadata only; fresh CI and independent review outstanding.
+
+
+### V5.0.0rc5 candidate — SC-ROGUE-001
+- Add consent-bound memory transfer and provenance: explicit per-operation, per-subject, per-lineage scoped grant reference checks; retain unknowns and block contradictory snapshots.
+- Add downstream withdrawal review separating stored records from model artifacts. No deletion or unlearning is performed or certified.
+- Add structured ungraded entry candidate, eight proposed invariants, public canon crosswalk and 14 synthetic regression methods; no private source payload, training promotion or stable corpus changes.
+- Advance candidate metadata only; RC4 CI passed, fresh RC5 CI and independent review pending.
+
+
+### V5.0.0rc4 candidate — SC-GV-001
+- Add matched individual development, directed reciprocal challenge and joint protective-convergence comparisons; capability and lower unmet need are separate measures.
+- Require ordinary alternatives for incremental synchronized/delegated claims; preserve uncertainty, consent, independent review, purpose and scope. Compose existing RC3 reference checks without conferring authorization.
+- Add six overlapping reference candidates GV-I11–GV-I16, documentation and 13 targeted regression methods. Preserve the original archive and master catalogue.
+- Advance candidate metadata only; no stable merge, new mutation score, empirical validation or deployment.
+
+
+### V5.0.0rc3 candidate — review remediation
+- Address blocking F1–F4: deny-overrides conflicts, explicit consent confirmation, distinguish allegations from established gate/revocation findings, normalized role collision checks.
+- Fix exact allocation thresholds, overflow error normalization, strict JSON fidelity and mutation timeout accounting. Document rubric version semantics and separate, non-authorizing checks.
+- Expand targeted regression and high-end decision boundary tests; add reproducible archive check and condition sweep. No new mutation score or empirical validation claimed.
+- Preserve RC2 fixture, catalogue, schema and operational gates. Keep stable main unchanged; no merge or promotion.
+
+
+### V5.0.0rc2 candidate — SC-DV-001 / SC-MMP-001
+- Add eight Dante–Vergil reference entries (56 master-thesis entries with SC-RE-001), and a separate 14-entry assistance/rivalry/protective-fusion index.
+- Add versioned eight-dimension, five-gate ordinal assessment with strict precedence, resource feasibility and conditional protective benefit; no averaging or inferred authorization.
+- Add projection fidelity and exact supplied live-grant scope checks, preserving consent, purpose, expiry and separate principals.
+- Archive the 59 recovered CSV records with source versions and reasons, including 48 synthetic cases and 96 expected decisions at floors 2/3. Independent JS cross-check matches all; Python/full CI pending.
+- Advance package/packet to `5.0.0rc2`; retain RC1, stable 4.1.0, schema, corpus hashes and authority gates unchanged. No GOLD, stable publication or field validation.
+
+
+### V5.0.0rc1 candidate — SC-RE-001
+- Add explicit residual-equilibrium simulation, measurement calibration helpers, review/revocation reference checks and mutation accounting; 17 isolated unit tests.
+- Preserve 48 proposed reference invariants and eight cross-domain relations without runtime promotion or GOLD.
+- Bump package and packet metadata to `5.0.0rc1` on the candidate branch; add candidate manifest and RC-aware release provenance test. Stable release and compiled entries remain `4.1.0` and schema `3.5.0`. No stable release or authorization changes.
+- Full CI, independent review, deployment calibration and actual authorization enforcement remain open.
 
 
 ### Added

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "semantic-compiler-kernel"
-version = "4.1.0"
+version = "5.0.0"
 description = "Reflexion Semantic Compiler: evidence-conditioned semantic compilation, cross-domain invariants, schema-validated training data and governance reference checks"
 readme = "README.md"
 requires-python = ">=3.10"

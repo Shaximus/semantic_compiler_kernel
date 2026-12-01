@@ -130,11 +130,20 @@ class SensitivePromptLeakTests(unittest.TestCase):
 class ReleaseVersionProvenanceTests(unittest.TestCase):
     @staticmethod
     def _latest_manifest_version() -> str:
-        best = ((0, 0, 0), "")
+        # Stable releases outrank release candidates at the same base version.
+        # A newer candidate still requires its own exact, explicitly marked manifest.
+        best = ((0, 0, 0, 0, 0), "")
         for path in (REPO / "calibration_output").glob("RELEASE_MANIFEST_V*.json"):
-            version = json.loads(path.read_text()).get("semantic_compiler_version", "")
-            if re.fullmatch(r"\d+\.\d+\.\d+", version):
-                best = max(best, (tuple(map(int, version.split("."))), version))
+            manifest = json.loads(path.read_text())
+            version = manifest.get("semantic_compiler_version", "")
+            match = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)(?:rc(\d+))?", version)
+            if match:
+                rc = match.group(4)
+                if rc is not None:
+                    if manifest.get("status") != "RELEASE_CANDIDATE":
+                        raise AssertionError("RC manifest must declare RELEASE_CANDIDATE")
+                key = (*map(int, match.groups()[:3]), int(rc is None), int(rc or 0))
+                best = max(best, (key, version))
         return best[1]
 
     def test_package_version_matches_latest_release_manifest(self):

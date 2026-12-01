@@ -1,0 +1,71 @@
+{
+  "manifest_version": "5.0.0rc7",
+  "semantic_compiler_version": "5.0.0rc7",
+  "schema_version": "3.5.0",
+  "status": "RELEASE_CANDIDATE",
+  "base_commit": "4d9c2ea10ba164fdcfa5bf4509a14caee0bec671",
+  "previous_candidate": "5.0.0rc6",
+  "stable_release": "4.1.0",
+  "compiled_corpus_version": "4.1.0",
+  "compiled_entries_changed": false,
+  "master_thesis_reference_count": 56,
+  "protocol_invariants": 14,
+  "additional_overlapping_gv_reference_candidates": 6,
+  "additional_rogue_reference_candidates": 8,
+  "fixture_records": 59,
+  "synthetic_cases": 48,
+  "training_ready": false,
+  "prior_ci": {
+    "candidate": "5.0.0rc6",
+    "run_id": 46557693154,
+    "conclusion": "success"
+  },
+  "new_test_methods": 31,
+  "full_ci": "PENDING",
+  "mutation_sweep": "REVIEWER_MEASURED_RC7_CYCLE_INTERRUPTION_ONLY",
+  "gold_awarded": false,
+  "production_certified": false,
+  "notes": "Exact externally supplied patch series plus version and documentation updates. No empirical certification, stable promotion, or canonical corpus change.",
+  "additional_cycle_reference_candidates": 15,
+  "patch_only_commit": "cbf8fb44457ce46b00ed980a8d284837fe41c7f6",
+  "v5_reference_test_methods": 99,
+  "shared_new_test_methods": 18,
+  "v5_new_test_methods": 13,
+  "external_review": {
+    "python": "3.13.18",
+    "pytest_passed": 1344,
+    "pytest_xfailed": 6,
+    "unittest_tests": 953,
+    "distribution_checks_passed": 7,
+    "distribution_checks_total": 7,
+    "cycle_conditions_detected": 64,
+    "cycle_conditions_total": 83,
+    "scope": "patched RC6 and fresh RC7 a871b7e external reviewer measurements; not full-repository mutation coverage or post-follow-up CI",
+    "fresh_rc7": {
+      "commit": "a871b7eee29878b0cb48482b4c143c09b4720f82",
+      "python": "3.13.18",
+      "pytest_passed": 1344,
+      "pytest_xfailed": 6,
+      "pytest_subtests_passed": 1827,
+      "unittest_tests": 953,
+      "unittest_expected_failures": 6,
+      "distribution_checks_passed": 7,
+      "distribution_checks_total": 7,
+      "corpus_verified": 66,
+      "corpus_expected": 66,
+      "mutation_sweep": {
+        "module": "expansion/consciousness/cycle_interruption.py",
+        "killed": 64,
+        "survived": 19,
+        "total": 83
+      }
+    }
+  },
+  "distribution_followup": {
+    "patch": "05-distribution-check-source-probe-in-venv.patch",
+    "sha256": "6006a676805222ec1661db502f0529358d886705bc8fe59ebe46339bb7341493",
+    "reviewer_measured_corrected_harness_checks": "7/7",
+    "old_corpusless_tree_failed_checks": 3,
+    "repository_ci": "PENDING"
+  }
+}

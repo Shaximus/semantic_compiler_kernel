@@ -1,0 +1,22 @@
+{
+  "manifest_version": "5.0.0rc1",
+  "semantic_compiler_version": "5.0.0rc1",
+  "schema_version": "3.5.0",
+  "status": "RELEASE_CANDIDATE",
+  "base_commit": "02d577c485dba6ec9e8162d76b3d8f9336c511fc",
+  "git_commit": null,
+  "stable_release": "4.1.0",
+  "compiled_corpus_version": "4.1.0",
+  "compiled_entries_changed": false,
+  "entry_id": "SC-RE-001",
+  "entry_revision": "1.0.0rc1",
+  "entry_status": "PROPOSED_REFERENCE",
+  "gold_awarded": false,
+  "production_certified": false,
+  "local_isolated_tests": {
+    "passed": 17,
+    "total": 17
+  },
+  "full_ci": "PENDING",
+  "notes": "No stable tag, release, runtime-loaded entry, or authorization policy change. Existing compiled manifest and per-entry hashes are intentionally unchanged."
+}

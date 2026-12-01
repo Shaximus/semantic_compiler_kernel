@@ -1,5 +1,5 @@
 """
-Reflexion Semantic Compiler V4.1.0
+Reflexion Semantic Compiler V5.0.0
 
 An evidence-conditioned, cross-domain semantic compiler with a typed intermediate
 representation, semantic gates, uncertainty indicators, non-executing governance,
@@ -41,6 +41,13 @@ V4.1.0 capabilities (building on v1.0–v4.0.0):
     (gold_awarded false; not compiled; not runtime-loaded; unvalidated)
   - Universal Fractal Isomorphism, Wave Function Coherence gate, and Gem Decode/Forge
   - Dual-licensed under AGPL-3.0 and Commercial License with provenance canary packaging
+
+V5.0.0 reference extensions (explicit-only, non-authorizing):
+  - SC-RE-001 residual equilibrium and independent review; SC-DV-001 purpose preservation
+  - SC-MMP-001 moral measurement; SC-GV-001 protective convergence
+  - SC-ROGUE-001 consent-bound memory transfer and provenance
+  - SC-CIRCUS-001 policy recurrence; SC-EXIT-001 sovereign disengagement
+  - Canonical compiled entry payloads remain unchanged; schema remains 3.5.0.
 
 Citation: Reflexion Semantic Compiler v1.0.0 Specification, Sections 1-27
 Citation: Diamond+++ Semantic Ore — Regulated Reality Orientation Protocol

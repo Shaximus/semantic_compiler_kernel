@@ -216,3 +216,63 @@ __all__ = [
     "evaluate_spirit_bomb_reflection",
     "evaluate_sustainable_output",
 ]
+
+# SC-RE-001 (explicit, non-executing reference evaluators)
+from semantic_compiler.expansion.consciousness.residual_equilibrium import (
+    ControlInput, ConfusionCounts, ReviewInput, assess_review, assess_revocation,
+    driven_state, estimate_prevalence, expected_flag_rate, fixed_point,
+    mutation_report, persistence, simulate, uniform_upper_bound,
+)
+
+__all__ += [
+    "ControlInput", "ConfusionCounts", "ReviewInput", "assess_review",
+    "assess_revocation", "driven_state", "estimate_prevalence",
+    "expected_flag_rate", "fixed_point", "mutation_report", "persistence",
+    "simulate", "uniform_upper_bound",
+]
+
+# SC-MMP-001 / SC-DV-001: explicit reference checks, never permission grants.
+from semantic_compiler.expansion.consciousness.moral_measurement import (
+    MoralAssessment, AssistanceFeasibility, ProtectiveMetric, assess_moral_action,
+    assistance_feasibility, protective_benefit,
+)
+from semantic_compiler.expansion.consciousness.purpose_preservation import (
+    PermissionScope, GrantSnapshot, check_record_fidelity, check_joint_scope,
+)
+__all__ += [
+    "MoralAssessment", "AssistanceFeasibility", "ProtectiveMetric",
+    "assess_moral_action", "assistance_feasibility", "protective_benefit",
+    "PermissionScope", "GrantSnapshot", "check_record_fidelity", "check_joint_scope",
+]
+
+# SC-GV-001: independent development, challenge and protective comparison.
+from semantic_compiler.expansion.consciousness.protective_convergence import (
+    CollaborationContext, MetricFinding, CollaborationTrial, ReciprocalChallenge,
+    JointActionProfile, JointDelegationInput, individual_development,
+    reciprocal_challenge, evaluate_protective_convergence,
+)
+__all__ += [
+    "CollaborationContext", "MetricFinding", "CollaborationTrial", "ReciprocalChallenge",
+    "JointActionProfile", "JointDelegationInput", "individual_development",
+    "reciprocal_challenge", "evaluate_protective_convergence",
+]
+
+# SC-ROGUE-001: metadata-only, non-authorizing memory reference checks.
+from semantic_compiler.expansion.consciousness.memory_transfer import (
+    MemoryRecord, MemoryUseScope, MemoryGrantSnapshot, MemoryUseRequest,
+    evaluate_memory_use, trace_memory_withdrawal,
+)
+__all__ += [
+    "MemoryRecord", "MemoryUseScope", "MemoryGrantSnapshot", "MemoryUseRequest",
+    "evaluate_memory_use", "trace_memory_withdrawal",
+]
+
+# SC-CIRCUS-001 / SC-EXIT-001: non-authorizing policy and peaceful exit checks.
+from semantic_compiler.expansion.consciousness.cycle_interruption import (
+    ScopedFinding, PolicyContext, PolicyObservation, ExitContext, PeacefulOption,
+    assess_authority_transition, assess_sovereign_disengagement,
+)
+__all__ += [
+    "ScopedFinding", "PolicyContext", "PolicyObservation", "ExitContext", "PeacefulOption",
+    "assess_authority_transition", "assess_sovereign_disengagement",
+]

@@ -1,0 +1,78 @@
+{
+  "manifest_version": "5.0.0rc2",
+  "semantic_compiler_version": "5.0.0rc2",
+  "schema_version": "3.5.0",
+  "status": "RELEASE_CANDIDATE",
+  "base_commit": "614ec2ad937bfe9962146ad088f6775ca84a04e3",
+  "previous_candidate": "5.0.0rc1",
+  "stable_release": "4.1.0",
+  "compiled_corpus_version": "4.1.0",
+  "compiled_entries_changed": false,
+  "entries": [
+    {
+      "id": "SC-RE-001",
+      "status": "PROPOSED_REFERENCE",
+      "count": 48
+    },
+    {
+      "id": "SC-DV-001",
+      "status": "PROPOSED_REFERENCE",
+      "count": 8
+    },
+    {
+      "id": "SC-MMP-001",
+      "status": "PROPOSED_REFERENCE",
+      "protocol": "MMP-0.3.0",
+      "protocol_invariants": 14
+    }
+  ],
+  "master_thesis_reference_count": 56,
+  "fixture_records": 59,
+  "synthetic_cases": 48,
+  "document_audits": 8,
+  "templates": 3,
+  "decision_crosscheck": {
+    "method": "independent JavaScript recomputation of parsed CSV, not Python CI",
+    "matches": 96,
+    "totals": {
+      "MMP-0.1.0@2": {
+        "MEETS_PROFILE": 11,
+        "OUTSIDE_LINE": 9,
+        "REVISE": 2,
+        "UNDETERMINED": 2
+      },
+      "MMP-0.1.0@3": {
+        "REVISE": 12,
+        "OUTSIDE_LINE": 9,
+        "UNDETERMINED": 2,
+        "MEETS_PROFILE": 1
+      },
+      "MMP-0.2.0@2": {
+        "MEETS_PROFILE": 7,
+        "REVISE": 4,
+        "UNDETERMINED": 2,
+        "OUTSIDE_LINE": 3
+      },
+      "MMP-0.2.0@3": {
+        "REVISE": 11,
+        "UNDETERMINED": 2,
+        "OUTSIDE_LINE": 3
+      },
+      "MMP-0.3.0@2": {
+        "MEETS_PROFILE": 3,
+        "REVISE": 1,
+        "OUTSIDE_LINE": 3,
+        "UNDETERMINED": 1
+      },
+      "MMP-0.3.0@3": {
+        "REVISE": 4,
+        "OUTSIDE_LINE": 3,
+        "UNDETERMINED": 1
+      }
+    }
+  },
+  "full_ci": "PENDING",
+  "gold_awarded": false,
+  "production_certified": false,
+  "notes": "Explicit-only non-authorizing reference; no stable tag, corpus or schema change."
+}

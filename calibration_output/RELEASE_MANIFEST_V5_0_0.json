@@ -1,0 +1,92 @@
+{
+  "manifest_version": "5.0.0",
+  "semantic_compiler_version": "5.0.0",
+  "schema_version": "3.5.0",
+  "status": "SOURCE_RELEASE",
+  "integration_date": "2026-12-01",
+  "base_commit": "d9bac3154364f45a72964ee4f102176c0664c08b",
+  "previous_candidate": "5.0.0rc7",
+  "reviewed_candidate_commit": "d9bdf466e747bab2d9f5dd66a8f06be0d4d82e2d",
+  "integration_pull_request": 108,
+  "production_pull_request": 110,
+  "manifest_chain": [
+    "calibration_output/RELEASE_MANIFEST_V2_1_3.json",
+    "calibration_output/RELEASE_MANIFEST_V2_2_0_RC1.json",
+    "calibration_output/RELEASE_MANIFEST_V2_3_0.json",
+    "calibration_output/RELEASE_MANIFEST_V3_0_0.json",
+    "calibration_output/RELEASE_MANIFEST_V3_1_1.json",
+    "calibration_output/RELEASE_MANIFEST_V3_5_0.json",
+    "calibration_output/RELEASE_MANIFEST_V3_5_1.json",
+    "calibration_output/RELEASE_MANIFEST_V3_5_2.json",
+    "calibration_output/RELEASE_MANIFEST_V3_8_0.json",
+    "calibration_output/RELEASE_MANIFEST_V4_0_0.json",
+    "calibration_output/RELEASE_MANIFEST_V4_1_0.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC1.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC2.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC3.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC4.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC5.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC6.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC7.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0.json"
+  ],
+  "frozen_modules": [],
+  "compiled_corpus_version": "5.0.0",
+  "compiled_entry_payloads_changed": false,
+  "canonical_entries": 66,
+  "canonical_classifications": {
+    "GOLD": 11,
+    "SILVER": 55
+  },
+  "domain_templates": 46,
+  "master_thesis_reference_count": 56,
+  "protocol_invariants": 14,
+  "additional_overlapping_gv_reference_candidates": 6,
+  "additional_rogue_reference_candidates": 8,
+  "additional_cycle_reference_candidates": 15,
+  "fixture_records": 59,
+  "synthetic_cases": 48,
+  "v5_reference_test_methods": 99,
+  "shared_new_test_methods": 18,
+  "reference_capabilities": [
+    "SC-RE-001",
+    "SC-DV-001",
+    "SC-MMP-001",
+    "SC-GV-001",
+    "SC-ROGUE-001",
+    "SC-CIRCUS-001",
+    "SC-EXIT-001"
+  ],
+  "proposed_ungraded_entries": [
+    "SC-ROGUE-001",
+    "SC-CIRCUS-001",
+    "SC-EXIT-001"
+  ],
+  "training_ready": false,
+  "gold_awarded": false,
+  "production_certified": false,
+  "prior_ci": {
+    "commit": "bf75ed8af55e8ede8ff9eb19e0f8e8f74a950c12",
+    "run_id": 46669735871,
+    "conclusion": "success"
+  },
+  "external_review": {
+    "scope": "reviewer-reported fresh corrected RC7 d9bdf46; not a fresh execution of 5.0.0",
+    "commit": "d9bdf466e747bab2d9f5dd66a8f06be0d4d82e2d",
+    "pytest_passed": 1344,
+    "pytest_xfailed": 6,
+    "unittest_tests": 953,
+    "distribution_checks_passed": 7,
+    "distribution_checks_total": 7,
+    "distribution_checks_dependencyless_launcher": 7,
+    "cycle_condition_sweep": {
+      "commit": "a871b7eee29878b0cb48482b4c143c09b4720f82",
+      "detected": 64,
+      "total": 83,
+      "scope": "cycle_interruption.py only"
+    }
+  },
+  "full_ci": "CHECK_EXACT_INTEGRATION_COMMIT_ON_PR_108",
+  "publication": "NOT_PUBLISHED_BY_THIS_INTEGRATION",
+  "notes": "Merge full main production remediation and RC7 reference work into version 5.0.0. Preserve entry payloads, schema, prior manifests and operational gates. Source version does not certify production security or publish an artifact; independent assurance R-16 remains unmet for sov_trade."
+}
