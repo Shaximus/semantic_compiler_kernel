@@ -4,6 +4,12 @@ All notable changes to `semantic_compiler_kernel`. Releases before this file was
 
 ## [Unreleased]
 
+### Production remediation (2026-12-01)
+- Integrate Fable P1–P4: package all canonical compiled entries, harden template sidecar trust, provide opt-in strict corpus integrity, and add distribution and Python compatibility CI.
+- Keep the 4.1.0 source version and historical manifest unchanged; no stable publication. External review measured 1245 pytest passes, six xfails and 7/7 distribution checks on the patched review base; fresh CI is required for this integration.
+- Document provenance, compatibility and remaining production assurance in `docs/PRODUCTION_PASS_2026-12-01.md`.
+
+
 ### Added
 - SC-SOV-TRADE-001 **Sovereign Bilateral Authentication Exchange** (Shax t612u specification, t613u "build it"). The source is `docs/evidence/source-2026-11-27d/sc_sov_trade_001_v0.1_attachment.md` (sha256 `4abd1c3c…9311`, 29,621 bytes; scanned for personal data, no redaction). Spec doc: `docs/SC-SOV-TRADE-001_SOVEREIGN_BILATERAL_AUTH_EXCHANGE.md` (compiler header, component-reconciliation table and cross-links; specification text unaltered).
   - **Reference package** `sov_trade/`: trust anchors and recognition records, Signed Assertion Envelope (RFC 8785 canonicalization, Ed25519), scoped delegation with anti-capture (no self-escalation, no proxy laundering, bounded emergency, advisory-only scoring, national override the verifier cannot quarantine), challenge-bound exchange with eight checks, Bilateral Verification Receipts, append-only hash-chained ledgers with Merkle checkpoints and inclusion proofs, a translation layer that cannot mutate a signed source, in-process dual-control key custody, and disputes.

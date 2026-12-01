@@ -26,9 +26,9 @@ python -m pytest tests -q
 python -m unittest discover
 ```
 
-A full source checkout is the documented installation path when the canonical corpus is required. [pyproject.toml](../pyproject.toml) and [MANIFEST.in](../MANIFEST.in) include schemas, templates, Gem Forge data and selected license/provenance assets, but do not explicitly package the complete compiled-entry directory. The Elevator returns an empty corpus when that directory is missing. Standalone wheels/sdists must not be assumed to contain all 66 entries. This review does not change package contents or certify a built distribution.
+[pyproject.toml](../pyproject.toml) and [MANIFEST.in](../MANIFEST.in) package the schemas, templates, Gem Forge data, selected license/provenance assets and the compiled-entry directory with its manifest. Before the corpus was packaged, a built wheel carried no compiled entries and compiled some inputs to different decisions than the source tree (an explicit `SC-HS-001` reference: `COMPILED` from the tree, `PASS_THROUGH` from the wheel). [verify_distribution.py](../scripts/verify_distribution.py) builds the sdist and wheel, installs the wheel in a clean environment and checks imports, corpus hashes and decision parity with the source tree. Run it against the exact artifact you deploy; a passing run is a packaging check, not a certification. When the default corpus directory is absent the Elevator emits a `RuntimeWarning` instead of silently building an empty corpus.
 
-For separately provisioned artifacts, verify hashes against a trusted pinned manifest and reject unauthorized extra files before loading. The loader may load additional JSONL files beyond those named in the manifest; the manifest is not a signature or runtime allowlist.
+For separately provisioned artifacts, verify hashes against a trusted pinned manifest and reject unauthorized extra files before loading. By default the loader still loads additional JSONL files beyond those named in the manifest. `DomainElevator(strict_corpus=True)`, or `SEMANTIC_COMPILER_STRICT_CORPUS=1`, refuses to build unless every listed file is present with the recorded size and SHA-256 digest and no unlisted JSONL file is present ([corpus_integrity.py](../expansion/corpus_integrity.py)). The manifest is not signed, so pin its digest in the host; verification and loading are separate reads, so directory permissions still matter.
 
 ```python
 from pathlib import Path
@@ -36,11 +36,13 @@ from semantic_compiler.expansion.elevator import DomainElevator
 
 # From the full reviewed checkout:
 directory = Path("calibration_output/compiled_entries").resolve()
-elevator = DomainElevator(compiled_entries_dir=directory, auto_refresh=False)
+elevator = DomainElevator(compiled_entries_dir=directory, auto_refresh=False, strict_corpus=True)
 print(elevator.stats)
 ```
 
 Check actual loaded entry IDs, expected slot counts and file integrity. Control corpus and cache paths and permissions; fail closed on unexpected changes. Exercise the exact distribution/container, not only an editable source installation.
+
+The template cache is loaded without schema validation, so it is trusted like code. It lives in a per-user directory (mode 0700) under the system temp directory, or in `SEMANTIC_COMPILER_CACHE_DIR`. A cache file is accepted only if it is a regular file, owned by the current user or root, and not writable by group or others; anything else is ignored and the templates are parsed from YAML. A cache baked into an image must therefore be root-owned and not group- or world-writable.
 
 ## Host policy and data handling
 
@@ -70,4 +72,4 @@ Unchecked items are not completed by documentation review or source-tree CI.
 
 ## Review coverage
 
-Reviewed the public README sections against repository source, metadata, manifests, reference specifications and CI configuration: release/candidate distinctions, capability descriptions, architecture, domain coverage, research models, PoE representation, installation, host decisions, layout, artifacts, development, licensing and support. The earlier PR checkpoint matched 46 template names, 66 compiled entries (11 GOLD + 55 SILVER), 15 local Markdown links and 105 concrete backtick path references. New documentation smoke tests check inventory, local paths, core API calls, corpus and explicit Elevator loading. CI runs Python 3.12 source-tree pytest/unittest, not a wheel build. Local cloning was unavailable (DNS failure), so runtime checks rely on repository CI. Historical traffic figures and commercial offers are maintainer-supplied, not verified customer attribution or live service commitments. The included LICENSE controls; its Section 13 summary was corrected without rewriting commercial agreements. Full scientific revalidation, independent implementation audit, production deployment, payment verification and commercial legal review are outside this documentation review.
+Reviewed the public README sections against repository source, metadata, manifests, reference specifications and CI configuration: release/candidate distinctions, capability descriptions, architecture, domain coverage, research models, PoE representation, installation, host decisions, layout, artifacts, development, licensing and support. The earlier PR checkpoint matched 46 template names, 66 compiled entries (11 GOLD + 55 SILVER), 15 local Markdown links and 105 concrete backtick path references. New documentation smoke tests check inventory, local paths, core API calls, corpus and explicit Elevator loading. The required CI job runs Python 3.12 source-tree pytest/unittest; separate jobs build and verify the distribution and run the suite on Python 3.10, 3.11 and 3.13. The earlier documentation review could not clone (DNS failure). The external Fable review subsequently built and installed both patched trees and reported seven of seven distribution checks. See [production pass integration](PRODUCTION_PASS_2026-12-01.md) for the measured results, exact source checkpoints and limitations. Fresh CI on the integrated commits is separate. Historical traffic figures and commercial offers are maintainer-supplied, not verified customer attribution or live service commitments. The included LICENSE controls; its Section 13 summary was corrected without rewriting commercial agreements. Full scientific revalidation, independent implementation audit, production deployment, payment verification and commercial legal review are outside this documentation review.
