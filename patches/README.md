@@ -1,5 +1,7 @@
 # V3.0.0 review patch set (2026-11-06)
 
+> Historical patch archive, not current installation or freeze guidance. See [release status](../docs/RELEASE_STATUS.md) for the current branch and package versions. The application notes below describe the original review checkpoint; do not replay these patches onto modern main solely because this archive exists.
+
 Source: project folder artifacts after local review. Apply in order on pristine main.
 
 - `00-ALL-IN-ONE.patch` — combined 01–07

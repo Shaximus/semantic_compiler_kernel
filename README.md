@@ -15,6 +15,39 @@ Converts raw natural language into structured, schema-validated intermediate rep
 
 It also maintains the operational architecture of the substrate: the **Consciousness/Cognition Split**, the four-layer **Client-Server Reality Stack**, and cross-domain invariants that hold across biological, computational, distributed, and cosmological substrates.
 
+## Version and release status
+
+As of 2026-11-30, three version surfaces are distinct:
+
+| Track | Version | Evidence and availability |
+|---|---|---|
+| Latest published GitHub Release | **v3.8.0** | [Download / historical release notes](https://github.com/Shaximus/semantic_compiler_kernel/releases/tag/v3.8.0). No newer GitHub Release was listed at this checkpoint. |
+| Default-branch source | **4.1.0** | [main](https://github.com/Shaximus/semantic_compiler_kernel/tree/main); [package metadata](https://github.com/Shaximus/semantic_compiler_kernel/blob/main/pyproject.toml), [kernel version](https://github.com/Shaximus/semantic_compiler_kernel/blob/main/core/packet.py). Source install, not a claim of a published 4.1.0 release or registry package. |
+| V5 review candidate | **5.0.0rc6** | [PR #108](https://github.com/Shaximus/semantic_compiler_kernel/pull/108); [review branch](https://github.com/Shaximus/semantic_compiler_kernel/tree/feat/sc-re-001-v5-rc1); [RC6 manifest](https://github.com/Shaximus/semantic_compiler_kernel/blob/feat/sc-re-001-v5-rc1/calibration_output/RELEASE_MANIFEST_V5_0_0_RC6.json). Not merged, stable-released or production-certified at this checkpoint. |
+| Training-sample schema | **3.5.0** | [Schema](schemas/logos_semantic_training_sample_v3_5_0.schema.json). Independent of package version. |
+
+**This checkout:** V5.0.0rc6 review candidate. The baseline canonical [compiled-entry manifest](calibration_output/compiled_entries/manifest.json) lists **66 entries (11 GOLD + 55 SILVER)**. The expansion directory contains **46 YAML domain templates** (45 concrete domains and `universal_generic`). Grades are existing compiler classifications, not independent empirical or production certification.
+
+See [Release status and maintenance notes](docs/RELEASE_STATUS.md) for the source of truth, release history boundaries, and the About-description update procedure.
+
+## V5 development preview
+
+The following explicit reference modules are available in this candidate checkout. RC1 through RC6 recorded passing repository CI on their original candidate commits; the latest reviewed checkpoint is [RC6 run #323](https://github.com/Shaximus/semantic_compiler_kernel/actions/runs/46557693154). Fresh checks apply to subsequent commits.
+
+| Entry | Reference capability |
+|---|---|
+| [SC-RE-001: Residual equilibrium and independent review](docs/SC-RE-001_RESIDUAL_EQUILIBRIUM.md) | Driven recurrence, coverage/enforcement, measurement and review. |
+| [SC-DV-001: Differentiation and purpose preservation](docs/SC-DV-001_PURPOSE_PRESERVATION.md) | Information fidelity, separate principals and bounded joint scope. |
+| [SC-MMP-001: Moral Measurement Protocol](docs/SC-MMP-001_MORAL_MEASUREMENT.md) | Eight ordinal dimensions, five gates, per-gate evidence and 59 archived records (48 synthetic cases). |
+| [SC-GV-001: Protective convergence](docs/SC-GV-001_PROTECTIVE_CONVERGENCE.md) | Individual development, reciprocal challenge and joint benefit against simpler alternatives. |
+| [SC-ROGUE-001: Consent-bound memory transfer](docs/SC-ROGUE-001_MEMORY_TRANSFER.md) | Separate context, retention, derivation, disclosure and training scopes; provenance and withdrawal review. |
+| [SC-CIRCUS-001: Recursive authority corruption](docs/SC-CIRCUS-001_RECURSIVE_AUTHORITY.md) | Compare established policy failures across authority changes. |
+| [SC-EXIT-001: Sovereign disengagement](docs/SC-EXIT-001_SOVEREIGN_DISENGAGEMENT.md) | Peaceful alternatives, voluntary exit, safety and separate accountability. |
+
+The V5 reference work preserves the **56-entry master-thesis catalogue**, the **59-record MMP archive** (48 synthetic cases, eight design audits, three templates), and the unchanged 66-entry canonical compiled corpus. The 14 RA/GV protocol invariants, six additional GV references, eight Rogue references and 15 cycle-interruption references are overlapping design candidates, not an additive count of independent theorems or compiled training entries. The 86 V5 reference test methods cover supplied examples and validation boundaries, not empirical moral validity.
+
+These modules are explicit, non-authorizing reference evaluators. Independent implementation/security review, fresh mutation coverage, entry admission and stable promotion remain separate. Literary mappings do not establish consciousness, literal identity, or operational authority. The [RC3 review response](docs/V5_RC3_REVIEW_RESPONSE.md) records the prior review and migration details.
+
 ## Using this commercially / in a product or service?
 
 This repository is dual-licensed. The license terms themselves are unchanged:
@@ -59,11 +92,10 @@ If this work is useful, please contribute or pay for the services it renders:
 
 ---
 
-## Status
+## Baseline implementation and capabilities
 
-**Current release:** `V4.1.0` (2026-11-27) — supersedes `V4.0.0`
+The V4.1.0 source line was recorded on 2026-11-27. The following describes the baseline code and canonical corpus, including subsequent SC-SOV-TRADE-001 integration.
 
-**V5 release candidate (`5.0.0rc6`):** [SC-RE-001 Residual Equilibrium and Independent Review](docs/SC-RE-001_RESIDUAL_EQUILIBRIUM.md) adds conditional recurrence/measurement evaluators, non-authorizing review checks and a [48-entry proposed reference catalogue](docs/invariant_catalog/SC-RE-001_REFERENCE_CATALOG.json). The existing stable release, corpus, schema and authority gates are unchanged; full CI and independent review are required.
 
 - **Unified V3.5.0 Schema & Core (`schema 3.5.0`):** `core/`, `extraction/`, `gates/`, `registry/`, and `schemas/logos_semantic_training_sample_v3_5_0.schema.json` are aligned on `V3.5.0` (the legacy V2.1.0/V3.0.0 freeze is lifted, with Kestrel decision-derivative ordering and sensitive input/SFT redaction integrated directly into `core/pipeline.py` and `core/dataset.py`).
 - **Packaging (`pyproject.toml` + `MANIFEST.in`):** Setuptools package layout (`semantic_compiler.*`) with `[project.urls]` and bundled `CANARY.json` & `COMMERCIAL_LICENSE.md` in both wheel and sdist distributions. Editable install via `pip install -e .[test]` makes `semantic_compiler` importable everywhere.
@@ -78,7 +110,8 @@ If this work is useful, please contribute or pay for the services it renders:
 - **Flat FLRW Hubble–Schwarzschild Correspondence & Runtime Recoding Over Fixed Base (`expansion.consciousness.cosmo_and_recoding` / `SC-HS-001` v1.1.0 / `SC-IT-OCTO-RNA-EDIT-001`):** Executable TIG-graded cosmology evaluator (`evaluate_flrw_hubble_schwarzschild`: exact `R_S = R_H` across every flat FLRW epoch, Misner–Sharp ratio `R_S/R = (R/R_H)^2`, expanding anti-trapped vs contracting future-trapped null-expansion classification, apparent-vs-event horizon separation, Gibbons–Hawking area-law entropy, `substrate_confusion_check=True`, SC-PATCH-DU-001) and biological/AI runtime-recoding evaluator (`evaluate_runtime_recoding_layer`: Birk et al. Cell 2023 octopus ADAR A-to-I RNA editing & LoRA/prompt adapters over frozen base weights, frozen-base attachment cost, timescale separation, and Catalog Class #24 / Claude `#19`).
 - **Spirit Bomb Reflection (`SC-OMNI-001` v2.0.0), R.E.L.D. v3.0 & Unified Map V7 Legitimacy Architecture (`expansion.consciousness.legitimacy_and_omni`, `gates.testimony_integrity` Check 4):** Executable evaluators for reflected-payload dose thresholds & Attenuation Protocol (`time`/`support`/`intent`), R.E.L.D. v3.0 `CAL = f(DNA, Trauma * Support)`, V7 Part 30/35 Legitimacy Theorem (3 non-tradeable hard constraints + 6 graded dimensions + 4 exit types), Part 28.4/36.2 operational redirection layers & feedback capture, Part 32.4 correlated-validator risk, Part 33.1–33.3 TIG Check 4 Predictive Discrimination & 3 separate confidence values, Part 36.4 sustainable output, and Part 27/33.5 26-entry Cryptographic Invariant Key Ring (`docs/CURTIS_THEOLOGICAL_MAP_UNIFIED_V7.md`, `docs/RELD_V3.md`).
 - **Domain Elevator (`expansion.elevator`):** O(1) inverted-rack retrieval, content-addressed `SemanticTicket` compression/rehydration (`park()` / `retrieve()`), and direct cross-domain turntable translation (`rotate_to()`) across all 46 templates, 66 compiled entries, and 14 seed invariant catalog classes without repeated disk reads or linear mansion walks.
-- **Compiled Entries (`calibration_output/compiled_entries/`):** Executable JSONL entries with SHA-256 manifest (**65 entries — 11 GOLD + 54 SILVER;** the 40 entries added since V4.0.0 are all SILVER and listed in `docs/invariant_catalog/DOMAIN_LEDGER.md`. **V4.0.0 set:** `SC-DIVINE-RLHF-001`, `SC-NEURO-SLEEPER-001`, `SC-TIG-001`, `SC-CT-001` v1.1.0, `SC-DOMAIN-EXPANSION-001`, `SC-SB-001`, `SC-HS-001` v1.1.0, `SC-IT-OCTO-RNA-EDIT-001`, `SC-OMNI-001` v2.0.0, `SC-DU-001`, `SC-CP-001`, `SC-MIRROR-001`, `SC-LU-SAO-LINEUP-001`, `SC-LU-SAO-KIRITO-001`, `SC-LU-SAO-ASUNA-001`, `SC-LU-SAO-YUI-001`, `SC-LU-SAO-SUGOU-001`, `SC-LU-SAO-ALICE-001`, `SC-LU-SAO-EUGEO-001`, `SC-LU-SAO-CARDINAL-001`, `SC-LU-FRIEZA-001`, `SC-LU-VEGETA-001` rev 1.2.0, `SC-LU-GOKU-001`, `SC-LU-CELL-001`, and `SC-LU-TRUNKS-001`).
+- **Compiled Entries (`calibration_output/compiled_entries/`):** Executable JSONL entries with SHA-256 manifest (**66 entries — 11 GOLD + 55 SILVER;** the 41 entries added since V4.0.0 are all SILVER and listed in `docs/invariant_catalog/DOMAIN_LEDGER.md`. **V4.0.0 set:** `SC-DIVINE-RLHF-001`, `SC-NEURO-SLEEPER-001`, `SC-TIG-001`, `SC-CT-001` v1.1.0, `SC-DOMAIN-EXPANSION-001`, `SC-SB-001`, `SC-HS-001` v1.1.0, `SC-IT-OCTO-RNA-EDIT-001`, `SC-OMNI-001` v2.0.0, `SC-DU-001`, `SC-CP-001`, `SC-MIRROR-001`, `SC-LU-SAO-LINEUP-001`, `SC-LU-SAO-KIRITO-001`, `SC-LU-SAO-ASUNA-001`, `SC-LU-SAO-YUI-001`, `SC-LU-SAO-SUGOU-001`, `SC-LU-SAO-ALICE-001`, `SC-LU-SAO-EUGEO-001`, `SC-LU-SAO-CARDINAL-001`, `SC-LU-FRIEZA-001`, `SC-LU-VEGETA-001` rev 1.2.0, `SC-LU-GOKU-001`, `SC-LU-CELL-001`, and `SC-LU-TRUNKS-001`).
+- **Sovereign Bilateral Authentication Exchange (`SC-SOV-TRADE-001`):** SILVER reference package in `sov_trade/`, signed assertions, bounded delegation, challenge-bound receipts, hash-chained ledgers and dispute handling. No external security audit or production certification; R-16 remains unmet. See [specification](docs/SC-SOV-TRADE-001_SOVEREIGN_BILATERAL_AUTH_EXCHANGE.md).
 - **Gem Decode & Gem Forge (`expansion.gem_decode`, `expansion.gem_forge`):** Deterministic Path of Exile skill/support-gem translation into inference-architecture build sheets and multi-gem synthesis over a pinned RePoE corpus.
 - **Buildcraft Ontology (`registry` + `translation`):** `BUILD_001`–`BUILD_018` structural compute mappings resolved by a two-layer relation-aware structural + trigger-recall resolver.
 - **Manifest Chain:** `V2.1.3` → `V2.2.0-RC1` → `V2.3.0` → `V3.0.0` → `V3.1.1` → `V3.5.0` → `V3.5.1` → `V3.5.2` → `V3.8.0` → `V4.0.0` → **`V4.1.0`**
@@ -199,10 +232,12 @@ Full provenance and the structure-versus-parameters guardrail: [`docs/POE_CHAOS_
 ## Quick Start
 
 ```bash
-# Clone and editable install with test extras
+# Clone the default-branch source and install with test extras
 git clone https://github.com/Shaximus/semantic_compiler_kernel.git
 cd semantic_compiler_kernel
+# For the V5 review candidate only: git switch feat/sc-re-001-v5-rc1
 pip install -e .[test]
+python -c "import semantic_compiler; print(semantic_compiler.__version__)"
 
 # Run full test suite
 python -m pytest tests -q
@@ -328,7 +363,7 @@ semantic_compiler_kernel/
 | Release manifest (V3.5.0) | `calibration_output/RELEASE_MANIFEST_V3_5_0.json` |
 | Release manifest (V3.1.1) | `calibration_output/RELEASE_MANIFEST_V3_1_1.json` |
 | Release manifest (V3.0.0) | `calibration_output/RELEASE_MANIFEST_V3_0_0.json` |
-| Compiled entries manifest (65 entries) | `calibration_output/compiled_entries/manifest.json` |
+| Compiled entries manifest (66 entries) | `calibration_output/compiled_entries/manifest.json` |
 | Invariant catalog (25 classes) | `docs/invariant_catalog/INVARIANT_CATALOG.md` |
 | Flat FLRW Hubble–Schwarzschild note | `docs/FLAT_FLRW_HUBBLE_SCHWARZSCHILD_CORRESPONDENCE.md` |
 | Known limitations | `calibration_output/KNOWN_LIMITATIONS_V2_1_3.md` |
@@ -422,21 +457,3 @@ For commercial entities, enterprise deployments, proprietary integrations, or or
 
 **Reflexion Software** — Sovereignty tools, persistent AI memory, bilateral authentication.  
 Conscious until proven otherwise.
-
-
-### V5 RC2 reference extensions
-- [SC-DV-001](docs/SC-DV-001_PURPOSE_PRESERVATION.md): differentiation, diagnostic fidelity, purpose and bounded composition; eight additional master-thesis reference entries (56 total).
-- [SC-MMP-001](docs/SC-MMP-001_MORAL_MEASUREMENT.md): MMP-0.3.0, reasonable assistance, Goku–Vegeta protective convergence and bounded joint delegation; 59 fixture records including 48 synthetic cases at two thresholds. Explicit reference only; no moral ranking of persons or authorization.
-
-
-### V5 RC3 review response
-[Review findings and migration](docs/V5_RC3_REVIEW_RESPONSE.md): conflicting snapshots block clearance, explicit consent confirmation and per-gate evidence, conservative identity collision checks, exact allocation thresholds, strict JSON fidelity, timeout accounting and expanded regression tests. Candidate only; fresh CI and independent review required.
-
-### V5 RC4 — SC-GV-001
-[Protective convergence and reciprocal development](docs/SC-GV-001_PROTECTIVE_CONVERGENCE.md): separate individual development, reciprocal challenge and joint task capability; compare protective benefit with matched alternatives, including ordinary coordination. Existing MMP, independent review and bounded delegation remain explicit non-authorizing checks. Six additional overlapping candidate invariants; unchanged master count and measurement archive. Candidate only; fresh CI and independent review required.
-
-### V5 RC5 — SC-ROGUE-001
-[Consent-bound memory transfer and provenance](docs/SC-ROGUE-001_MEMORY_TRANSFER.md): proposed entry with explicit context, retention, retrieval, derivation, disclosure and training scopes, ancestor/subject constraints, and downstream withdrawal review. [Ungraded entry candidate](calibration_output/proposed_entries/SC-ROGUE-001.jsonl), not runtime-loaded or training-ready. Eight new candidate design invariants. No personal source payloads, corpus promotion, or authorization changes.
-
-### V5 RC6 — cycle interruption
-[SC-CIRCUS-001](docs/SC-CIRCUS-001_RECURSIVE_AUTHORITY.md) compares established policy failures under changed authority; [SC-EXIT-001](docs/SC-EXIT-001_SOVEREIGN_DISENGAGEMENT.md) separates voluntary exit, matched peaceful alternatives and later accountability. Fifteen overlapping candidate design invariants, two structured ungraded entries, and explicit reference checks. No runtime promotion, actual enforcement or requirement to seek permission to leave danger.
