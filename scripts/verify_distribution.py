@@ -20,6 +20,10 @@ Usage:
 the current interpreter's site-packages, for machines without network access. Without
 it the environment is isolated and pip resolves dependencies from the package index.
 
+Both probes run with the virtual environment's interpreter, so the interpreter that
+runs this script needs only the build backend (setuptools), not the runtime
+dependencies. The source-tree probe puts the exported tree first on ``sys.path``.
+
 Exit status is 0 only if every check passes. Nothing outside ``--work`` is written.
 This is a packaging check. It is not a security audit or a production certification.
 """
@@ -190,7 +194,8 @@ def main() -> int:
         os.symlink(work / "export", link, target_is_directory=True)
     except OSError:
         shutil.copytree(work / "export", link)
-    source = probe(Path(sys.executable), probe_path, work / "outside", work / "source_pkg")
+    # Same interpreter and dependencies as the installed probe; only the import path differs.
+    source = probe(venv_python, probe_path, work / "outside", work / "source_pkg")
 
     declared = re.search(
         r'^version\s*=\s*"([^"]+)"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"), re.M
@@ -208,7 +213,9 @@ def main() -> int:
          f"{len(names_tree)} files; only in tree build: {sorted(names_tree - names_sdist)[:5]}; "
          f"only in sdist build: {sorted(names_sdist - names_tree)[:5]}"),
         ("installed package is imported from the virtual environment, not the source tree",
-         str(work / "venv") in installed["location"], installed["location"].replace(str(work), "<work>")),
+         str(work / "venv") in installed["location"] and str(work / "source_pkg") in source["location"],
+         "installed probe: " + installed["location"].replace(str(work), "<work>")
+         + "; source probe: " + source["location"].replace(str(work), "<work>")),
         ("installed version matches pyproject.toml",
          installed["version"] == declared, f"installed {installed['version']}, declared {declared}"),
         ("every module in the wheel imports",
