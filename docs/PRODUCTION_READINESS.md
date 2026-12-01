@@ -1,0 +1,73 @@
+# Production integration and readiness
+
+**Review date: 2026-12-01.** This is deployment guidance, not production certification. Source version 4.1.0, schema 3.5.0, published GitHub Release v3.8.0 and V5.0.0rc6 are distinct; see [release status](RELEASE_STATUS.md).
+
+| Component | Verified implementation scope | Production boundary |
+|---|---|---|
+| Compiler | Python packet/IR, semantic decisions, audit and dataset row ([pipeline](../core/pipeline.py)) | Host authentication, authorization, execution and exception handling remain external. |
+| Compact API | [api.py](../api.py): compile_json returns a summary_v1 dictionary | Raw-input fields omitted by default, but unknowns, questions and warnings can carry excerpts. Not anonymization. |
+| Dataset | [dataset.py](../core/dataset.py): schema checks and training-readiness dispositions | Provenance, permission, privacy, review and task-specific quality are separate; no automatic training permission. |
+| Domain expansion | 46 YAML templates, 225 historical calibration rows and 25 catalog classes (14 seeds) | Structural representations, not implementations of every modeled protocol, medical diagnosis or empirical proof. |
+| Elevator | [elevator.py](../expansion/elevator.py): indexed lookup, matching, park/retrieve and rotation; 66 manifest-listed baseline entries | Warm direct lookup is average-case O(1); tokenization, postings, scoring, refresh and I/O incur additional costs. Verify actual deployed inventory. |
+| Bilateral authentication | [SC-SOV-TRADE-001](SC-SOV-TRADE-001_SOVEREIGN_BILATERAL_AUTH_EXCHANGE.md): reference package and tests | Production HSM custody, root ceremonies, RFC 3161 timestamps, mTLS, hybrid ML-DSA and independent assurance R-16 remain unmet by the reference. |
+| Test-only references | [Harness inventory](../tests/reference/README.md) | No deployed containment, consent or authority service. Proposed GOLD is not awarded GOLD. |
+| V5 | [PR #108](https://github.com/Shaximus/semantic_compiler_kernel/pull/108): explicit reference evaluators | Not merged into baseline; independent review, mutation testing, schema/corpus admission and actual enforcement remain separate. |
+
+## Installation and artifact verification
+
+Use a pinned, reviewed commit and audited dependencies in an isolated environment. Metadata declares Python >=3.10; recorded CI uses Python 3.12 on Linux. Other environments require compatibility testing.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[test]'
+python scripts/repository_status.py
+python -m pytest tests -q
+python -m unittest discover
+```
+
+A full source checkout is the documented installation path when the canonical corpus is required. [pyproject.toml](../pyproject.toml) and [MANIFEST.in](../MANIFEST.in) include schemas, templates, Gem Forge data and selected license/provenance assets, but do not explicitly package the complete compiled-entry directory. The Elevator returns an empty corpus when that directory is missing. Standalone wheels/sdists must not be assumed to contain all 66 entries. This review does not change package contents or certify a built distribution.
+
+For separately provisioned artifacts, verify hashes against a trusted pinned manifest and reject unauthorized extra files before loading. The loader may load additional JSONL files beyond those named in the manifest; the manifest is not a signature or runtime allowlist.
+
+```python
+from pathlib import Path
+from semantic_compiler.expansion.elevator import DomainElevator
+
+# From the full reviewed checkout:
+directory = Path("calibration_output/compiled_entries").resolve()
+elevator = DomainElevator(compiled_entries_dir=directory, auto_refresh=False)
+print(elevator.stats)
+```
+
+Check actual loaded entry IDs, expected slot counts and file integrity. Control corpus and cache paths and permissions; fail closed on unexpected changes. Exercise the exact distribution/container, not only an editable source installation.
+
+## Host policy and data handling
+
+```python
+from semantic_compiler.api import compile_json
+
+summary = compile_json("PagedAttention uses a block table.")
+print(summary["decision"], summary["dataset_tier"])
+```
+
+Handle all [Decision](../core/types.py) values, including constrained compiled variants, PASS_THROUGH, AMBIGUOUS, revision, review, quarantine and rejection. PASS_THROUGH does not authorize forwarding private text or bypassing host policy. Exceptions, unknown decisions and missing evidence must not create permission. Enforce access control, tenant isolation, budgets, approvals and auditing separately. Restrict raw packets and compact summaries; review rights and data-subject obligations before training or disclosure. V5 memory references do not perform deletion or verify unlearning.
+
+Research models, including cosmological, theological, consciousness, symbolic, medical and game analogies, remain scoped models or hypotheses. A structural match does not establish literal identity, consciousness, supernatural causation, clinical efficacy or real-world enforcement. Consult the source-specific residuals and evidence grades.
+
+## Release acceptance checklist
+
+- [ ] Pin reviewed source, dependencies, trusted artifact hashes and expected inventory.
+- [ ] Build/install the actual distribution in a clean environment; check API and corpus loading.
+- [ ] Run regression, adversarial, schema and privacy tests; explicitly review expected failures.
+- [ ] Benchmark target workloads, latency, RSS and recovery; [bench_baseline.py](../scripts/bench_baseline.py) is a measurement utility, not an SLA.
+- [ ] Complete independent security, privacy and domain-specific assurance appropriate to the deployment.
+- [ ] Verify licensing, executed agreements, live service availability and support commitments separately.
+- [ ] Assign monitoring, incident response, rollback and recovery ownership.
+- [ ] Publish an immutable tag/release matching reviewed artifacts only after acceptance.
+
+Unchecked items are not completed by documentation review or source-tree CI.
+
+## Review coverage
+
+Reviewed the public README sections against repository source, metadata, manifests, reference specifications and CI configuration: release/candidate distinctions, capability descriptions, architecture, domain coverage, research models, PoE representation, installation, host decisions, layout, artifacts, development, licensing and support. The earlier PR checkpoint matched 46 template names, 66 compiled entries (11 GOLD + 55 SILVER), 15 local Markdown links and 105 concrete backtick path references. New documentation smoke tests check inventory, local paths, core API calls, corpus and explicit Elevator loading. CI runs Python 3.12 source-tree pytest/unittest, not a wheel build. Local cloning was unavailable (DNS failure), so runtime checks rely on repository CI. Historical traffic figures and commercial offers are maintainer-supplied, not verified customer attribution or live service commitments. The included LICENSE controls; its Section 13 summary was corrected without rewriting commercial agreements. Full scientific revalidation, independent implementation audit, production deployment, payment verification and commercial legal review are outside this documentation review.
