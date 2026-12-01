@@ -1,5 +1,5 @@
 """
-Reflexion Semantic Compiler V5.0.0rc6
+Reflexion Semantic Compiler V5.0.0rc7
 
 An evidence-conditioned, cross-domain semantic compiler with a typed intermediate
 representation, semantic gates, uncertainty indicators, non-executing governance,
@@ -42,7 +42,7 @@ V4.1.0 capabilities (building on v1.0–v4.0.0):
   - Universal Fractal Isomorphism, Wave Function Coherence gate, and Gem Decode/Forge
   - Dual-licensed under AGPL-3.0 and Commercial License with provenance canary packaging
 
-V5.0.0rc6 candidate reference extensions (explicit-only, non-authorizing):
+V5.0.0rc7 candidate reference extensions (explicit-only, non-authorizing):
   - SC-RE-001 residual equilibrium and independent review; SC-DV-001 purpose preservation
   - SC-MMP-001 moral measurement; SC-GV-001 protective convergence
   - SC-ROGUE-001 consent-bound memory transfer and provenance

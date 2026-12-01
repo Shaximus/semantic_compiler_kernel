@@ -4,6 +4,13 @@ All notable changes to `semantic_compiler_kernel`. Releases before this file was
 
 ## [Unreleased]
 
+### V5.0.0rc7 candidate — production and cycle-interruption review
+- Integrate Fable P1–P4 and G1–G3 exactly at the patch-only checkpoint cbf8fb4. Ship the corpus, harden cache trust, add opt-in integrity verification and distribution/compatibility CI.
+- Make before/after keyword-only, validate supplied observation ordering, make exit accountability optional, and distinguish negative mechanism review from pending review. Candidate callers must migrate.
+- Add 13 V5-specific and 18 shared test methods; 99 V5 reference methods total. External review reported 1344 pytest passes, six xfails, 7/7 distribution checks and 64/83 pinned cycle conditions on the combined patched RC6 tree. Fresh RC7 CI pending.
+- No canonical corpus, schema, operational gate, or stable release promotion. See `docs/PRODUCTION_PASS_2026-12-01.md`.
+
+
 ### V5.0.0rc6 candidate — SC-CIRCUS-001 / SC-EXIT-001
 - Compare established MMP gate failures under matched policy contexts across authority changes; require supplied mechanism review for conditional correction. Popularity does not affect the decision.
 - Add peaceful disengagement reference comparisons with distinct immediate safety, voluntary agency, responsibility handoffs and later accountability. No permission or evidence-collection requirement before leaving danger.

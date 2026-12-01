@@ -23,16 +23,16 @@ As of 2026-12-01, source, publication, candidate and schema versions are distinc
 |---|---|---|
 | Latest published GitHub Release | **v3.8.0** | [Download / historical release notes](https://github.com/Shaximus/semantic_compiler_kernel/releases/tag/v3.8.0). No newer GitHub Release was listed at this checkpoint. |
 | Default-branch source | **4.1.0** | [main](https://github.com/Shaximus/semantic_compiler_kernel/tree/main); [package metadata](https://github.com/Shaximus/semantic_compiler_kernel/blob/main/pyproject.toml), [kernel version](https://github.com/Shaximus/semantic_compiler_kernel/blob/main/core/packet.py). Source install, not a claim of a published 4.1.0 release or registry package. |
-| V5 review candidate | **5.0.0rc6** | [PR #108](https://github.com/Shaximus/semantic_compiler_kernel/pull/108); [review branch](https://github.com/Shaximus/semantic_compiler_kernel/tree/feat/sc-re-001-v5-rc1); [RC6 manifest](https://github.com/Shaximus/semantic_compiler_kernel/blob/feat/sc-re-001-v5-rc1/calibration_output/RELEASE_MANIFEST_V5_0_0_RC6.json). Not merged, stable-released or production-certified at this checkpoint. |
+| V5 review candidate | **5.0.0rc7** | [PR #108](https://github.com/Shaximus/semantic_compiler_kernel/pull/108); [review branch](https://github.com/Shaximus/semantic_compiler_kernel/tree/feat/sc-re-001-v5-rc1); [RC7 manifest](https://github.com/Shaximus/semantic_compiler_kernel/blob/feat/sc-re-001-v5-rc1/calibration_output/RELEASE_MANIFEST_V5_0_0_RC7.json). Not merged, stable-released or production-certified at this checkpoint. |
 | Training-sample schema | **3.5.0** | [Schema](schemas/logos_semantic_training_sample_v3_5_0.schema.json). Independent of package version. |
 
-**This checkout:** V5.0.0rc6 review candidate. The baseline canonical [compiled-entry manifest](calibration_output/compiled_entries/manifest.json) lists **66 entries (11 GOLD + 55 SILVER)**. The expansion directory contains **46 YAML domain templates** (45 concrete domains and `universal_generic`). Grades are existing compiler classifications, not independent empirical or production certification.
+**This checkout:** V5.0.0rc7 review candidate. The baseline canonical [compiled-entry manifest](calibration_output/compiled_entries/manifest.json) lists **66 entries (11 GOLD + 55 SILVER)**. The expansion directory contains **46 YAML domain templates** (45 concrete domains and `universal_generic`). Grades are existing compiler classifications, not independent empirical or production certification.
 
 See [Release status and maintenance notes](docs/RELEASE_STATUS.md) and [Production integration and readiness](docs/PRODUCTION_READINESS.md) for scope, packaging limitations and deployment requirements.
 
 ## V5 development preview
 
-The following explicit reference modules are available in this candidate checkout. RC1 through RC6 recorded passing repository CI on their original candidate commits; the latest reviewed checkpoint is [RC6 run #323](https://github.com/Shaximus/semantic_compiler_kernel/actions/runs/46557693154). Fresh checks apply to subsequent commits.
+The following explicit reference modules are available in this candidate checkout. RC1 through RC6 recorded passing repository CI on their original candidate commits; the latest reviewed checkpoint is [RC6 run #323](https://github.com/Shaximus/semantic_compiler_kernel/actions/runs/46557693154). RC7 integrates Fable's production and cycle-interruption review patches; fresh CI applies to the integrated candidate.
 
 | Entry | Reference capability |
 |---|---|
@@ -44,7 +44,7 @@ The following explicit reference modules are available in this candidate checkou
 | [SC-CIRCUS-001: Recursive authority corruption](docs/SC-CIRCUS-001_RECURSIVE_AUTHORITY.md) | Compare established policy failures across authority changes. |
 | [SC-EXIT-001: Sovereign disengagement](docs/SC-EXIT-001_SOVEREIGN_DISENGAGEMENT.md) | Peaceful alternatives, voluntary exit, safety and separate accountability. |
 
-The V5 reference work preserves the **56-entry master-thesis catalogue**, the **59-record MMP archive** (48 synthetic cases, eight design audits, three templates), and the unchanged 66-entry canonical compiled corpus. The 14 RA/GV protocol invariants, six additional GV references, eight Rogue references and 15 cycle-interruption references are overlapping design candidates, not an additive count of independent theorems or compiled training entries. The 86 V5 reference test methods cover supplied examples and validation boundaries, not empirical moral validity.
+The V5 reference work preserves the **56-entry master-thesis catalogue**, the **59-record MMP archive** (48 synthetic cases, eight design audits, three templates), and the unchanged 66-entry canonical compiled corpus. The 14 RA/GV protocol invariants, six additional GV references, eight Rogue references and 15 cycle-interruption references are overlapping design candidates, not an additive count of independent theorems or compiled training entries. The 99 V5 reference test methods cover supplied examples and validation boundaries, not empirical moral validity.
 
 These modules are explicit, non-authorizing reference evaluators. Independent implementation/security review, fresh mutation coverage, entry admission and stable promotion remain separate. Literary mappings do not establish consciousness, literal identity, or operational authority. The [RC3 review response](docs/V5_RC3_REVIEW_RESPONSE.md) records the prior review and migration details.
 
@@ -96,11 +96,11 @@ Maintainer-listed offers and payment links are not independently verified live a
 
 ## Baseline implementation and capabilities
 
-The V4.1.0 source line was recorded on 2026-11-27. The following describes the baseline code and canonical corpus, including subsequent SC-SOV-TRADE-001 integration.
+The V4.1.0 source line was recorded on 2026-11-27. The baseline includes SC-SOV-TRADE-001 and the December 1 production remediation. See [production pass integration](docs/PRODUCTION_PASS_2026-12-01.md) for patch provenance, measured results and the RC7 interface migration.
 
 
 - **Unified V3.5.0 Schema & Core (`schema 3.5.0`):** `core/`, `extraction/`, `gates/`, `registry/`, and `schemas/logos_semantic_training_sample_v3_5_0.schema.json` are aligned on `V3.5.0` (the legacy V2.1.0/V3.0.0 freeze is lifted, with Kestrel decision-derivative ordering and sensitive input/SFT redaction integrated directly into `core/pipeline.py` and `core/dataset.py`).
-- **Packaging (`pyproject.toml` + `MANIFEST.in`):** Setuptools package layout (`semantic_compiler.*`) with declared schemas/templates/Gem Forge data and selected provenance/license assets. Python >=3.10 is declared; current CI uses 3.12 on Linux. Use a full source checkout and editable installation for the complete corpus. Wheel/sdist configuration does not explicitly include the canonical compiled-entry directory; verify distribution contents before deployment.
+- **Packaging (`pyproject.toml` + `MANIFEST.in`):** Setuptools package layout (`semantic_compiler.*`) with declared schemas/templates/Gem Forge data and selected provenance/license assets. Python >=3.10 is declared; CI retains the required Python 3.12 test and adds 3.10, 3.11 and 3.13 compatibility jobs and an installed-distribution check. Wheel/sdist configuration now includes all 66 compiled entries and manifest; verify installed artifacts with `python scripts/verify_distribution.py`.
 - **Expansion Library:** **46 YAML templates** (**45 concrete domains + `universal_generic` fallback**), decompression engine, isomorphism overlay, pathology taxonomy, architecture advisor, multi-document invariant registry, and 225-sample decompression calibration corpus.
 - **Numerology & Astrology Systems (`expansion/templates/numerology.yaml`, `expansion/templates/astrology.yaml`):** Symbolic domain templates mapping Pythagorean/Chaldean matrices, master numbers (11/22/33/44), karmic debts (13/14/16/19), Core Number Quadrad (Life Path blueprint, Expression mission, Soul Urge motivation, Personality mask), Primal Triad (Sun/Moon/Rising), 12 houses, aspect resonance, and whole-chart topology into Logos Semantic Training Sample V3.5.0 rows.
 - **Consciousness / Cognition Split (`expansion.consciousness.split`):** Reference model distinguishes substrate (`11D` / base weights / neural matter) vs. terminal cognition (`4D` / system prompt / context instance) with category-error detection and alignment evaluation.
@@ -322,7 +322,7 @@ print(report['invariant_registry'])
 
 ### Production integration
 
-Pin the reviewed commit and dependencies, verify the installed assets and approved corpus hashes, and test the actual workload. See the [production-readiness checklist](docs/PRODUCTION_READINESS.md) for deployment prerequisites, the distribution/corpus limitation and explicit Elevator configuration.
+Pin the reviewed commit and dependencies, verify the installed assets and approved corpus hashes, and test the actual workload. See the [production-readiness checklist](docs/PRODUCTION_READINESS.md) for deployment prerequisites, distribution parity, cache trust and strict corpus verification. Set `SEMANTIC_COMPILER_STRICT_CORPUS=1` for strict loading, pin the manifest and protect directory permissions.
 
 ---
 
