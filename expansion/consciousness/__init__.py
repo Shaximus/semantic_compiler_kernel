@@ -266,3 +266,13 @@ __all__ += [
     "MemoryRecord", "MemoryUseScope", "MemoryGrantSnapshot", "MemoryUseRequest",
     "evaluate_memory_use", "trace_memory_withdrawal",
 ]
+
+# SC-CIRCUS-001 / SC-EXIT-001: non-authorizing policy and peaceful exit checks.
+from semantic_compiler.expansion.consciousness.cycle_interruption import (
+    ScopedFinding, PolicyContext, PolicyObservation, ExitContext, PeacefulOption,
+    assess_authority_transition, assess_sovereign_disengagement,
+)
+__all__ += [
+    "ScopedFinding", "PolicyContext", "PolicyObservation", "ExitContext", "PeacefulOption",
+    "assess_authority_transition", "assess_sovereign_disengagement",
+]

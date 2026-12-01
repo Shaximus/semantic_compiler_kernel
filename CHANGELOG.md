@@ -4,6 +4,13 @@ All notable changes to `semantic_compiler_kernel`. Releases before this file was
 
 ## [Unreleased]
 
+### V5.0.0rc6 candidate — SC-CIRCUS-001 / SC-EXIT-001
+- Compare established MMP gate failures under matched policy contexts across authority changes; require supplied mechanism review for conditional correction. Popularity does not affect the decision.
+- Add peaceful disengagement reference comparisons with distinct immediate safety, voluntary agency, responsibility handoffs and later accountability. No permission or evidence-collection requirement before leaving danger.
+- Add two proposed ungraded entry candidates, 15 overlapping design invariants and 14 synthetic test methods; preserve prior corpus, schema and operational gates.
+- RC5 CI passed. Advance candidate metadata only; fresh CI and independent review outstanding.
+
+
 ### V5.0.0rc5 candidate — SC-ROGUE-001
 - Add consent-bound memory transfer and provenance: explicit per-operation, per-subject, per-lineage scoped grant reference checks; retain unknowns and block contradictory snapshots.
 - Add downstream withdrawal review separating stored records from model artifacts. No deletion or unlearning is performed or certified.

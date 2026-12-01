@@ -1,0 +1,44 @@
+{
+  "manifest_version": "5.0.0rc6",
+  "semantic_compiler_version": "5.0.0rc6",
+  "schema_version": "3.5.0",
+  "status": "RELEASE_CANDIDATE",
+  "base_commit": "4d38ec468d3a6674542e63583cd2143352e61822",
+  "previous_candidate": "5.0.0rc5",
+  "stable_release": "4.1.0",
+  "compiled_corpus_version": "4.1.0",
+  "compiled_entries_changed": false,
+  "master_thesis_reference_count": 56,
+  "protocol_invariants": 14,
+  "additional_overlapping_gv_reference_candidates": 6,
+  "additional_rogue_reference_candidates": 8,
+  "fixture_records": 59,
+  "synthetic_cases": 48,
+  "training_ready": false,
+  "prior_ci": {
+    "candidate": "5.0.0rc5",
+    "run_id": 46552423964,
+    "conclusion": "success"
+  },
+  "new_test_methods": 14,
+  "full_ci": "PENDING",
+  "mutation_sweep": "NOT_RUN",
+  "gold_awarded": false,
+  "production_certified": false,
+  "notes": "Explicit policy recurrence and peaceful exit reference checks; no operational authorization or adjudication. Existing corpus, gates, schema and archive preserved. No actual deployment.",
+  "additional_cycle_reference_candidates": 15,
+  "new_entries": [
+    {
+      "entry_id": "SC-CIRCUS-001",
+      "revision": "0.1.0rc1",
+      "status": "PROPOSED_UNGRADED",
+      "path": "calibration_output/proposed_entries/SC-CIRCUS-001.jsonl"
+    },
+    {
+      "entry_id": "SC-EXIT-001",
+      "revision": "0.1.0rc1",
+      "status": "PROPOSED_UNGRADED",
+      "path": "calibration_output/proposed_entries/SC-EXIT-001.jsonl"
+    }
+  ]
+}

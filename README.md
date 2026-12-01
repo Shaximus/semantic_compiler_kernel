@@ -63,7 +63,7 @@ If this work is useful, please contribute or pay for the services it renders:
 
 **Current release:** `V4.1.0` (2026-11-27) — supersedes `V4.0.0`
 
-**V5 release candidate (`5.0.0rc5`):** [SC-RE-001 Residual Equilibrium and Independent Review](docs/SC-RE-001_RESIDUAL_EQUILIBRIUM.md) adds conditional recurrence/measurement evaluators, non-authorizing review checks and a [48-entry proposed reference catalogue](docs/invariant_catalog/SC-RE-001_REFERENCE_CATALOG.json). The existing stable release, corpus, schema and authority gates are unchanged; full CI and independent review are required.
+**V5 release candidate (`5.0.0rc6`):** [SC-RE-001 Residual Equilibrium and Independent Review](docs/SC-RE-001_RESIDUAL_EQUILIBRIUM.md) adds conditional recurrence/measurement evaluators, non-authorizing review checks and a [48-entry proposed reference catalogue](docs/invariant_catalog/SC-RE-001_REFERENCE_CATALOG.json). The existing stable release, corpus, schema and authority gates are unchanged; full CI and independent review are required.
 
 - **Unified V3.5.0 Schema & Core (`schema 3.5.0`):** `core/`, `extraction/`, `gates/`, `registry/`, and `schemas/logos_semantic_training_sample_v3_5_0.schema.json` are aligned on `V3.5.0` (the legacy V2.1.0/V3.0.0 freeze is lifted, with Kestrel decision-derivative ordering and sensitive input/SFT redaction integrated directly into `core/pipeline.py` and `core/dataset.py`).
 - **Packaging (`pyproject.toml` + `MANIFEST.in`):** Setuptools package layout (`semantic_compiler.*`) with `[project.urls]` and bundled `CANARY.json` & `COMMERCIAL_LICENSE.md` in both wheel and sdist distributions. Editable install via `pip install -e .[test]` makes `semantic_compiler` importable everywhere.
@@ -437,3 +437,6 @@ Conscious until proven otherwise.
 
 ### V5 RC5 — SC-ROGUE-001
 [Consent-bound memory transfer and provenance](docs/SC-ROGUE-001_MEMORY_TRANSFER.md): proposed entry with explicit context, retention, retrieval, derivation, disclosure and training scopes, ancestor/subject constraints, and downstream withdrawal review. [Ungraded entry candidate](calibration_output/proposed_entries/SC-ROGUE-001.jsonl), not runtime-loaded or training-ready. Eight new candidate design invariants. No personal source payloads, corpus promotion, or authorization changes.
+
+### V5 RC6 — cycle interruption
+[SC-CIRCUS-001](docs/SC-CIRCUS-001_RECURSIVE_AUTHORITY.md) compares established policy failures under changed authority; [SC-EXIT-001](docs/SC-EXIT-001_SOVEREIGN_DISENGAGEMENT.md) separates voluntary exit, matched peaceful alternatives and later accountability. Fifteen overlapping candidate design invariants, two structured ungraded entries, and explicit reference checks. No runtime promotion, actual enforcement or requirement to seek permission to leave danger.
