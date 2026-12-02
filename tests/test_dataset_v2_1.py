@@ -211,6 +211,12 @@ class DatasetV21Tests(unittest.TestCase):
         packet = compile_semantic_packet(SAMPLE_INPUT)
         row = build_dataset_row(packet)
         row["schema_version"] = "2.1.0"
+        # Historical 2.1 rows predate optional assessment-provenance metadata.
+        # Changing only the version on a new extended row does not make it an
+        # actual legacy-format record; retain the original extension fields.
+        extensions = row["semantic_compilation"]["v2_extensions"]
+        for name in ("score_provenance", "gate_execution", "derived_metric_provenance", "training_gate_blockers"):
+            extensions.pop(name, None)
         validation = validate_dataset_row(row)
         self.assertTrue(validation["valid"], validation["errors"])
 

@@ -369,6 +369,14 @@ class DatasetPerformanceAndDispatchTests(unittest.TestCase):
         pkt = compile_semantic_packet(self.SAMPLE)
         row = build_dataset_row(pkt)
         row["schema_version"] = "3.1.1"
+        # Reconstruct a historical row: a version label alone cannot remove
+        # the optional provenance fields introduced in the 3.5.0 format.
+        extensions = row["semantic_compilation"]["v2_extensions"]
+        for name in (
+            "score_provenance", "gate_execution", "derived_metric_provenance",
+            "training_gate_blockers",
+        ):
+            extensions.pop(name, None)
 
         with mock.patch.object(
             dataset_mod,
@@ -646,12 +654,19 @@ class GateAndRouterCorrectnessTests(unittest.TestCase):
         rel = map_dimensional_relationship("infra", "ai", ["existence_gate", "substrate"])
         self.assertEqual(rel["highest_dimension"], "D11_BINARY_SUBSTRATE")
 
-    def test_measurement_path_modified_false_passes_and_true_fails(self) -> None:
+    def test_measurement_path_modified_false_is_unassessed_and_true_fails(self) -> None:
         text = "The nervous system routes signals like a network routes packets."
         pkt_false = compile_semantic_packet(text, context={"measurement_path_modified": False})
-        self.assertEqual(pkt_false.measurement_integrity["gate_status"], "PASSED")
+        self.assertEqual(pkt_false.measurement_integrity["gate_status"], "NOT_APPLICABLE")
         self.assertFalse(pkt_false.measurement_integrity["context_declared_modified"])
         self.assertGreaterEqual(pkt_false.scores["measurement_integrity"], 0.40)
+        self.assertEqual(
+            pkt_false.score_provenance["measurement_integrity"]["origin"],
+            "unassessed_default",
+        )
+        false_gate = pkt_false.dataset_row["semantic_compilation"]["gates"]["measurement_integrity"]
+        self.assertFalse(false_gate["applicable"])
+        self.assertIsNone(false_gate["passed"])
 
         pkt_true = compile_semantic_packet(text, context={"measurement_path_modified": True})
         self.assertEqual(pkt_true.measurement_integrity["gate_status"], "FAILED")
@@ -721,11 +736,22 @@ class GateAndRouterCorrectnessTests(unittest.TestCase):
             pkt.dataset_row["semantic_compilation"]["gates"]["wave_function_coherence"]["applicable"]
         )
 
-        # Probed packet with collapsed coherence surfaces COLLAPSED and score=1.0
+        # Replacing result data after compilation is not recorded execution;
+        # the exporter must not manufacture an assessed pass from that value.
         pkt.wave_function_coherence = evaluate_wave_function_coherence(
             {"wave_function_coherence": {"inner_state": "alpha beta", "outer_expression": "alpha beta"}}
         )
         row = build_dataset_row(pkt)
+        self.assertIsNone(row["semantic_compilation"]["gates"]["wave_function_coherence"]["passed"])
+
+        # A probe supplied through the public pipeline records the actual check.
+        probed = compile_semantic_packet(
+            "A cell membrane regulates transport just like a firewall filters packets.",
+            context={"wave_function_coherence": {
+                "inner_state": "alpha beta", "outer_expression": "alpha beta",
+            }},
+        )
+        row = build_dataset_row(probed)
         self.assertTrue(row["audit"]["schema_valid"], row["audit"]["reproducibility_notes"])
         self.assertEqual(
             row["semantic_compilation"]["v2_extensions"]["wave_function_state"],

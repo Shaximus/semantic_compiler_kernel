@@ -47,9 +47,63 @@ EVIDENCE_PRIORITY: dict[str, int] = {
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
 _MEASUREMENT_RE = re.compile(
-    r"\b(?:reports|shows|measures|reads|indicates|data|telemetry|sensor|monitor)\b",
+    r"\b(?:reports|reported|shows|showed|measures|measured|indicates|indicated|records|recorded)\b",
     re.IGNORECASE,
 )
+_MEASUREMENT_SOURCE_RE = re.compile(
+    r"\b(?:data|telemetry|sensor|monitor|meter|thermometer|instrument|measurement|"
+    r"reading|benchmark|log|logs|report|test|cpu|gpu|temperature|pressure|latency|utilization)\b",
+    re.IGNORECASE,
+)
+_NUMERIC_RESULT_RE = re.compile(r"(?<![\w.])[+-]?(?:\d+(?:\.\d+)?|\.\d+)\b")
+_PERSONAL_MEASUREMENT_RE = re.compile(
+    r"\b(?:i|we)\s+(?:(?:have|had)\s+)?(?P<cue>measured|observed|recorded)\b",
+    re.IGNORECASE,
+)
+_INSTRUMENT_READING_RE = re.compile(
+    r"\b(?:sensor|monitor|meter|thermometer|instrument)\b[^.!?;\n]{0,60}\breads\b",
+    re.IGNORECASE,
+)
+_NONASSERTED_MEASUREMENT_RE = re.compile(
+    r"\b(?:if|whether|can|could|may|might|will|would|should|shall|not|never)\b|n['’]t\b",
+    re.IGNORECASE,
+)
+
+
+def _measurement_claim_cue(text: str) -> str | None:
+    """Find a narrow reported-observation cue, not just measurement vocabulary.
+
+    A source/metric mention and a reporting verb need a numeric result in the
+    same clause. An explicit first-person past observation can be qualitative.
+    Bare data/hardware terms and general instrument descriptions are not path
+    evidence. This heuristic does not cover every observation phrasing and
+    never establishes that an observation or its measurement path is verified.
+    """
+    for sentence in _SENTENCE_SPLIT_RE.split(text or ""):
+        for clause in sentence.split(";"):
+            personal = _PERSONAL_MEASUREMENT_RE.search(clause)
+            source_or_metric = _MEASUREMENT_SOURCE_RE.search(clause)
+            if (
+                personal
+                and (personal.group("cue").lower() == "measured" or source_or_metric)
+                and not _NONASSERTED_MEASUREMENT_RE.search(clause[:personal.start()])
+            ):
+                return personal.group("cue").lower()
+            if not source_or_metric:
+                continue
+            matches = list(_MEASUREMENT_RE.finditer(clause))
+            reading = _INSTRUMENT_READING_RE.search(clause)
+            if reading:
+                matches.append(reading)
+            for match in matches:
+                # A prediction, conditional or negated event is not an actual
+                # reported observation merely because it includes a number.
+                prefix_end = match.end() - len("reads") if match is reading else match.start()
+                if _NONASSERTED_MEASUREMENT_RE.search(clause[:prefix_end]):
+                    continue
+                if _NUMERIC_RESULT_RE.search(clause[match.end():]):
+                    return "reads" if match is reading else match.group(0).lower()
+    return None
 _RECOLLECTION_RE = re.compile(
     r"\b(?:i\s+remember|i\s+recall|i\s+think\s+it\s+was|if\s+i\s+recall|"
     r"in\s+my\s+experience|as\s+i\s+recall|from\s+what\s+i\s+remember)\b",
@@ -114,12 +168,11 @@ def extract_evidence_inventory(
                 source_path=context["source_path"],
             ))
 
-    # Extract evidence signals from text
-    # Check for measurement claims with word boundaries
-    m_match = _MEASUREMENT_RE.search(text or "")
-    if m_match:
+    # A hardware/data word alone does not establish that a measurement occurred.
+    measurement_cue = _measurement_claim_cue(text)
+    if measurement_cue:
         evidence_items.append(_create_evidence_item(
-            content=f"Text contains measurement claim (keyword: '{m_match.group(0).lower()}')",
+            content=f"Text contains a reported measurement claim (cue: '{measurement_cue}')",
             source_type="measurement",
             directness="reported",
             confidence=0.5,
@@ -168,11 +221,18 @@ def _create_evidence_item(
         "source_type": source_type,
         "origin": "",
         "source_path": source_path,
-        "source_hash": hashlib.sha256(content.encode()).hexdigest()[:16],
+        "source_hash": hashlib.sha256(content.encode("utf-8", errors="surrogatepass")).hexdigest()[:16],
+        "source_hash_scope": "evidence_record_content_sha256_prefix_16",
         "timestamp": "",
         "directness": directness,
         "independence_group": "",
         "confidence": confidence,
+        "confidence_provenance": {
+            "origin": "rule_derived",
+            "method": "extraction.evidence supplied-source/keyword heuristic",
+            "calibrated": False,
+            "independently_verified": False,
+        },
         "mutation_state": "original",
         "measurement_path_integrity": measurement_path_integrity,
         "contradictions": [],

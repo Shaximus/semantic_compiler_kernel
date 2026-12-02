@@ -136,22 +136,61 @@ def enforce_boundary_preservation(packet: Any) -> dict[str, Any]:
 
     source_boundaries = skeleton.get("source_boundaries", [])
     target_boundaries = skeleton.get("target_boundaries", [])
+    boundaries = skeleton.get("boundaries", [])
+
+    # Merely describing a membrane/firewall does not request a cross-domain
+    # preservation assessment. Inferred target suggestions are not asserted
+    # transfers. Require explicit pair inputs or a represented boundary mapping.
+    if hasattr(packet, "fractal_mappings"):
+        mappings = packet.fractal_mappings
+        frames = packet.source_frames
+        claims = packet.claim_types
+    else:
+        mappings = packet.get("fractal_mappings", [])
+        frames = packet.get("source_frames", [])
+        claims = packet.get("claim_types", [])
+    cross_mapping = any(
+        isinstance(mapping, dict)
+        and (mapping.get("source_scale") or mapping.get("source"))
+        and (mapping.get("target_scale") or mapping.get("target"))
+        and (mapping.get("source_scale") or mapping.get("source")) !=
+            (mapping.get("target_scale") or mapping.get("target"))
+        for mapping in mappings
+    )
+    distinct_frames = {str(frame).rstrip("?").lower() for frame in frames if frame}
+    cross_claim = len(distinct_frames) > 1 and any(
+        isinstance(claim, dict) and str(claim.get("claim_type", "")).upper() in {
+            "ANALOGY", "STRUCTURAL_MAPPING", "FRACTAL_ISOMORPHISM", "STRUCTURAL_IDENTITY",
+        }
+        for claim in claims
+    )
+    comparison_requested = (
+        "source_boundaries" in skeleton or "target_boundaries" in skeleton
+        or bool(boundaries and (cross_mapping or cross_claim))
+    )
+
+    if not source_boundaries and target_boundaries:
+        return {
+            "gate_passed": False,
+            "gate_status": "UNVERIFIED",
+            "note": "No source boundaries supplied; preservation cannot be assessed.",
+            "violations": [],
+        }
 
     if not source_boundaries and not target_boundaries:
-        # Extract from the skeleton's boundaries field
-        boundaries = skeleton.get("boundaries", [])
-        if boundaries:
+        if comparison_requested:
             return {
                 "boundaries_identified": boundaries,
-                "gate_passed": True,
-                "gate_status": "PASSED",
-                "note": "Boundaries identified but no cross-domain check performed.",
+                "gate_passed": False,
+                "gate_status": "UNVERIFIED",
+                "note": "Boundary comparison requested without paired source/target evidence.",
                 "violations": [],
             }
         return {
-            "gate_passed": True,
-            "gate_status": "PASSED",
-            "note": "No boundaries to check.",
+            "boundaries_identified": boundaries,
+            "gate_passed": False,
+            "gate_status": "NOT_APPLICABLE",
+            "note": "No boundary-preservation transfer is being assessed; a boundary description alone is not a comparison.",
             "violations": [],
         }
 

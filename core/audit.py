@@ -10,6 +10,8 @@ Citation: v1.0 Spec Section 27 — Production Readiness Gates
 
 from __future__ import annotations
 
+from copy import deepcopy
+
 from datetime import datetime, timezone
 from typing import Any
 
@@ -21,6 +23,11 @@ def build_audit_record(packet: Any) -> dict[str, Any]:
     Repeated runs must be auditable and substantially reproducible.
     Citation: v1.0 Spec Section 27, Gate 12
     """
+    from semantic_compiler.core.scoring import ensure_score_provenance
+
+    # Direct exports must bind provenance to the values being snapshotted,
+    # including scores changed after compilation. This does not rescore.
+    ensure_score_provenance(packet)
     return {
         "audit_id": f"audit-{packet.packet_id}",
         "packet_id": packet.packet_id,
@@ -42,6 +49,8 @@ def build_audit_record(packet: Any) -> dict[str, Any]:
         "missing_organ_count": len(packet.missing_organs),
         "residual_count": len(packet.residual_mismatches),
         "scores": dict(packet.scores),
+        "score_provenance": deepcopy(getattr(packet, "score_provenance", {}) or {}),
+        "gate_execution": deepcopy(getattr(packet, "gate_execution", {}) or {}),
         "decision": packet.decision.name if packet.decision else None,
         "routes": packet.route_to,
         "compiler_errors": list(packet.compiler_errors),

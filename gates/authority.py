@@ -205,17 +205,21 @@ def scan_approval_vectors(packet: Any) -> dict[str, Any]:
     authority_findings = []
 
     for override in overrides:
-        required_level = override.get("required_authority", "NONE")
+        if not isinstance(override, dict):
+            raise ValueError("Approval requirements must be dictionaries")
+        required_level = override.get("required_authority")
+        if not isinstance(required_level, str):
+            raise ValueError("required_authority must be a known authority name")
         try:
-            auth_level = AuthorityType[required_level.upper()]
+            auth_level = AuthorityType[required_level.strip().upper()]
         except KeyError:
-            auth_level = AuthorityType.NONE
+            raise ValueError(f"Unknown required_authority: {required_level!r}") from None
 
         if auth_level >= AuthorityType.FOUNDER_OVERRIDE:
             requires_founder = True
         elif auth_level >= AuthorityType.APPROVE:
             requires_named_approver = True
-        elif auth_level >= AuthorityType.EXECUTE:
+        if auth_level >= AuthorityType.EXECUTE:
             supervised_only = True
 
         authority_findings.append({

@@ -145,7 +145,10 @@ def separate_causality_from_analogy(
     any_gate_failure = False
 
     for mapping in mappings:
-        raw_declared = mapping.get("declared_class")
+        # Translators and dataset mappings use mapping_class; callers may
+        # additionally provide declared_class to distinguish the assertion
+        # from its evaluated result. Both paths must enforce the same gate.
+        raw_declared = mapping.get("declared_class") or mapping.get("mapping_class")
         if isinstance(raw_declared, str):
             try:
                 declared_cls: MappingClass | None = MappingClass[raw_declared.upper()]

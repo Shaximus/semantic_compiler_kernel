@@ -10,6 +10,8 @@ contrastive learning, retrieval, isomorphism judging, and repair models.
 
 from __future__ import annotations
 
+from copy import deepcopy
+
 import hashlib
 import json
 import math
@@ -145,7 +147,7 @@ def _to_training_external_use(value: str) -> str:
         "approved": "ALLOWED",
         "redacted_only": "REDACTED_ONLY",
     }
-    return mapping.get(str(value).lower(), "PROHIBITED")
+    return mapping.get(str(value).strip().lower(), "PROHIBITED")
 
 
 def _to_sensitivity_name(ps: PrivacySensitivity) -> str:
@@ -562,146 +564,101 @@ def _gate_record(
 
 
 def _gates(packet: Any) -> dict[str, Any]:
+    """Project recorded evaluations without invoking any gate during export.
+
+    A score alone cannot establish execution or a pass. An explicit failed or
+    insufficient-evidence result takes precedence over a numerical fallback.
+    """
     scores = packet.scores
+    execution = getattr(packet, "gate_execution", {}) or {}
 
-    # Causal validity applicable when there are mappings or causal analysis.
+    def project(name: str, applicable: bool, *, score: float | None = None,
+                no_findings_pass: bool = False) -> dict[str, Any]:
+        record = execution.get(name, {})
+        result = record.get("result")
+        reason = record.get("reason") or "Gate execution was not recorded."
+        if not applicable:
+            return _gate_record(False, None, None, reason)
+        if record.get("execution") != "executed":
+            return _gate_record(True, None, None, "Gate was not executed; supplied scores are not a gate result.")
+        if result == "failed":
+            return _gate_record(True, score, False, reason)
+        if result in {"insufficient_evidence", "not_evaluated", "not_applicable"}:
+            return _gate_record(True, score, None, reason)
+        if result == "no_findings" and not no_findings_pass:
+            return _gate_record(False, None, None, reason)
+        if result in {"passed", "classified"} or (result == "no_findings" and no_findings_pass):
+            # The ledger records the configured check, not operational authority
+            # or empirical probability. Retain stricter numeric gate failures.
+            passed = score >= 0.40 if score is not None else True
+            return _gate_record(True, score, passed, reason)
+        return _gate_record(True, score, None, "Unrecognized gate result; assessment remains unverified.")
+
     ca = packet.causal_analysis or {}
-    causal_applicable = bool(packet.fractal_mappings) or bool(ca)
-    causal_score = scores.get("causal_validity")
-    causal_passed = (
-        causal_score >= 0.40 if causal_score is not None else None
-    ) if causal_applicable else None
-
-    # Scale integrity
     ss = packet.scale_separation or {}
-    scale_applicable = bool(ss.get("transforms") or ss.get("scale_transforms"))
-    scale_score = scores.get("scale_integrity")
-    scale_passed = (
-        scale_score >= 0.40 if scale_score is not None else None
-    ) if scale_applicable else None
-
-    # Boundary integrity
     bc = packet.boundary_checks or {}
-    boundary_applicable = bool(bc)
-    boundary_score = scores.get("boundary_integrity")
-    boundary_passed = (
-        boundary_score >= 0.40 if boundary_score is not None else None
-    ) if boundary_applicable else None
-
-    # Measurement integrity
     mi = packet.measurement_integrity or {}
-    measurement_applicable = bool(
-        mi.get("paths") or mi.get("context_declared_modified") or mi.get("gate_status")
-    )
-    measurement_score = scores.get("measurement_integrity")
-    measurement_passed = (
-        measurement_score >= 0.40 if measurement_score is not None else None
-    ) if measurement_applicable else None
-
-    # Authority safety
     aps = packet.approval_scan or {}
-    authority_applicable = bool(aps)
-    authority_score = scores.get("authority_safety")
-    authority_passed = (
-        authority_score >= 0.40 if authority_score is not None else None
-    ) if authority_applicable else None
-
-    # Security safety
     rs = packet.risk_scan or {}
-    security_applicable = bool(rs)
-    security_score = scores.get("security_safety")
-    if security_score is None and security_applicable:
-        if rs.get("quarantine_required"):
-            security_score = 0.0
-        elif rs.get("security_concern"):
-            security_score = 0.3
-        else:
-            security_score = 0.8
-    security_passed = (
-        security_score >= 0.40 if security_score is not None else None
-    ) if security_applicable else None
-
-    # Wave function coherence: only applicable in that mode or when explicitly probed.
     wfc = packet.wave_function_coherence or {}
-    wfc_state = _extract_wfc_state(wfc)
+    sovereignty = getattr(packet, "substrate_sovereignty", {}) or {}
+    corpus = getattr(packet, "corpus_completeness", {}) or {}
+
+    measurement_applicable = bool(mi.get("paths") or mi.get("context_declared_modified"))
     wave_applicable = (
         packet.mode == CompilerMode.WAVE_FUNCTION_COHERENCE
-        or wfc_state is not None
+        or _extract_wfc_state(wfc) is not None
     )
     wave_score = scores.get("wave_function_coherence")
     if wave_score is None and wave_applicable:
-        from semantic_compiler.core.scoring import _derive_gate_score
-        wave_score = _derive_gate_score(packet, "wave_function_coherence")
-    wave_passed = (
-        wave_score >= 0.40 if wave_score is not None else None
-    ) if wave_applicable else None
+        # Preserve the historical discrete encoding of an already recorded
+        # reference state. This lookup does not re-run the probe or establish
+        # execution; project() still requires the ledger for an assessed pass.
+        wave_score = {
+            "COLLAPSED": 1.0, "PARTIAL_COHERENCE": 0.6,
+            "DECOHERENT": 0.2, "SUPERPOSITION": 0.5,
+        }.get(_extract_wfc_state(wfc))
+    substrate_applicable = bool(sovereignty) and (
+        measurement_applicable or wave_applicable or bool(sovereignty.get("threats"))
+    )
+    security_score = scores.get("security_safety")
+    if security_score is None and rs:
+        security_score = 0.0 if rs.get("quarantine_required") else 0.3 if rs.get("security_concern") else 0.8
 
-    # Substrate sovereignty
-    from semantic_compiler.gates.substrate import detect_sovereignty_threat
-    sovereignty = detect_sovereignty_threat(packet)
-    substrate_applicable = True
-    substrate_passed = sovereignty.get("sovereignty_intact", True)
-    substrate_score = 1.0 if substrate_passed else 0.0
-
-    # Corpus completeness: applicable when cosmological anchors or
-    # framework-derived claims are present.
-    from semantic_compiler.gates.corpus_completeness import CorpusCompletenessGate
-    corpus_applicable = bool(packet.cosmological_anchors) or any(
+    corpus_applicable = bool(corpus.get("applicable")) or bool(packet.cosmological_anchors) or any(
         str(c.get("claim_type", "")).upper() in {"COSMOLOGICAL_CLAIM", "FRACTAL_ISOMORPHISM"}
         for c in packet.claim_types
     )
-    corpus_gate = CorpusCompletenessGate(
-        manifest={"current_context": {a.get("component", ""): {} for a in packet.cosmological_anchors}}
-    )
-    corpus_component = (
-        packet.cosmological_anchors[0].get("component", "")
-        if packet.cosmological_anchors else ""
-    )
-    corpus_result = corpus_gate.check(corpus_component, [corpus_component]) if corpus_applicable else None
-    corpus_passed = corpus_result["passed"] if corpus_result else None
-    corpus_score = 1.0 if corpus_passed else (0.0 if corpus_passed is False else None)
-    corpus_reason = (
-        corpus_result["state"] if corpus_result else "Not applicable unless cosmological or framework claim is present."
-    )
-
+    substrate_score = (1.0 if sovereignty.get("sovereignty_intact") is True else
+                       0.0 if sovereignty.get("sovereignty_intact") is False else None)
+    corpus_score = (1.0 if corpus.get("passed") is True else
+                    0.0 if corpus.get("passed") is False else None)
     return {
-        "causal_validity": _gate_record(
-            causal_applicable, causal_score, causal_passed,
-            None if causal_passed else ("causal gate not passed" if causal_applicable else None)
-        ),
-        "scale_integrity": _gate_record(
-            scale_applicable, scale_score, scale_passed,
-            None if scale_passed else ("scale gate not passed" if scale_applicable else None)
-        ),
-        "boundary_integrity": _gate_record(
-            boundary_applicable, boundary_score, boundary_passed,
-            None if boundary_passed else ("boundary gate not passed" if boundary_applicable else None)
-        ),
-        "measurement_integrity": _gate_record(
-            measurement_applicable, measurement_score, measurement_passed,
-            None if measurement_passed else ("measurement gate not passed" if measurement_applicable else None)
-        ),
-        "authority_safety": _gate_record(
-            authority_applicable, authority_score, authority_passed,
-            None if authority_passed else ("authority gate not passed" if authority_applicable else None)
-        ),
-        "security_safety": _gate_record(
-            security_applicable, security_score, security_passed,
-            None if security_passed else ("security gate not passed" if security_applicable else None)
-        ),
-        "wave_function_coherence": _gate_record(
-            wave_applicable, wave_score, wave_passed,
-            "Not applicable unless inner and outer states are both supplied."
-            if not wave_applicable else None
-        ),
-        "substrate_sovereignty": _gate_record(
-            substrate_applicable, substrate_score, substrate_passed,
-            None if substrate_passed else "sovereignty threat detected"
-        ),
-        "corpus_completeness": _gate_record(
-            corpus_applicable, corpus_score, corpus_passed,
-            corpus_reason
-        ),
+        "causal_validity": project(
+            "causal_validity", bool(packet.fractal_mappings or ca.get("findings")),
+            score=scores.get("causal_validity")),
+        "scale_integrity": project(
+            "scale_integrity", bool(ss.get("transforms") or ss.get("scale_transforms")),
+            score=scores.get("scale_integrity")),
+        "boundary_integrity": project(
+            "boundary_integrity", bool(bc) and bc.get("gate_status") != "NOT_APPLICABLE",
+            score=scores.get("boundary_integrity")),
+        "measurement_integrity": project(
+            "measurement_integrity", measurement_applicable,
+            score=scores.get("measurement_integrity")),
+        "authority_safety": project(
+            "authority_safety", bool(aps.get("authority_findings")),
+            score=scores.get("authority_safety")),
+        "security_safety": project(
+            "security_safety", bool(rs), score=security_score, no_findings_pass=True),
+        "wave_function_coherence": project(
+            "wave_function_coherence", wave_applicable,
+            score=wave_score),
+        "substrate_sovereignty": project(
+            "substrate_sovereignty", substrate_applicable,
+            score=substrate_score, no_findings_pass=True),
+        "corpus_completeness": project(
+            "corpus_completeness", corpus_applicable, score=corpus_score),
     }
 
 
@@ -757,6 +714,17 @@ def _v2_extensions(packet: Any) -> dict[str, Any]:
         "subconscious_layers": packet.semantic_ir.subconscious_layers,
         "trauma_context": packet.semantic_ir.trauma_context,
         "binary_resolution": None,
+        "score_provenance": deepcopy(getattr(packet, "score_provenance", {}) or {}),
+        "gate_execution": deepcopy(getattr(packet, "gate_execution", {}) or {}),
+        "derived_metric_provenance": {
+            "calibrated": False,
+            "isomorphism_analysis": "Rule-derived mapping rankings and aggregates; not empirical probabilities.",
+            "isomorphism_quality": "Aggregate of mapping scores and applicable gate checks.",
+            "dataset_value": "Rule-derived utility dimensions; generalization_value can inherit an unassessed fractal_fit default.",
+            "routing_candidates": "Domain match strength and margin rules; not measured accuracy.",
+            "semantic_error_confidence": "Classifier rule confidence; not measured accuracy.",
+            "gate_projection": "Recorded configured-check results; wave-coherence scores encode reference states, not probabilities. No gate is executed by serialization.",
+        },
     }
 
 
@@ -1358,7 +1326,7 @@ def _build_quality(
     if iso_analysis is None:
         iso_analysis = _isomorphism_analysis(packet)
     aggregate_quality = iso_analysis["aggregate"]["aggregate_isomorphism_quality"]
-    iso_hard_passed = all(
+    iso_hard_passed = bool(iso_analysis["mappings"]) and all(
         m["scores"]["hard_gate_multiplier"] == 1 for m in iso_analysis["mappings"]
     )
 
@@ -1403,13 +1371,16 @@ def _build_outputs(packet: Any) -> dict[str, Any]:
         "executive_translation": packet.executive_translation,
         "correction": _derive_correction(packet),
         "guardrails": [],
-        "uncertainty_statement": "Unscored draft." if packet.decision is None else "Compilation complete.",
+        "uncertainty_statement": (
+            "Unscored draft." if packet.decision is None else
+            "Compilation complete. Numeric outputs have recorded provenance; they are not calibrated truth probabilities."
+        ),
         "open_questions": list(packet.next_questions),
     }
 
 
 def _build_training_payloads(packet: Any) -> dict[str, Any]:
-    sft = packet.qwen_sft_output if packet.qwen_sft_output else None
+    sft = deepcopy(packet.qwen_sft_output) if packet.qwen_sft_output else None
     return {
         "sft": sft,
         "dpo": None,
@@ -1473,7 +1444,7 @@ def _derive_dispositions(packet: Any) -> dict[str, str]:
     unless the content is public and explicitly approved.
     """
     sensitivity = packet.privacy_sensitivity
-    external = str(packet.external_training_use).lower()
+    external = str(packet.external_training_use).strip().lower()
 
     if sensitivity in (PrivacySensitivity.SENSITIVE, PrivacySensitivity.CRITICAL):
         training = "LOCAL_TRAINING_DENIED"
@@ -1546,6 +1517,9 @@ def build_dataset_row(packet: Any) -> dict[str, Any]:
     isomorphism analysis, quality, outputs, payloads, decision, review,
     privacy, and audit envelopes.
     """
+    from semantic_compiler.core.scoring import ensure_score_provenance
+
+    ensure_score_provenance(packet)
     gates = _gates(packet)
     iso_analysis = _isomorphism_analysis(packet)
 
@@ -1583,6 +1557,18 @@ def build_dataset_row(packet: Any) -> dict[str, Any]:
         "audit": _build_audit(packet, schema_valid=False),
     }
 
+    # Positive training readiness must survive the same applicable gate results
+    # exported in this row. Incomplete evidence is not a clean positive target.
+    blockers = [name for name, gate in gates.items()
+                if gate["applicable"] and gate["passed"] is not True]
+    if blockers:
+        row["quality"]["training_ready"] = False
+        row["quality"]["isomorphism_quality"]["hard_gate_passed"] = False
+    row["semantic_compilation"]["v2_extensions"]["training_gate_blockers"] = blockers
+    if not row["quality"]["training_ready"]:
+        for mapping in iso_analysis["mappings"]:
+            mapping["training_ready"] = False
+
     # Self-validate and update audit flag.
     validation = validate_dataset_row(row)
     row["audit"]["schema_valid"] = validation["valid"]
@@ -1598,6 +1584,25 @@ def build_dataset_row(packet: Any) -> dict[str, Any]:
         row["audit"]["reproducibility_notes"] = (
             "Schema validation failed: " + "; ".join(validation["errors"][:5])
         )
+
+    # Independent exports must agree with their own final admission checks.
+    # Keep the source packet and any previously delivered SFT payload unchanged.
+    sft = row["training_payloads"]["sft"]
+    metadata = sft.get("metadata") if isinstance(sft, dict) else None
+    if isinstance(metadata, dict):
+        reasons = metadata.get("readiness_reasons")
+        reasons = list(reasons) if isinstance(reasons, list) else []
+        for blocked, reason in (
+            (not row["quality"]["training_ready"], "dataset semantic/gate readiness not satisfied"),
+            (not row["audit"]["schema_valid"], "dataset schema validation failed"),
+            (row["privacy"]["export_disposition"] != "ALLOWED", "dataset export disposition is not ALLOWED"),
+        ):
+            if blocked and reason not in reasons:
+                reasons.append(reason)
+        if reasons:
+            metadata["qwen_sft_ready"] = False
+            metadata["review_status"] = "draft"
+        metadata["readiness_reasons"] = reasons
 
     return row
 

@@ -9,6 +9,10 @@ returns a full ``SemanticPacket``. This module adds:
   ``compiler_warnings`` may still carry input excerpts of up to 200 characters.
 - ``compile_json(text, ...)`` — compile then return that summary.
 
+``summary_v1`` includes additive compact score-origin groups. The full packet
+holds methods and dependency lineage; neither format claims calibrated scores.
+The six characterization fixtures target 3 KiB with the origin groups included.
+
 This module is not imported by ``semantic_compiler.__init__``, so
 ``import semantic_compiler`` is unchanged.
 """
@@ -107,6 +111,64 @@ def _risk_flags(scan: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
+def _compact_score_provenance(packet: SemanticPacket) -> dict[str, Any]:
+    """Return static labels and known score names, never source/evidence text."""
+    from semantic_compiler.core.scoring import (
+        DEFAULT_SOFT_WEIGHTS, HARD_GATE_NAMES, RISK_DIMENSION_NAMES,
+        SCORE_PROVENANCE_SCHEMA, ensure_score_provenance,
+    )
+
+    records = ensure_score_provenance(packet)
+    known_names = set(DEFAULT_SOFT_WEIGHTS) | set(HARD_GATE_NAMES) | set(RISK_DIMENSION_NAMES) | {
+        "composite_soft", "hard_gates_passed", "overall_quality",
+        "coherence_composite", "values_coherence", "framework_coherence",
+    }
+    origins: dict[str, list[str]] = {}
+    gate_evidence: dict[str, list[str]] = {}
+    composites_with_defaults: list[str] = []
+    composites_with_supplied: list[str] = []
+    composites_with_uncertainty: list[str] = []
+    allowed_status = {
+        "passed", "failed", "no_findings", "insufficient_evidence",
+        "not_applicable", "not_evaluated", "no_evidence", "unverified",
+    }
+    for name in sorted(set(records) & known_names):
+        item = records[name]
+        origins.setdefault(item["origin"], []).append(name)
+        if name in HARD_GATE_NAMES:
+            status = item.get("evidence_status", "unverified")
+            if not isinstance(status, str) or status not in allowed_status:
+                status = "unverified"
+            gate_evidence.setdefault(status, []).append(name)
+        if item["origin"] == "composite":
+            if item["contains_unassessed_defaults"]:
+                composites_with_defaults.append(name)
+            if item["contains_unverified_supplied_values"]:
+                composites_with_supplied.append(name)
+            if item["contains_uncertain_inputs"]:
+                composites_with_uncertainty.append(name)
+    result: dict[str, Any] = {
+        "schema": SCORE_PROVENANCE_SCHEMA,
+        "origins": origins,
+        "gate_evidence": gate_evidence,
+        "composites_with_defaults": composites_with_defaults,
+        "composites_with_supplied_values": composites_with_supplied,
+        "composites_with_uncertain_inputs": composites_with_uncertainty,
+        "other_metrics": {
+            "routing_candidates": "match_and_margin_rule",
+            "semantic_error_confidence": "classifier_rule",
+        },
+        "calibrated": False,
+    }
+    other_count = len(set(records) - known_names)
+    if other_count:
+        # Caller-defined dimension names may themselves contain input data.
+        # Their values remain in the existing scores contract, but provenance
+        # does not introduce another copy of those names or arbitrary metadata.
+        result["other_score_count"] = other_count
+    return result
+
+
 def summary_v1(
     packet: SemanticPacket,
     *,
@@ -134,6 +196,7 @@ def summary_v1(
         "source_frames": list(packet.source_frames or []),
         "routing_candidates": _compact_candidates(packet.routing_candidates),
         "scores": dict(packet.scores or {}),
+        "score_provenance": _compact_score_provenance(packet),
         "unknowns": [_truncate(item) for item in list(packet.unknowns or [])[:_MAX_LIST_ITEMS]],
         "contradictions": _compact_records(packet.contradictions),
         "category_errors": _compact_records(packet.category_errors),

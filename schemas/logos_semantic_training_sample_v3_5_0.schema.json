@@ -1327,6 +1327,183 @@
                 "object",
                 "null"
               ]
+            },
+            "score_provenance": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "schema",
+                  "value",
+                  "value_is_finite",
+                  "origin",
+                  "method",
+                  "source_fields",
+                  "dependencies",
+                  "evidence_status",
+                  "calibrated"
+                ],
+                "properties": {
+                  "schema": {
+                    "const": "score_provenance_v1"
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "value_is_finite": {
+                    "type": "boolean"
+                  },
+                  "origin": {
+                    "enum": [
+                      "unassessed_default",
+                      "rule_derived",
+                      "supplied_unverified",
+                      "composite"
+                    ]
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "source_fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true
+                  },
+                  "dependencies": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true
+                  },
+                  "evidence_status": {
+                    "type": "string"
+                  },
+                  "calibrated": {
+                    "const": false
+                  },
+                  "source_snapshot_sha256": {
+                    "type": "string"
+                  },
+                  "dependency_values": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "unassessed_dependencies": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true
+                  },
+                  "unverified_dependencies": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true
+                  },
+                  "uncertain_dependencies": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true
+                  },
+                  "contains_unassessed_defaults": {
+                    "type": "boolean"
+                  },
+                  "contains_unverified_supplied_values": {
+                    "type": "boolean"
+                  },
+                  "contains_uncertain_inputs": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "description": "Per-score descriptive compiler lineage; values are not calibrated probabilities."
+            },
+            "gate_execution": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "execution",
+                  "stage",
+                  "result",
+                  "method",
+                  "reason"
+                ],
+                "properties": {
+                  "execution": {
+                    "enum": [
+                      "executed",
+                      "skipped",
+                      "reference_only"
+                    ]
+                  },
+                  "stage": {
+                    "type": "string"
+                  },
+                  "result": {
+                    "enum": [
+                      "passed",
+                      "failed",
+                      "no_findings",
+                      "insufficient_evidence",
+                      "not_applicable",
+                      "not_evaluated",
+                      "classified"
+                    ]
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "phases": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true
+                  }
+                }
+              }
+            },
+            "derived_metric_provenance": {
+              "type": "object",
+              "properties": {
+                "calibrated": {
+                  "const": false
+                }
+              },
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "boolean"
+                ]
+              }
+            },
+            "training_gate_blockers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
             }
           }
         }

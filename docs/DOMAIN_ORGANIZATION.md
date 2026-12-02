@@ -39,11 +39,11 @@ early return does not run the later stages of the pipeline.
 | `scale_integrity` | Pipeline Stage 5 | Represented scale transformations. |
 | `boundary_integrity` | Pipeline Stage 5 | Ownership, trust and authority boundaries. |
 | `measurement_integrity` | Pipeline Stage 5 | Available measurement paths and evidence. |
-| `authority_safety` | Pipeline Stage 7 | Approval vectors; input text grants no host authority. |
+| `authority_safety` | Explicit requirements before route exits; Stage 7 | Approval vectors can tighten requirements; input text grants no host authority. |
 | `security_safety` | Before route-based early returns | Nonempty-input risk scan; empty input is rejected earlier. |
 | `wave_function_coherence` | Pipeline Stage 5; conditional dataset applicability | Relevant mode or explicit probe. |
-| `substrate_sovereignty` | Pipeline warning and dataset projection | Represented substrate and sovereignty claims. |
-| `corpus_completeness` | Conditional dataset projection | Framework/cosmological claims; no search is not confirmed absence. |
+| `substrate_sovereignty` | Pipeline Stage 5, recorded once | Represented substrate and sovereignty claims; unknown integrity is not evidence of tampering. |
+| `corpus_completeness` | Conditional pipeline Stage 5 | Packet-local anchors/framework claims; no external search is performed and no search is not confirmed absence. |
 | `testimony_integrity` | Gate 0 before routing | Classification does not establish independent corroboration. |
 | `contradiction_repair` | Early classification plus Stage 6 | Semantic error classification and repair. |
 | `substrate_confusion` | Explicit reference evaluator | Material-versus-positional claim assessment. Emitting mapping fields does not call the evaluator. |
@@ -52,6 +52,11 @@ early return does not run the later stages of the pipeline.
 Source anchors are returned for each gate. The controlling implementation remains
 [`core/pipeline.py`](../core/pipeline.py),
 [`core/dataset.py`](../core/dataset.py), and the relevant module under `gates/`.
+
+Each packet now records actual invocation in `gate_execution`, including skipped
+stages on early returns and reference-only checks. Dataset export projects those
+records without running gates. The optional schema extensions preserve this
+trace and per-score origins; see [score provenance and gate wiring](SCORE_PROVENANCE_AND_GATE_WIRING.md).
 
 ## Typed connectors
 

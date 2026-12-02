@@ -19,6 +19,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum
+import math
 from typing import Any, Callable
 
 
@@ -45,6 +46,44 @@ class CorpusSearchRecord:
     coverage_ratio: float = 0.0
     search_completed_at: str = ""
     absence_confidence: float = 0.0
+
+
+def evaluate_packet_corpus_completeness(packet: Any) -> dict[str, Any]:
+    """Record a bounded packet-local check; no external search is performed.
+
+    Named anchors are supplied packet content. Their presence does not verify
+    the claim or establish completeness of the wider corpus. A framework claim
+    without an identifiable component stays unassessed rather than becoming
+    confirmed absent. This evaluator runs during compilation, never export.
+    """
+    anchors = getattr(packet, "cosmological_anchors", None) or []
+    claims = getattr(packet, "claim_types", None) or []
+    applicable = bool(anchors) or any(
+        str(c.get("claim_type", "")).upper() in {
+            "COSMOLOGICAL_CLAIM", "FRACTAL_ISOMORPHISM"
+        }
+        for c in claims if isinstance(c, dict)
+    )
+    components = sorted({
+        a["component"].strip() for a in anchors
+        if isinstance(a, dict) and isinstance(a.get("component"), str)
+        and a["component"].strip()
+    })
+    if not applicable:
+        state, passed = "NOT_APPLICABLE", None
+    elif not components:
+        state, passed = CorpusState.SEARCH_NOT_PERFORMED.value, None
+    else:
+        state, passed = CorpusState.PRESENT_IN_CURRENT_CONTEXT.value, True
+    return {
+        "applicable": applicable,
+        "state": state,
+        "passed": passed,
+        "components": components,
+        "search_performed": False,
+        "evidence_origin": "packet_declared",
+        "independently_verified": False,
+    }
 
 
 class CorpusCompletenessGate:
@@ -133,6 +172,19 @@ class CorpusCompletenessGate:
         This is the only path to ABSENT_FROM_VERSION_LOCKED_CORPUS. Callers
         must supply audit metadata proving the search was complete.
         """
+        if (isinstance(coverage_ratio, bool)
+                or not isinstance(coverage_ratio, (int, float))
+                or not math.isfinite(coverage_ratio)
+                or coverage_ratio != 1.0):
+            raise ValueError("Confirmed absence requires complete coverage_ratio=1.0.")
+        for name, value in (("claim_component", claim_component),
+                            ("corpus_manifest_hash", corpus_manifest_hash),
+                            ("corpus_version", corpus_version)):
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"Confirmed absence requires a nonempty {name}.")
+        if (not isinstance(query_terms, list) or not query_terms
+                or any(not isinstance(q, str) or not q.strip() for q in query_terms)):
+            raise ValueError("Confirmed absence requires nonempty query_terms.")
         record = CorpusSearchRecord(
             corpus_manifest_hash=corpus_manifest_hash,
             corpus_version=corpus_version,
@@ -145,4 +197,6 @@ class CorpusCompletenessGate:
             "state": CorpusState.ABSENT_FROM_VERSION_LOCKED_CORPUS.value,
             "passed": False,
             "search_record": record,
+            "evidence_origin": "caller_declared",
+            "independently_verified": False,
         }

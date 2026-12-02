@@ -18,7 +18,9 @@ from semantic_compiler.expansion.registry.loader import (
 )
 
 PROMPT_DIR = Path(__file__).resolve().parent / "fixtures" / "kernel_mobile_prompts"
-TYPICAL_SUMMARY_MAX_BYTES = 2048
+# Additive per-score origin groups replace an ambiguous bare numeric contract.
+# This is the characterization-fixture budget, not an arbitrary-input maximum.
+TYPICAL_SUMMARY_MAX_BYTES = 3072
 REQUIRED_KEYS = (
     "schema",
     "compiler",
@@ -29,6 +31,7 @@ REQUIRED_KEYS = (
     "selected_target",
     "target_systems",
     "scores",
+    "score_provenance",
     "routing_candidates",
 )
 FORBIDDEN_DEFAULT_KEYS = ("raw_input", "normalized_input", "forward_text")
@@ -67,7 +70,7 @@ def test_summary_v1_schema_omits_raw_input_and_stays_small(stem: str, text: str)
     # Full source text must not leak into the default summary.
     assert text not in json.dumps(summary, default=str)
     assert text not in payload.decode("utf-8")
-    # Typical budget: 2 KiB. The six characterization prompts must all fit.
+    # Typical budget: 3 KiB including origin groups. All six fixtures must fit.
     assert len(payload) <= TYPICAL_SUMMARY_MAX_BYTES, (
         f"{stem} summary_v1 is {len(payload)} bytes (budget {TYPICAL_SUMMARY_MAX_BYTES})"
     )
@@ -173,14 +176,15 @@ def test_summary_v1_omits_measurement_gate_record_payloads() -> None:
 
 
 def test_summary_v1_keeps_category_error_and_omits_mapping() -> None:
-    # detect_category_errors (core/pipeline.py) emits error, detail, and mapping.
-    # Compile does not currently populate category_errors: map_fractal_similarity
-    # never sets source_type/target_type, so the detector's predicates never fire.
-    # Inject a record in that exact shape, including a mapping dict.
+    # A real classifier finding must reach the compact facade; a serialization
+    # test that only injects a record cannot establish end-to-end gate wiring.
     packet = compile_semantic_packet(
         "Magnetism explains the Moon's orbit because opposites attract."
     )
-    assert packet.category_errors == []
+    summary = summary_v1(packet)
+    assert any(item["error"] == "PHYSICAL_CATEGORY_ERROR" for item in summary["category_errors"])
+    assert all("mapping" not in item for item in summary["category_errors"])
+    # Separately exercise the typed-mapping serialization contract.
     record = {
         "mapping": {
             "source": "opposites attract",
@@ -191,7 +195,7 @@ def test_summary_v1_keeps_category_error_and_omits_mapping() -> None:
         "error": "SYMBOLIC_TO_PHYSICAL_CATEGORY_ERROR",
         "detail": "Symbolic/metaphorical property applied as physical law.",
     }
-    packet.category_errors.append(record)
+    packet.category_errors = [record]
     summary = summary_v1(packet)
     assert summary["category_errors"] == [
         {
@@ -237,6 +241,7 @@ _SUMMARY_V1_KEY_ORDER = (
     "source_frames",
     "routing_candidates",
     "scores",
+    "score_provenance",
     "unknowns",
     "contradictions",
     "category_errors",
@@ -309,6 +314,19 @@ def test_summary_v1_no_target_exact_shape_for_stable_everyday_prompt() -> None:
         "source_frames": [],
         "routing_candidates": [],
         "scores": {},
+        "score_provenance": {
+            "schema": "score_provenance_v1",
+            "origins": {},
+            "gate_evidence": {},
+            "composites_with_defaults": [],
+            "composites_with_supplied_values": [],
+            "composites_with_uncertain_inputs": [],
+            "other_metrics": {
+                "routing_candidates": "match_and_margin_rule",
+                "semantic_error_confidence": "classifier_rule",
+            },
+            "calibrated": False,
+        },
         "unknowns": [],
         "contradictions": [],
         "category_errors": [],
