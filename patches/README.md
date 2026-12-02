@@ -30,3 +30,10 @@ Left in place because `main` is newer:
 - `android_connectivity` and `bluetooth` templates, `CLAUDE.md`, and the review summaries.
 
 Not applied, because `core/` and `registry/` stay frozen without a separate waiver. The change is still inside `00-ALL-IN-ONE-01-through-09.patch` (one `claim_type` read in `core/pipeline.py`, plus consistency checks in `registry/cosmological_constants.py` and their tests). The review itself marks that patch as needing a decision.
+
+
+## Incoming 2026-12-01 bundle
+
+`incoming-20261201/` preserves the author-supplied Ashborn/Yuta entries, OMNI acquisition correction, Part 35 consent-renewal correction and original checksums byte for byte. The original README describes the pre-integration state. Current application status, clarifications, validation and the missing Soul Eater source are in [the integration record](../docs/INTEGRATION_2026-12-01_CONSENT_DOMAINS.md). Do not replay the source commit after it has been integrated.
+
+The replacement December 1 bundle adds RADPATH and DR-002. All eight replacement files are preserved with seven valid checksums. DR-002 is applied to the verified `SC-DIVINE-RLHF-001` target and V7 Parts 12/36.2, with prevention-only, non-scoring qualifications recorded in `docs/RADPATH_PREVENTION_REVIEW.md`. Earlier delivery hashes remain in the integration record.

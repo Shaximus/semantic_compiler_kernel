@@ -177,6 +177,7 @@ relationships:
     to: app_sandbox
     type: must_not_escape
 invariants:
+  - "CONSENT_RENEWAL_LINK: A permission grant for an application or device operation does not authorize materially expanded data use or privilege; continued app installation or device dependence is not renewed consent. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
   - "Verified Boot establishes a chain from a hardware-protected root through the bootloader to boot and other verified partitions; each stage authenticates the next before handoff [AOSP-VB]"
   - "rollback protection tracks accepted versions, commonly per partition, and rejects versions below stored rollback indices; implementation details are device-specific [AOSP-VB]"
   - "boot-time and runtime verification failures have distinct recovery behavior; do not model every integrity error as the same universal halt condition [AOSP-VB]"

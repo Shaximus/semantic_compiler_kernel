@@ -48,6 +48,8 @@ relationships:
     type: enables
 
 invariants:
+  - "ACQUISITION_CLASSES_LINK: Copied information and transferred capital have different rivalry properties; donation or transfer consent and data-access rights remain independent of whether the payload is copyable. This is a mechanism distinction, not investment or legal advice. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
+  - "CONSENT_RENEWAL_LINK: For an agreed financial-service scope, a material change in participant risk, cost or data use triggers a consent-renewal review; reliance on the service does not establish agreement. This reference check does not determine legal enforceability or provide financial advice. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
   - money must remain a credible store of value and unit of account
   - risk cannot be destroyed, only transformed, transferred, or diversified
   - settlement finality must be irrevocable once executed

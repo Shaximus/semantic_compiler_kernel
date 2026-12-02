@@ -28,6 +28,8 @@ relationships:
     to: sources
     type: preserves
 invariants:
+  - "CONSENT_RENEWAL_LINK: A changed use of supplied information, including retention, derivation, disclosure or training, requires its own authorization scope; continued use of a service cannot renew a prior grant by itself. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Non-rivalrous structure learning leaves the source information available; access, privacy boundaries and harm incurred in acquisition still need independent evidence. Learned structure has no game-buff timer, without implying perfect memory or costless storage. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - meaning must survive encoding and decoding
   - archives must be verifiable against tampering
   - >
@@ -51,6 +53,11 @@ invariants:
     cache. Viral misinformation = cache-to-cache propagation
     bypassing server validation. Archive = persistent cache
     snapshot. Cross-ref: client_server_reality.yaml [DERIVED]
+  - >
+    PRESSURE_RELIEF_PREVENTION_LINK: Review accessible corrective feedback and support information; information flow is a structural analogy, not a violence predictor.
+    Entry: SC-IT-RADPATH-001. Descriptive prevention review only; no
+    individual risk scores, harm-risk calculator, or full physical isomorphism.
+    Cross-ref: reward_hijacking.yaml [SC-PATCH-DR-002]
 failure_modes:
   - name: signal_noise_degradation
     medical_map: inflammation

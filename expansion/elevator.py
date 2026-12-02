@@ -90,6 +90,14 @@ _TOKEN_RE = re.compile(r"[a-z0-9][a-z0-9_\-\+]*")
 _SPLIT_RE = re.compile(r"[-_]+")
 _CITATION_TAG_RE = re.compile(r"\[([A-Z0-9][A-Z0-9\-_]{1,40})\]")
 
+# Cross-domain review obligations are deliberately shared across many templates.
+# Their prose is not evidence for selecting one of those domains. Exact citation
+# tags remain indexed, and domain_catalog exposes the complete references.
+_REVIEW_CONNECTOR_PREFIXES = (
+    "CONSENT_RENEWAL_LINK:", "ACQUISITION_CLASSES_LINK:",
+    "PRESSURE_RELIEF_PREVENTION_LINK:",
+)
+
 _STOPWORDS: frozenset[str] = frozenset(
     {
         "a", "an", "and", "are", "as", "at", "be", "been", "being", "between",
@@ -338,6 +346,9 @@ _COMPILED_ENTRY_DOMAIN_HINTS: dict[str, str] = {
     # SC-CP-001 (Clay and Pots, reconstructed 2026-11-25): base weights vs terminals is the
     # consciousness/cognition split, already carried by that domain's vocabulary.
     "SC-CP-001": "consciousness_cognition",
+    # The Duality's existing Oneness/Sovereignty entry lacked a home. Keep
+    # ordinary duality/relationship vocabulary out of implicit routing.
+    "SC-DU-001": "soul_bomb_sovereignty",
     # 2026-11-25h Path of Exile cosmology (Hannah assets, Shax t579u). Homed in
     # government; all seven are explicit-only so everyday words (sin, beast, atlas —
     # also a bot name) and distinctive proper nouns do not lift the domain.
@@ -408,6 +419,13 @@ _COMPILED_ENTRY_DOMAIN_HINTS: dict[str, str] = {
     # SC-SOV-TRADE-001 Sovereign Bilateral Authentication Exchange (Shax t612u/t613u).
     # Homed on trust_chain; explicit-only so "certificate", "customs", "receipt", "authority" never lift the domain.
     "SC-SOV-TRADE-001": "trust_chain",
+    # 2026-12-01 incoming lineups: keep symbolic love, attachment and shadow
+    # vocabulary from steering unrelated prompts. Only the explicit IDs lift.
+    "SC-LU-ASHBORN-001": "soul_bomb_sovereignty",
+    "SC-LU-YUTA-001": "soul_bomb_sovereignty",
+    # Descriptive prevention model: generic stress/connection language must not
+    # route people or ordinary requests into a radicalization interpretation.
+    "SC-IT-RADPATH-001": "reward_hijacking",
 }
 
 # Entries whose names are everyday words ("clay", "pots"): their hint routes explicit IDs
@@ -416,6 +434,9 @@ _COMPILED_ENTRY_DOMAIN_HINTS: dict[str, str] = {
 # SC-LU-CELL-001 and SC-LU-TRUNKS-001 (2026-11-25g) join for the same reason: "cell"
 # (phone, spreadsheet, stem, fuel) and "trunks" (swim, car, tree, elephant) are everyday words.
 EXPLICIT_ONLY_ENTRY_HINTS: frozenset[str] = frozenset({
+    "SC-LU-ASHBORN-001",
+    "SC-LU-YUTA-001",
+    "SC-IT-RADPATH-001",
     "SC-CP-001",
     "SC-LU-CELL-001",
     "SC-LU-TRUNKS-001",
@@ -485,6 +506,12 @@ EXPLICIT_ONLY_ENTRY_HINTS: frozenset[str] = frozenset({
     # SC-SOV-TRADE-001 (Shax t612u/t613u). Explicit-only: certificate, customs, receipt, authority, signature are everyday words.
     "SC-SOV-TRADE-001",
 })
+
+# Assigning a home to an existing unhomed record must not retroactively remove
+# that record from the statistical background or make its body trigger a lift.
+# Unlike newly admitted explicit-only entries, these legacy records retain their
+# old IDF/tournament membership. Their home is used only for an exact ID request.
+EXPLICIT_HOME_ONLY_ENTRY_HINTS: frozenset[str] = frozenset({"SC-DU-001"})
 
 
 def _require_str_tuple(value: Any, field_name: str) -> tuple[str, ...]:
@@ -1582,6 +1609,8 @@ class DomainElevator:
                     tag_to_entries_tmp[domain_name].append(tag)
                     entry_to_domain_hint[tag] = domain_name
             for inv in tmpl.invariants:
+                if inv.lstrip().startswith(_REVIEW_CONNECTOR_PREFIXES):
+                    continue
                 cleaned_inv = _CITATION_TAG_RE.sub(" ", inv)
                 tok_total += _index_text(slot_id, cleaned_inv, 1.1)
                 domain_all_text_parts.append(inv)
@@ -1955,7 +1984,9 @@ class DomainElevator:
                 hint_domain = self._entry_to_domain_hint.get(top_entry_id)
                 # EXPLICIT_ONLY entries lift their home domain only when the query names the ID
                 # (same rule as DomainRouter's entry lift): "swim trunks" must not lift it.
-                if hint_domain and top_entry_id in EXPLICIT_ONLY_ENTRY_HINTS and top_entry_id.lower() not in q_lower:
+                if (hint_domain
+                    and top_entry_id in (EXPLICIT_ONLY_ENTRY_HINTS | EXPLICIT_HOME_ONLY_ENTRY_HINTS)
+                    and top_entry_id.lower() not in q_lower):
                     hint_domain = None
                 # Near-tie with an entry homed elsewhere: no lift (same rule as DomainRouter).
                 # Explicit-only opponents are ignored unless the query names them.
@@ -1964,7 +1995,10 @@ class DomainElevator:
                         if score_2 * ENTRY_LIFT_TIE_RATIO < top_entry_score:
                             break
                         other_id = self._slots[sid_2].key
-                        if self._entry_to_domain_hint.get(other_id) != hint_domain:
+                        other_hint = self._entry_to_domain_hint.get(other_id)
+                        if other_id in EXPLICIT_HOME_ONLY_ENTRY_HINTS and other_id.lower() not in q_lower:
+                            other_hint = None
+                        if other_hint != hint_domain:
                             hint_domain = None
                             break
                 if hint_domain and top_entry_score >= 8.0:

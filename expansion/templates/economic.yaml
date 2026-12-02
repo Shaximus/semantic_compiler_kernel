@@ -28,6 +28,8 @@ relationships:
     to: firms
     type: feeds
 invariants:
+  - "CONSENT_RENEWAL_LINK: A changed subscription, platform or exchange arrangement cannot infer fresh consent from participant lock-in; assess disclosure, obtained agreement and original withdrawal terms separately. This is a governance criterion, not a claim about economic law. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Rivalrous resource transfer and non-rivalrous information copying are different acquisition mechanisms; consent distinguishes forced from donated rivalrous transfer, while access and acquisition harms remain independently evaluated. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - contracts must be enforceable
   - money supply must track productive capacity over time
   - >

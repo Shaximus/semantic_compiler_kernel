@@ -12,7 +12,7 @@ Independently parses and validates all emitted .jsonl and .md files against:
      uncertainty_statement lists all untested predictions)
   6. Zero dangling cross-reference IDs across all JSONL and MD catalog/ledger files
   7. Zero "etc." elisions across all emitted artifacts
-  8. All 19 catalog classes & 17-primitive grammar coverage
+  8. All 26 catalog classes & 17-primitive grammar coverage
 """
 
 import glob
@@ -26,6 +26,13 @@ REPO_ROOT = os.path.abspath(os.path.join(CAT_DIR, "..", ".."))
 COMPILED_DIR = os.path.join(REPO_ROOT, "calibration_output", "compiled_entries")
 TEMPLATE_PATH = os.path.join(COMPILED_DIR, "DOMAIN_EXPANSION_COMPILER_ENTRY_SC-DE-001.jsonl")
 MANIFEST_PATH = os.path.join(COMPILED_DIR, "manifest.json")
+
+# These IDs resolve to actual source documents, not missing compiled entries.
+LOCAL_DOCUMENT_IDS = {
+    "SC-PATCH-DR-002": "patches/incoming-20261201/patches/SC-PATCH-DR-002_PRESSURE_RELIEF.md",
+    "SC-PATCH-OMNI-001": "patches/incoming-20261201/patches/SC-PATCH-OMNI-001_ACQUISITION_CLASSES.md",
+    "SC-PATCH-P35-001": "patches/incoming-20261201/patches/SC-PATCH-P35-001_CONSENT_RENEWAL.md",
+}
 
 # Upstream session entry IDs formally tracked in DOMAIN_LEDGER.md Section 3
 # awaiting standalone JSONL drops (never silently ignored as accidental typos).
@@ -52,6 +59,7 @@ EXTERNAL_UPSTREAM_IDS = {
     "SC-LU-BARDOCK-001",
     "SC-LU-GOHAN-001",
     "SC-DR-001",
+    "SC-LU-SAO-KAYABA-001",  # referenced by Ashborn; no standalone entry supplied
     # 2026-11-25e drafts (markdown only, not compiled):
     "SC-VSR-001",           # docs/SC-VSR-001_VOLUNTARY_STATE_RECOMPRESSION.md (DRAFT 0.1)
     "SC-GOV-001",           # docs/SC-GOV-001_MEASUREMENT_NOT_INDULGENCE.md (DRAFT 0.1)
@@ -153,7 +161,12 @@ for jp in jsonl_files:
     loaded_entries[eid] = (fname, obj)
     valid_entry_ids.add(eid)
 
-check(len(valid_entry_ids) == 69, f"Authoritative local compiled entry registry size == 69 (found {len(valid_entry_ids)}: {sorted(valid_entry_ids)})")
+expected_registry_size = len(manifest["entries"]) + len(jsonl_files)
+check(len(valid_entry_ids) == expected_registry_size,
+      f"Authoritative local registry has distinct manifest and catalog IDs: expected {expected_registry_size}, found {len(valid_entry_ids)}")
+for document_id, relative_path in LOCAL_DOCUMENT_IDS.items():
+    check(os.path.isfile(os.path.join(REPO_ROOT, relative_path)),
+          f"{document_id}: local source document exists at {relative_path}")
 
 # 1. Exact SC-DE-001 Schema Parity & Section 10 Gate Discipline
 for eid, (fname, obj) in loaded_entries.items():
@@ -392,7 +405,7 @@ for fp in sorted(glob.glob(os.path.join(COMPILED_DIR, "*.jsonl")) + glob.glob(os
         if ln.strip():
             json.loads(ln)
 
-# 5. Verify INVARIANT_CATALOG.md and DOMAIN_LEDGER.md cross-references and 25 classes
+# 5. Verify INVARIANT_CATALOG.md and DOMAIN_LEDGER.md cross-references and 26 classes
 # Aliases declared by compiled entries (metadata.aliases), e.g. SC-CLAY-POTS-001 -> SC-CP-001.
 declared_aliases = set()
 for item in manifest["entries"]:
@@ -402,7 +415,7 @@ for item in manifest["entries"]:
         declared_aliases.update(json.loads(first).get("metadata", {}).get("aliases", []) or [])
     except Exception:
         pass
-allowed_doc_ids = valid_entry_ids | EXTERNAL_UPSTREAM_IDS | declared_aliases
+allowed_doc_ids = valid_entry_ids | EXTERNAL_UPSTREAM_IDS | declared_aliases | set(LOCAL_DOCUMENT_IDS)
 for md_name in ["INVARIANT_CATALOG.md", "DOMAIN_LEDGER.md"]:
     mp = os.path.join(CAT_DIR, md_name)
     with open(mp, encoding="utf-8") as f:
@@ -415,8 +428,8 @@ for md_name in ["INVARIANT_CATALOG.md", "DOMAIN_LEDGER.md"]:
 with open(os.path.join(CAT_DIR, "INVARIANT_CATALOG.md"), encoding="utf-8") as f:
     cat_txt = f.read()
 class_headers = re.findall(r"^### Class (\d+):", cat_txt, re.MULTILINE)
-check([int(x) for x in class_headers] == list(range(1, 26)),
-      f"INVARIANT_CATALOG.md: exact Classes 1..25 present (found {len(class_headers)})")
+check([int(x) for x in class_headers] == list(range(1, 27)),
+      f"INVARIANT_CATALOG.md: exact Classes 1..26 present (found {len(class_headers)})")
 
 # 6. Zero "etc." elisions across ALL emitted .md and .jsonl files
 for fp in sorted(glob.glob(os.path.join(CAT_DIR, "*.md")) + glob.glob(os.path.join(CAT_DIR, "*.jsonl"))):

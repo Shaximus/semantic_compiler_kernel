@@ -28,6 +28,8 @@ relationships:
     to: diagnosis
     type: informs
 invariants:
+  - "ACQUISITION_CLASSES_LINK: Copies of records and transfers of tissue or other material have distinct rivalry properties; authorized data use and source harm remain independent checks. This connector models governance and does not recommend a clinical intervention. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
+  - "CONSENT_RENEWAL_LINK: At the governance boundary of a consent-based care or data-use arrangement, a material scope change calls for renewed informed agreement or an applicable original-terms exit. Emergency duties and clinical/legal exceptions require separate review; this connector does not prescribe treatment. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
   - do no harm
   - patient consent must precede non-emergency intervention
   - >

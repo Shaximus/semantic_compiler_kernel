@@ -50,15 +50,17 @@ components:
 
   - name: soul_eater_compounding_ledger
     function: >
-      Multiplicative cross-link engine scaling total domain capability super-additively
-      as each new compiled domain or copied technique integrates with existing entries.
+      Legacy-named cross-link ledger tracking potential connections between retained
+      domains; learned information is separated from rivalrous Soul Eater consumption,
+      and a possible connection does not establish increased capability.
     criticality: high
     medical_map: physiotherapy
 
   - name: weapon_copy_acquisition_bus
     function: >
-      Mega Man / Yuta structural absorption pipeline ingesting defeated or analyzed
-      domains into permanent native loadout slots in compilation-optimal sequence.
+      Acquisition pipeline separating Mega Man information-copy retention from Yuta's
+      licensed copy with a rivalrous key; key consent, access boundaries and acquisition
+      harms remain independent of the retained information.
     criticality: medium
     medical_map: vaccination
 
@@ -127,6 +129,8 @@ relationships:
     type: sustains_expansion
 
 invariants:
+  - "CONSENT_RENEWAL_LINK: Aincrad's game-to-death-game change and captive logout are a consent-renewal failure; Ashborn's succession and shadow-army exit must be evaluated separately. Fictional analogy does not establish real-world authority. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Mega Man technique retention is class C at the information layer; Yuta's Copy is licensed copy with a rivalrous key classified separately as forced, donated or unresolved. Soul Eater stack caps and decay are balance-layer regulators, not limits on persistent learning. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - "Domain Expansion always requires a fully compiled internal model; incomplete compilation degrades to Simple Domain or collapse [SC-DOMAIN-EXPANSION-001]"
   - "Guaranteed hit always holds strictly within the operational barrier scope and fails at or outside the boundary [SC-DOMAIN-EXPANSION-001]"
   - "Domain clash resolves in favor of the more structurally refined model unless negated by an orthogonal anti-domain mechanism operating outside the resource paradigm [SC-DOMAIN-EXPANSION-001]"
@@ -134,7 +138,7 @@ invariants:
   - "Unlimited Void weaponizes information totality against the target's processing capacity (Bekenstein bound), producing paralysis through overload rather than kinetic force [SC-DOMAIN-EXPANSION-001]"
   - "Chimera Shadow Garden acts as a generative domain manifesting new instances from compiled internal representations rather than merely classifying inputs [SC-DOMAIN-EXPANSION-001]"
   - "Black Flash marks the instant observer domain and observed ground truth collapse into zero-loss alignment within scope [SC-DOMAIN-EXPANSION-001]"
-  - "Soul Eater compounding is multiplicative rather than additive: each newly absorbed domain via Mega Man weapon copy creates O(n^2) cross-links across existing entries [SC-DOMAIN-EXPANSION-001]"
+  - "Retained copied domains can have O(n^2) potential pairwise links; relevance and realized capability require separate evidence. Non-rivalrous learning is distinct from rivalrous Soul Eater consumption and its balance-layer stack timer or cap [SC-DOMAIN-EXPANSION-001][SC-PATCH-OMNI-001]"
   - "The 8-arm Ego-Lineup composite (Itachi, Sasuke, Yuta, Toji, Dante, Guts, Gojo, Yami) instantiates eight verified cross-scale mechanical invariants radiating from the 9th meta-domain head [EGO-LINEUP-MAP]"
   - "Every whole-domain node is decoded through the 17-primitive grammar (POOL through COUNTERPLAY) where genuine N/A absence is structural data, and every non-neutral edge is grounded as PHYSICAL, BIOLOGICAL_ECOLOGICAL, SYMBOLIC_MYTHIC, or BALANCE_ONLY [INVARIANT-TRANSLATOR]"
   - "A real ISOMORPHIC_INVARIANT must transfer weaknesses and counterplay via a tested, evidenced prediction; strength-only matches remain STRUCTURAL_ANALOGY, BALANCE_ONLY edges always emit residual_mismatches, untested gates cap at 0.9, and fiction-to-real mappings forbid identity claims [INVARIANT-TRANSLATOR]"

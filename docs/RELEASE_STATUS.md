@@ -9,12 +9,12 @@
 | V5 integration | PR #108; live merge/check status on GitHub | [Integration PR](https://github.com/Shaximus/semantic_compiler_kernel/pull/108) |
 | Published GitHub Release at checkpoint | v3.8.0 | [Releases](https://github.com/Shaximus/semantic_compiler_kernel/releases) |
 | Schema | 3.5.0 | [Schema](../schemas/logos_semantic_training_sample_v3_5_0.schema.json) |
-| Canonical corpus | 66 entries: 11 GOLD, 55 SILVER | [Manifest](../calibration_output/compiled_entries/manifest.json) |
+| Canonical corpus | 69 entries: 12 GOLD, 57 SILVER | [Manifest](../calibration_output/compiled_entries/manifest.json) |
 | Expansion | 46 YAML templates (45 domains + generic fallback) | [Directory](../expansion/templates/) |
 
-The historical V4.1.0 manifest describes 65 entries at its original checkpoint; the subsequent SC-SOV-TRADE-001 addition is the 66th SILVER entry. The V5 source integrates those changes and all RC1–RC7 work. The seven V5 reference capabilities are packaged, while the three proposed structured entries remain ungraded and outside canonical routing and training admission. The 99 V5 reference test methods are a code inventory, not empirical validation. SC-SOV-TRADE-001 remains an unaudited reference with R-16 unmet.
+The historical V4.1.0 manifest describes 65 entries at its original checkpoint; the subsequent SC-SOV-TRADE-001 addition brought the corpus to 66 entries (11 GOLD, 55 SILVER). The December 1 consent/domain integration adds Ashborn, Yuta and RADPATH as entries 67–69, with their supplied grades preserved. The V5 source integrates those changes and all RC1–RC7 work. The seven V5 reference capabilities are packaged, while the three proposed structured entries remain ungraded and outside canonical routing and training admission. The 99 V5 reference test methods are a code inventory, not empirical validation. SC-SOV-TRADE-001 remains an unaudited reference with R-16 unmet.
 
-Historical release manifests and per-entry payload hashes are preserved. The current compiled manifest's compiler version is advanced to 5.0.0 without altering entry payloads, grades, or the schema. A source version record is not a tag, published artifact or registry release.
+Historical release manifests and incoming source bytes are preserved. The current compiled manifest remains at compiler version 5.0.0 and now records the amended payload hashes plus the two added entries. Scores and schema are unchanged; see the [consent/domain integration record](INTEGRATION_2026-12-01_CONSENT_DOMAINS.md). A source version record is not a tag, published artifact or registry release.
 
 ## Which version should a reader install?
 

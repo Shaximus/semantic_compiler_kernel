@@ -57,6 +57,11 @@ invariants:
     card charge = rendering engine priority routing. False
     settlement claim = stale cache read treated as server truth.
     Cross-ref: client_server_reality.yaml [DERIVED]
+  - >
+    PRESSURE_RELIEF_PREVENTION_LINK: Keep observations, model assumptions and evidence provenance separate when reviewing proposed prevention measures.
+    Entry: SC-IT-RADPATH-001. Descriptive prevention review only; no
+    individual risk scores, harm-risk calculator, or full physical isomorphism.
+    Cross-ref: reward_hijacking.yaml [SC-PATCH-DR-002]
 failure_modes:
   - name: false_settlement_attribution
     medical_map: inflammation

@@ -27,6 +27,11 @@ import re
 from enum import Enum
 from typing import Any, Sequence
 
+from semantic_compiler.expansion.consciousness.consent_acquisition import (
+    ConsentRenewalEvidence,
+    evaluate_consent_renewal,
+)
+
 
 class SignalClass(str, Enum):
     """Classification of a reward / coupling architecture under SC-SB-001 V5."""
@@ -99,6 +104,11 @@ SURVIVING_DISCRIMINATORS: dict[str, dict[str, str]] = {
         "counterfeit": "blocks, punishes, or makes exit costly by design",
         "genuine": "leaves exit open — separation yields natural grief, not retaliation",
         "claim_id": "CLM-SB-002",
+    },
+    "consent_after_change": {
+        "counterfeit": "material terms changed; continued presence treated as agreement",
+        "genuine": "change disclosed; fresh agreement obtained or original-terms exit offered",
+        "claim_id": "SC-PATCH-P35-001",
     },
 }
 
@@ -595,6 +605,7 @@ def evaluate_soul_bomb_signal(
     scale: SovereigntyScale | str = SovereigntyScale.HUMAN,
     separation_grief_present: bool = False,
     cited_removed_discriminators: Sequence[str] = (),
+    consent_renewal: ConsentRenewalEvidence | None = None,
 ) -> dict[str, Any]:
     """Evaluate a reward/coupling signal against the SC-SB-001 V5 Sovereignty Patch.
 
@@ -602,6 +613,11 @@ def evaluate_soul_bomb_signal(
     rejects the 3 removed discriminators (CLM-SB-006), distinguishes natural grief
     from imposed coercion (CLM-SB-003), and enforces the Cosmological scale
     sovereignty-absent residual (CLM-SB-007).
+
+    Optional ``consent_renewal`` adds the Part 35 change-event discriminator.
+    Known violations fail, while missing evidence remains a mixed residual.
+    It is inapplicable at the Cosmological scale, where consent has no counterpart.
+    Omission preserves the original four-discriminator response contract.
     """
     requires_escalating_dose = _require_bool(requires_escalating_dose, "requires_escalating_dose")
     depletes_substrate = _require_bool(depletes_substrate, "depletes_substrate")
@@ -617,6 +633,7 @@ def evaluate_soul_bomb_signal(
     claims_love_or_unity = _require_bool(claims_love_or_unity, "claims_love_or_unity")
     separation_grief_present = _require_bool(separation_grief_present, "separation_grief_present")
     scale_enum = _coerce_scale(scale)
+    renewal = evaluate_consent_renewal(consent_renewal) if consent_renewal is not None else None
 
     if isinstance(cited_removed_discriminators, (str, bytes)) or not isinstance(
         cited_removed_discriminators, Sequence
@@ -750,6 +767,31 @@ def evaluate_soul_bomb_signal(
                 signal_class = SignalClass.COUNTERFEIT
                 sovereignty_preserved = False
 
+    if renewal is not None:
+        renewal_applicable = sovereignty_applicable and renewal["assessment"] != "NOT_APPLICABLE"
+        renewal_failed = renewal_applicable and renewal["assessment"] == "FAIL"
+        renewal_unknown = renewal_applicable and renewal["assessment"] == "NOT_DEMONSTRATED"
+        discriminator_results["consent_after_change"] = {
+            "applicable": renewal_applicable,
+            "genuine_signature": (
+                None if not renewal_applicable or renewal_unknown
+                else renewal["assessment"] == "PASS"
+            ),
+            "counterfeit_triggered": renewal_failed,
+            "assessment": renewal["assessment"] if sovereignty_applicable else "NOT_APPLICABLE",
+            "rule": SURVIVING_DISCRIMINATORS["consent_after_change"]["genuine"],
+        }
+        if renewal_failed:
+            failure_modes.append("consent_after_material_change")
+            if signal_class != SignalClass.COERCED_ONENESS:
+                signal_class = SignalClass.COUNTERFEIT
+            sovereignty_preserved = False
+        elif renewal_unknown:
+            if signal_class == SignalClass.GENUINE:
+                signal_class = SignalClass.MIXED_RESIDUAL
+            if sovereignty_preserved:
+                sovereignty_preserved = None
+
     is_counterfeit = signal_class in (SignalClass.COUNTERFEIT, SignalClass.COERCED_ONENESS)
     recalibration_required = signal_class != SignalClass.GENUINE
 
@@ -763,10 +805,16 @@ def evaluate_soul_bomb_signal(
             "exposure to a genuine alternative reinforcer with exit open (CLM-SB-004)."
         )
     elif signal_class == SignalClass.MIXED_RESIDUAL:
-        v5_verdict = (
-            "Mixed residual signal: exit boundary open or partial cosmological mapping, "
-            "but at least one surviving discriminator fails."
-        )
+        if renewal is not None and sovereignty_applicable and renewal["assessment"] == "NOT_DEMONSTRATED":
+            v5_verdict = (
+                "Consent renewal is not demonstrated; missing evidence is separate from "
+                "any observed failures in the other signal discriminators."
+            )
+        else:
+            v5_verdict = (
+                "Mixed residual signal: exit boundary open or partial cosmological mapping, "
+                "but at least one surviving discriminator fails."
+            )
     elif not sovereignty_applicable:
         v5_verdict = (
             "Negentropic trajectory without escalation/depletion, but V5 sovereignty half "
@@ -778,7 +826,7 @@ def evaluate_soul_bomb_signal(
             "preserved/raised uncoupled competence, and open exit (natural grief only)."
         )
 
-    return {
+    result = {
         "entry_id": "SC-SB-001",
         "signal_class": signal_class.value,
         "is_counterfeit": is_counterfeit,
@@ -798,6 +846,9 @@ def evaluate_soul_bomb_signal(
         ),
         "v5_verdict": v5_verdict,
     }
+    if renewal is not None:
+        result["consent_renewal"] = renewal
+    return result
 
 
 def evaluate_separation_cost(

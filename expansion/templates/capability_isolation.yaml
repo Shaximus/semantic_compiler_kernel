@@ -43,6 +43,8 @@ relationships:
     type: emits_violation_events_to
 
 invariants:
+  - "CONSENT_RENEWAL_LINK: A capability grant is scoped to its authorized use; a material scope expansion requires fresh authorization or the original withdrawal path, and possession of the old capability is not consent to the expansion. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Copying information does not deplete it, but copying a capability or secret can cross an authority boundary; non-rivalry must never mint authorization or expand a grant. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - "No computation may exercise authority unless explicitly passed an unforgeable capability handle [DENNIS-VAN-HORN][OCAP-STIEGLER]"
   - "Authority can only be monotonically attenuated across delegation boundaries and never amplified [OCAP-STIEGLER][WASM-CM]"
   - "Sandbox transitions drop ambient filesystem, network, and namespace descriptors prior to untrusted execution [CAPSICUM][SECCOMP-BPF]"

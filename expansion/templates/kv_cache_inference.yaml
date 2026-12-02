@@ -66,6 +66,7 @@ relationships:
     to: physical_block_pool
     type: reclaims_from
 invariants:
+  - "ACQUISITION_CLASSES_LINK: Copying cached information differs from allocating or evicting rivalrous memory; non-rivalrous content does not erase KV capacity costs, tenant isolation or cache-sharing authorization. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - "Virtualizing KV cache into non-contiguous fixed-size physical blocks via a block table eliminates external HBM fragmentation without changing attention math [DERIVED]"
   - "Prefix trees (RadixAttention) turn repeated system-prompt and multi-turn conversation history from O(N^2) prefill compute into O(1) reference-counted block sharing [DERIVED]"
   - "Prefill is compute-bound (FLOPS-limited) while autoregressive decode is memory-bandwidth-bound (bytes-moved-limited); mixing them in one step induces mutual latency interference [DERIVED]"

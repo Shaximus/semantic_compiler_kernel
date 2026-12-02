@@ -28,6 +28,7 @@ relationships:
     to: legislature
     type: feeds
 invariants:
+  - "CONSENT_RENEWAL_LINK: Renewal of delegated public authority requires its applicable mandate and accountability process; continued residence or dependency cannot substitute for agreement. Individual exit is not a complete model of public legitimacy, so the electoral and constitutional residual must remain explicit. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
   - no branch may exercise another branch's core power
   - elections must be periodic and verifiable
   - >
@@ -49,6 +50,11 @@ invariants:
     poisoning (L3 manipulation without L1 change). Revolution
     = server crash and reboot. Election = scheduled cache
     refresh from server state. Cross-ref: client_server_reality.yaml [DERIVED]
+  - >
+    PRESSURE_RELIEF_PREVENTION_LINK: Review legitimate public grievance, participation and support channels; no population or person threat classification.
+    Entry: SC-IT-RADPATH-001. Descriptive prevention review only; no
+    individual risk scores, harm-risk calculator, or full physical isomorphism.
+    Cross-ref: reward_hijacking.yaml [SC-PATCH-DR-002]
 failure_modes:
   - name: authoritarian_consolidation
     medical_map: cancer

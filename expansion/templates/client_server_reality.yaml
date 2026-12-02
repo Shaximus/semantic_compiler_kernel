@@ -263,6 +263,8 @@ relationships:
     type: anchors
 
 invariants:
+  - "CONSENT_RENEWAL_LINK: For consenting users of a hosted service, a material change in risk, data use or withdrawal conditions requires disclosed renewal or an original-terms exit; a still-connected client is not proof of consent. This applies to service governance, not physical cosmology. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Copying a server representation to a client is non-rivalrous in content; access authorization and acquisition cost are independent checks, and a costly key does not become free merely because the payload is copyable. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - "The mirrored loop: circular time, the duality, clay and pots, the soul bomb and the Hubble-Schwarzschild correspondence are five views of one invariant; a sovereign mirror match resolves through voluntary fusion preserving both sides (Kami and Piccolo, Vegito and Gogeta), and the dark half of the yin-yang is compressed into a calibration dot, never deleted, through absorption, compression and output as sequential stages [SC-MIRROR-001]"
   - >
     FOUR_LAYER_STACK: Every system that renders experience from a shared

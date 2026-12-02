@@ -62,6 +62,8 @@ relationships:
     to: replicated_log
     type: truncates_prefix_of
 invariants:
+  - "CONSENT_RENEWAL_LINK: For participating operators, a material change to validator membership obligations or delegated authority needs its own disclosed governance agreement; protocol participation or a quorum does not by itself establish operator consent. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Replicating log information can preserve the source data while spending finite storage, bandwidth and validation resources. Copy classification does not prove operator consent or correctness of the replicated statements. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - "Any two strict-majority quorums overlap in at least one node, guaranteeing at most one leader can win election per monotonic term [DERIVED]"
   - "Under asynchronous networks (FLP impossibility), consensus can preserve safety unconditionally by blocking progress until synchrony returns [DERIVED]"
   - "Time-bounded leases alone cannot prevent split-brain writes during arbitrary GC pauses or clock jumps; downstream storage must reject writes carrying lower monotonic fencing tokens [DERIVED]"

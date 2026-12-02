@@ -28,6 +28,7 @@ relationships:
     to: input_layer
     type: guards
 invariants:
+  - "ACQUISITION_CLASSES_LINK: Retained program structure or learned information is distinct from a consumed rivalrous resource; source non-depletion does not remove learner compute/storage costs or authorization boundaries. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - input must be validated before processing
   - memory must not be writable without integrity checks
   - defense boundary must fail closed

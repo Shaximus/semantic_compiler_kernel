@@ -60,8 +60,8 @@ class AvgWorthySchemaAndGradeTests(unittest.TestCase):
                 self.assertEqual(len(e["functional_departments"]), 15)
                 for x in e["metadata"]["cross_references"]:
                     self.assertIn(x, MANIFEST_IDS)
-        self.assertEqual(len(MANIFEST["entries"]), 66)  # +SC-MYTH-001 (2026-11-26e), +SC-TOL-001 (2026-11-27a), +SC-SOV-TRADE-001 (2026-11-27d)
-        self.assertEqual(sum(1 for m in MANIFEST["entries"] if m["classification"] == "GOLD"), 11)
+        self.assertEqual(len(MANIFEST["entries"]), 69)  # +Ashborn, Yuta and RADPATH, incoming 2026-12-01
+        self.assertEqual(sum(1 for m in MANIFEST["entries"] if m["classification"] == "GOLD"), 12)
 
     def test_short_router_input_and_full_text_in_body(self) -> None:
         src = SOURCE.read_text(encoding="utf-8")

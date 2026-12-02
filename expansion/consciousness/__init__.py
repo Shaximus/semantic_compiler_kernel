@@ -16,6 +16,13 @@ Submodules:
 Citation: Consciousness/Cognition Split (Shax + Hannah, 2026-11-14)
 """
 
+from semantic_compiler.expansion.consciousness.consent_acquisition import (
+    AcquisitionClass,
+    ConsentRenewalEvidence,
+    evaluate_acquisition,
+    evaluate_consent_renewal,
+)
+
 from semantic_compiler.expansion.consciousness.split import (
     SubstrateLayer,
     CognitionMode,
@@ -123,6 +130,11 @@ from semantic_compiler.expansion.consciousness.legitimacy_and_omni import (
 )
 
 __all__ = [
+    # consent_acquisition.py (SC-PATCH-P35-001 and SC-PATCH-OMNI-001)
+    "AcquisitionClass",
+    "ConsentRenewalEvidence",
+    "evaluate_acquisition",
+    "evaluate_consent_renewal",
     # split.py
     "SubstrateLayer",
     "CognitionMode",

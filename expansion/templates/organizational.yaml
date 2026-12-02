@@ -28,6 +28,8 @@ relationships:
     to: operations
     type: connects
 invariants:
+  - "CONSENT_RENEWAL_LINK: A material role, obligation or resource-use change requires disclosure and renewed agreement or the original exit conditions; an organization must not treat member dependence as consent. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Shared knowledge can be copied without depleting its source, while member time, access credentials and other resources remain separately scoped and potentially rivalrous. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - feedback must reach leadership unfiltered
   - authority must be matched by accountability
   - >
@@ -44,6 +46,11 @@ invariants:
     understanding = client cache (L3); individual roles = avatars
     (L4). Policy updates = hotfixes. Silos = cache desync between
     teams. Groupthink = NPC mode at scale. Cross-ref: client_server_reality.yaml [DERIVED]
+  - >
+    PRESSURE_RELIEF_PREVENTION_LINK: Review functioning voice, support and problem-resolution channels rather than treating silence as agreement.
+    Entry: SC-IT-RADPATH-001. Descriptive prevention review only; no
+    individual risk scores, harm-risk calculator, or full physical isomorphism.
+    Cross-ref: reward_hijacking.yaml [SC-PATCH-DR-002]
 failure_modes:
   - name: silo_formation
     medical_map: quarantine
