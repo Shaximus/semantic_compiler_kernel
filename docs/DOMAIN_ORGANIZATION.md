@@ -223,6 +223,14 @@ Catalog JSONL source selectors resolve through the manifest, use the same JSON
 Pointer reader, and explicitly label their bounded pretty-printed rendering;
 rendered JSON line numbers are not presented as raw-file line numbers.
 
+## Rx functional regulation and salience reference
+
+The explicit `rx_salience_reference` connector indexes [the reference implementation](RX_SALIENCE_REFERENCE.md), resource trajectory eligibility, independent monitoring, bounded scheduling and relevant framework sections. It links ten review domains with domain-specific scope, not prompt-routing terms. The two proposed compiler records are in the [incoming review bundle](../patches/incoming-20261201/rx-sentience-salience-v2/README.md) and deliberately absent from the canonical-entry index. The connector does not execute a gate or grant authority.
+
+    python scripts/domain_catalog.py --connector rx_salience_reference
+    python scripts/domain_catalog.py --domain consciousness_cognition --connector rx_salience_reference
+    python scripts/domain_catalog.py --source expansion/consciousness/rx_salience.py --symbol candidate_check
+
 ## Maintenance and validation
 
 When adding a template, assign its family in `DOMAIN_FAMILIES`; the validator

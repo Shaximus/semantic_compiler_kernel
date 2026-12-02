@@ -47,6 +47,14 @@ The V5 reference work preserves the **56-entry master-thesis catalogue**, the **
 
 These modules are explicit, non-authorizing reference evaluators. Independent implementation/security review, broader mutation coverage, corpus admission and actual deployment remain separate from source-version promotion. Literary mappings do not establish consciousness, literal identity, or operational authority. The [RC3 review response](docs/V5_RC3_REVIEW_RESPONSE.md) records the prior review and migration details.
 
+## Current integration and review checkpoints
+
+- [PR #111](https://github.com/Shaximus/semantic_compiler_kernel/pull/111) integrates consent renewal, acquisition distinctions, RADPATH prevention-only review, and the [domain organization index](docs/DOMAIN_ORGANIZATION.md): 46 templates, 13 gate modules, and section retrieval. All 69 admitted entries remain in the canonical manifest.
+- [PR #112](https://github.com/Shaximus/semantic_compiler_kernel/pull/112) archives [Rx Sentience & Salience v2](patches/incoming-20261201/rx-sentience-salience-v2/README.md). Its two candidate records are unassessed, non-scoring, outside the canonical corpus, and excluded from training export.
+- [RX salience reference](docs/RX_SALIENCE_REFERENCE.md): an explicit, deterministic engineering reference with 23 named synthetic acceptance fixtures and adversarial checks for per-resource trajectory bounds, independent drift monitoring, bounded wake requests, recovery, and scope. It is not a Godot/Auris runtime integration, an authority service, or a sentience detector. Use the exact-commit CI results for test status.
+
+The current published GitHub Release remains v3.8.0 at this checkpoint. The checkout/package version is 5.0.0; the schema remains 3.5.0. No new release, deployment or canon admission is implied.
+
 ## Using this commercially / in a product or service?
 
 This repository is dual-licensed. The license terms themselves are unchanged:
