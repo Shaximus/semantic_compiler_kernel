@@ -132,3 +132,7 @@ The standalone `SC-IT-POE-SOUL-EATER-001` original remains **SOURCE_REQUIRED**: 
 See [domain organization and section retrieval](../DOMAIN_ORGANIZATION.md) and [the application/validation record](../INTEGRATION_2026-12-01_CONSENT_DOMAINS.md). A connector is a typed relevance edge; only a documented runtime call executes an evaluator. Shared symbolic themes do not establish empirical equivalence or provide scoring evidence.
 
 The replacement incoming bundle includes `SC-IT-RADPATH-001` and `SC-PATCH-DR-002`; its eight files and seven checksum targets supersede the earlier six-file delivery. DR-002 resolves its own `SC-DR-001` shorthand to `SC-DIVINE-RLHF-001` using V7 Part 12, and is applied as a non-scoring prevention annotation plus V7 Parts 12/36.2 references. Earlier unrelated uses of `SC-DR-001` remain unresolved. The incoming raw text is preserved; canonical wording records the research and mathematical limits.
+
+### OMNI correction revision 3 (2026-12-01)
+
+The [operator–vessel alignment review](../SC_OMNI_OPERATOR_VESSEL_ALIGNMENT.md) is applied as non-scoring annotations to SC-OMNI-001, SC-LU-GOKU-001, SC-LU-VEGETA-001 and SC-LU-YUTA-001. Revision-2 source remains immutable in the incoming archive. Partial alignment can permit growth; the proposed full-potential deficit is unmeasured. Fusion interoperability, nonconsensual substitution and symbolic temptation are distinct. Existing grades and Class 26 remain unchanged; Soul Eater original still SOURCE_REQUIRED.

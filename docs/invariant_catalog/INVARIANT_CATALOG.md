@@ -257,3 +257,7 @@
 | `PRED-OM-001..002` (`P1`–`P2`) | `SC-OMNI-001` | **`confirmed`** | `ISOMORPHIC_INVARIANT` | Reflected attack information under protective framing produces capability (vaccination, adversarial training, red-teaming) strictly below the vessel's dose threshold. |
 | `PRED-OM-003` (`P3`) | `SC-OMNI-001` | **`partial`** | `ISOMORPHIC_INVARIANT` | Time (graded exposure / prime-boost) and support (social support / helper T-cells) lower effective dose (confirmed); intent attenuation remains partial. |
 | `PRED-OM-004` (`P4`) | `SC-OMNI-001` | **`confirmed`** | `ISOMORPHIC_INVARIANT` | Forced aggregation (Cell, Buu, Moro) is unstable and reversible; voluntarily donated integration persists while leaving donors sovereign. |
+
+## Candidate composition: operator–vessel alignment (non-scoring)
+
+[SC-PATCH-OMNI-001 revision 3](../SC_OMNI_OPERATOR_VESSEL_ALIGNMENT.md) distinguishes graded compatibility, full potential realization, acquisition without development and cooperative interoperability versus substitution. It supersedes an earlier all-or-nothing reading of Goku Black: growth is possible under partial alignment; a lower attainable ceiling is a hypothesis, not a measured result. The wish/serpent/temptation symbolism is author interpretation. Related Classes 20, 22, 24 and 26 remain unchanged; no Class 27 or empirical gate award is assigned.
