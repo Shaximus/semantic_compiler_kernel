@@ -3,7 +3,7 @@
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![Commercial License](https://img.shields.io/badge/License-Commercial-green.svg)](COMMERCIAL_LICENSE.md)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-kingsleywmk-yellow.svg)](https://buymeacoffee.com/kingsleywmk)
-[![Stripe Checkout](https://img.shields.io/badge/Stripe-Founding%20Access-635BFF.svg)](https://buy.stripe.com/6oUbJ2e8m2mhcTz1wedAk00)
+[![AI Privacy Shield](https://img.shields.io/badge/Stripe-AI%20Privacy%20Shield-635BFF.svg)](https://buy.stripe.com/6oUbJ2e8m2mhcTz1wedAk00)
 [![Discussions](https://img.shields.io/badge/GitHub-Discussions-purple.svg)](https://github.com/Shaximus/semantic_compiler_kernel/discussions)
 
 > [!IMPORTANT]
@@ -93,13 +93,13 @@ If this work is useful, please contribute or pay for the services it renders:
 
 ### Support, Funding & Payment Rails
 
-Maintainer-listed offers and payment links are not independently verified live availability, current entitlements or SLAs. Confirm terms, recipient and availability before payment. A subscription or donation does not by itself grant a commercial license.
+The published Shield checkout links sell **AI Privacy Shield only**. Compiler code, CLI and the local MCP server are available separately under the [repository license](LICENSE). Hosted Compiler/Edge Brain access, repository invitations and key email delivery are not bundled or promised here. A subscription, lifetime purchase or donation does not by itself grant a commercial license.
 
-- **Private Release Vault & Storefront:** [semantic-compiler-api.kingsley-w-m-curtis.workers.dev/buy](https://semantic-compiler-api.kingsley-w-m-curtis.workers.dev/buy)
-- **Stripe Checkout (Reflexion Ecosystem):**
-  - **[Lifetime Founding Access ($249 one-time)](https://buy.stripe.com/6oUbJ2e8m2mhcTz1wedAk00)** — Permanent access to V3.8.0+ packages, private repository invite, Edge Brain API + Remote MCP key (`5,000 req/day`), and priority architect channels.
-  - **[Annual Builder Pass ($99.99/yr)](https://buy.stripe.com/5kQ6oI2pE7GB7zf2AidAk01)** — Authenticated V3.8.0+ Release Vault downloads, Edge Brain API + Remote MCP key (`2,000 req/day`), and priority updates.
-  - **[Monthly Access ($9.99/mo)](https://buy.stripe.com/8x27sMaWa4up7zf1wedAk02)** — Authenticated Edge Brain API, Remote MCP Server (`1,000 req/day`), and release downloads, cancel anytime.
+- **AI Privacy Shield checkout (USD; verify the checkout's current terms before payment):**
+  - **[Founder's Edition lifetime licence — US$249 once](https://buy.stripe.com/6oUbJ2e8m2mhcTz1wedAk00)** — AI Privacy Shield browser extension licence.
+  - **[Annual Shield plan — US$99.99/year](https://buy.stripe.com/5kQ6oI2pE7GB7zf2AidAk01)** — AI Privacy Shield annual subscription.
+  - **[Monthly Shield plan — US$9.99/month](https://buy.stripe.com/8x27sMaWa4up7zf1wedAk02)** — AI Privacy Shield monthly subscription.
+- **Semantic Compiler local installation:** [CLI and desktop MCP setup](docs/INSTALL_MCP.md). No Shield key is required.
 - **Buy Me a Coffee:** [buymeacoffee.com/kingsleywmk](https://buymeacoffee.com/kingsleywmk)
 - **Cryptocurrency (ETH / USDC / USDT — ERC-20):** `0x41aD2494Ee9e703Bd289b20cBe25101123137d4e` ([View on Etherscan](https://etherscan.io/address/0x41aD2494Ee9e703Bd289b20cBe25101123137d4e))
 - **Direct Commercial Licensing:** `shaximusoverride6@gmail.com` · [reflexionsoftware.com](https://reflexionsoftware.com)
@@ -251,6 +251,24 @@ Full provenance and the structure-versus-parameters guardrail: [`docs/POE_CHAOS_
 ---
 
 ## Quick Start
+
+### Use from a terminal or a desktop MCP client
+
+Compile text from a terminal with the core CLI:
+
+```bash
+uvx --from 'semantic-compiler-kernel @ git+https://github.com/Shaximus/semantic_compiler_kernel' semantic-compiler --text 'PagedAttention uses a block table.'
+```
+
+Connect a desktop MCP client to the local server:
+
+```bash
+uvx --from 'semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel' semantic-compiler-mcp
+```
+
+This starts the local MCP server, exposing `compile_summary` and `server_info`. See [Install the MCP server](docs/INSTALL_MCP.md) for a pip installation, a protocol smoke check, and Claude Desktop, Cursor and VS Code configuration. The package is installed from this repository; it is not published to PyPI. Pin a reviewed commit using `@<commit-sha>` in the git URL.
+
+### Use the Python library and run tests
 
 ```bash
 # Clone the default-branch source and install with test extras
