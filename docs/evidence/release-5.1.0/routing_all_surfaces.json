@@ -1,0 +1,184 @@
+{
+  "baseline_commit": "750a6aafa6ad464641d6c534d606032f735acd8e",
+  "release": "5.1.0",
+  "scope": "Three routing surfaces evaluated in separate baseline and candidate interpreters on texts collected from the baseline tree only. The input counts are deduplicated within each source group, not globally. This is an unlabeled routing-drift measurement, not a semantic-accuracy or operational-safety assessment. Quoted input excerpts are omitted.",
+  "input_selection": {
+    "jsonl_fields": "Top-level string fields named input, raw_input, text or prompt in JSONL files. Nested input objects and input_text fields are not collected by this broad probe.",
+    "markdown_paragraphs": "Blank-line-separated Markdown paragraphs of at least 40 characters, including headings and code blocks.",
+    "test_raw_input_literals": "Literal raw_input assignments in test Python files."
+  },
+  "surfaces": {
+    "infer": "Ordered _infer_domain result",
+    "route": "Statistical route_domains outcome and selected domain",
+    "summon": "Elevator primary_domain with compiled-entry and invariant payloads omitted"
+  },
+  "groups": {
+    "jsonl_fields": {
+      "inputs": 158,
+      "unique_inputs": 135,
+      "infer": {
+        "changed": 0,
+        "moved_to_a_new_domain": 0,
+        "changed_without_involving_a_new_domain": 0,
+        "from": {},
+        "to": {}
+      },
+      "route": {
+        "changed": 0,
+        "moved_to_a_new_domain": 0,
+        "changed_without_involving_a_new_domain": 0,
+        "from": {},
+        "to": {}
+      },
+      "summon": {
+        "changed": 2,
+        "moved_to_a_new_domain": 0,
+        "changed_without_involving_a_new_domain": 2,
+        "from": {
+          "wireless_power": 1,
+          "client_server_reality": 1
+        },
+        "to": {
+          "soul_bomb_sovereignty": 1,
+          "mobile_security": 1
+        }
+      }
+    },
+    "markdown_paragraphs": {
+      "inputs": 4577,
+      "unique_inputs": 4271,
+      "infer": {
+        "changed": 0,
+        "moved_to_a_new_domain": 0,
+        "changed_without_involving_a_new_domain": 0,
+        "from": {},
+        "to": {}
+      },
+      "route": {
+        "changed": 148,
+        "moved_to_a_new_domain": 0,
+        "changed_without_involving_a_new_domain": 148,
+        "from": {
+          "AMBIGUOUS:None": 62,
+          "ROUTED:mobile_security": 13,
+          "ROUTED:domain_expansion": 13,
+          "ROUTED:reward_hijacking": 11,
+          "ROUTED:client_server_reality": 10,
+          "ABSTAIN:None": 10,
+          "ROUTED:soul_bomb_sovereignty": 7,
+          "ROUTED:law": 4
+        },
+        "to": {
+          "AMBIGUOUS:None": 50,
+          "ABSTAIN:None": 23,
+          "ROUTED:soul_bomb_sovereignty": 12,
+          "ROUTED:mobile_security": 11,
+          "ROUTED:client_server_reality": 11,
+          "ROUTED:domain_expansion": 10,
+          "ROUTED:reward_hijacking": 5,
+          "ROUTED:poe_chaos_inoculation": 4
+        }
+      },
+      "summon": {
+        "changed": 69,
+        "moved_to_a_new_domain": 0,
+        "changed_without_involving_a_new_domain": 69,
+        "from": {
+          "domain_expansion": 13,
+          "universal_generic": 10,
+          "reward_hijacking": 8,
+          "client_server_reality": 7,
+          "mobile_security": 7,
+          "android_connectivity": 5,
+          "law": 4,
+          "remote_attestation": 3
+        },
+        "to": {
+          "universal_generic": 23,
+          "mobile_security": 8,
+          "client_server_reality": 7,
+          "domain_expansion": 6,
+          "soul_bomb_sovereignty": 6,
+          "reward_hijacking": 5,
+          "poe_chaos_inoculation": 2,
+          "input_semantic_adapter": 2
+        }
+      }
+    },
+    "test_raw_input_literals": {
+      "inputs": 39,
+      "unique_inputs": 38,
+      "infer": {
+        "changed": 0,
+        "moved_to_a_new_domain": 0,
+        "changed_without_involving_a_new_domain": 0,
+        "from": {},
+        "to": {}
+      },
+      "route": {
+        "changed": 0,
+        "moved_to_a_new_domain": 0,
+        "changed_without_involving_a_new_domain": 0,
+        "from": {},
+        "to": {}
+      },
+      "summon": {
+        "changed": 0,
+        "moved_to_a_new_domain": 0,
+        "changed_without_involving_a_new_domain": 0,
+        "from": {},
+        "to": {}
+      }
+    }
+  },
+  "new_domains": [
+    "symbolic_correspondence",
+    "coordination_coherence"
+  ],
+  "totals": {
+    "unique_inputs": 4444,
+    "infer": {
+      "changed": 0,
+      "moved_to_a_new_domain": 0,
+      "changed_without_involving_a_new_domain": 0
+    },
+    "route": {
+      "changed": 148,
+      "moved_to_a_new_domain": 0,
+      "changed_without_involving_a_new_domain": 148
+    },
+    "summon": {
+      "changed": 71,
+      "moved_to_a_new_domain": 0,
+      "changed_without_involving_a_new_domain": 71
+    }
+  },
+  "limitations": [
+    "A changed domain is not necessarily an error; the baseline is not a labeled oracle.",
+    "Zero moves into the new domains on old repository text does not establish recall on their intended subjects.",
+    "Template additions still affect corpus document frequencies and IDF. The eligibility ceiling does not freeze every score or ranking."
+  ],
+  "source_sha256": {
+    "expansion/router.py": "537cd047332f79b19aca8f5b3915d232f749aa12fe5d9882efa1c598893ebef9",
+    "expansion/elevator.py": "8d854464cc545d6b8632f1b650f890a7d5155097e43cfd38ab0dad19848816ab",
+    "expansion/__init__.py": "1409e668a8e3091a71b67c45ce155403ef2602ec94872b4fc295a5e9641ccea8",
+    "expansion/templates/symbolic_correspondence.yaml": "c6e8333d5588ff01f8885bbe282c90ea4c71ca0c37bf27692cfc6040e89ca342",
+    "expansion/templates/coordination_coherence.yaml": "d9f089423a0e5a9b44b92b6fb0eb1d797db7d16956a7fd4c74dca32318d20fe7"
+  },
+  "post_measurement_comment_changes": [
+    {
+      "path": "expansion/templates/symbolic_correspondence.yaml",
+      "measured_sha256": "c6e8333d5588ff01f8885bbe282c90ea4c71ca0c37bf27692cfc6040e89ca342",
+      "release_sha256": "94ace8a7c9cbab2a9896aff7b6176a2af11264beba7d408eb7d836dd741a8d60",
+      "parsed_yaml_unchanged": true,
+      "reason": "Replace historical source attribution with the current public derivative provenance; YAML comments only."
+    },
+    {
+      "path": "expansion/templates/coordination_coherence.yaml",
+      "measured_sha256": "d9f089423a0e5a9b44b92b6fb0eb1d797db7d16956a7fd4c74dca32318d20fe7",
+      "release_sha256": "618f3c8bcd29a9b0554b8dced00e89aa863d8adbca6b8fc3eca52d6e5757bfe1",
+      "parsed_yaml_unchanged": true,
+      "reason": "Replace historical source attribution with the current public derivative provenance; YAML comments only."
+    }
+  ]
+}

@@ -2,7 +2,17 @@
 
 All notable changes to `semantic_compiler_kernel`. Releases before this file was started are listed in `calibration_output/RELEASE_MANIFEST_V*.json` and the README.
 
-## [Unreleased]
+## [5.1.0] — 2026-12-02
+
+Source-minimized integration of the December 2 candidate work and domain expansion.
+
+- Integrate 18 proposed ungraded pattern and coherence candidates as public derivative revision 0.2.2rc1. Rebuild from public technical definitions, generic tables and explicitly synthetic examples; exclude personal source inventories, historical private bundles and correspondence. Numerical fixtures and `NOT_RUN` semantic specifications remain distinct.
+- Harden validation against JSON type substitutions, non-finite numbers and full-content corruption. Recompute stored results and retain adversarial validator probes.
+- Add reviewed structural domain templates `symbolic_correspondence` and `coordination_coherence` (48 total), ordered-router keywords, review-family membership and five calibration samples each (235 rows). Regenerate five existing stale `domain_expansion` system models from the current builder.
+- Cap the background-token cutoff at `min(11, max(1, int(template_count * 0.25)))`. Preserve the prior quarter-share rule for small inventories while preventing its growth jump at 48 or 50 domains. Keep the three original routing assertions; add real-index reduction, growth, recall and abstention regression tests. IDF scores can still move as the inventory changes.
+- Require curated subject anchors for the two new domains in statistical routing and Elevator delivery; remove generic trigger phrases identified by the corpus comparison. Add candidate fixture/corruption checks to the normal suite, with NumPy as a test-only dependency.
+- Record the independent review's recall tradeoff and the distinction between rejected semantic content and repair-example utility. Keep the rejected physical claim outside training admission even when its utility label is positive.
+- Advance source, package, kernel and current compiled-manifest metadata to 5.1.0. Keep schema 3.5.0 and all 69 canonical payloads and grades unchanged. See `docs/INTEGRATION_2026-12-02_V5_1_0.md` for review evidence and scope.
 
 ## [5.0.0] — 2026-12-01
 

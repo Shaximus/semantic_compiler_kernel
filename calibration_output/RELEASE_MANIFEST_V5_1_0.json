@@ -1,0 +1,83 @@
+{
+  "manifest_version": "5.1.0",
+  "semantic_compiler_version": "5.1.0",
+  "schema_version": "3.5.0",
+  "status": "SOURCE_MINIMIZED_PUBLIC_RELEASE",
+  "integration_date": "2026-12-02",
+  "base_commit": "750a6aafa6ad464641d6c534d606032f735acd8e",
+  "previous_source_version": "5.0.0",
+  "manifest_chain": [
+    "calibration_output/RELEASE_MANIFEST_V2_1_3.json",
+    "calibration_output/RELEASE_MANIFEST_V2_2_0_RC1.json",
+    "calibration_output/RELEASE_MANIFEST_V2_3_0.json",
+    "calibration_output/RELEASE_MANIFEST_V3_0_0.json",
+    "calibration_output/RELEASE_MANIFEST_V3_1_1.json",
+    "calibration_output/RELEASE_MANIFEST_V3_5_0.json",
+    "calibration_output/RELEASE_MANIFEST_V3_5_1.json",
+    "calibration_output/RELEASE_MANIFEST_V3_5_2.json",
+    "calibration_output/RELEASE_MANIFEST_V3_8_0.json",
+    "calibration_output/RELEASE_MANIFEST_V4_0_0.json",
+    "calibration_output/RELEASE_MANIFEST_V4_1_0.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC1.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC2.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC3.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC4.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC5.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC6.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0_RC7.json",
+    "calibration_output/RELEASE_MANIFEST_V5_0_0.json",
+    "calibration_output/RELEASE_MANIFEST_V5_1_0.json"
+  ],
+  "compiled_corpus_version": "5.1.0",
+  "compiled_entry_payloads_changed": false,
+  "canonical_entries": 69,
+  "canonical_classifications": {
+    "GOLD": 12,
+    "SILVER": 57
+  },
+  "domain_templates": 48,
+  "new_domain_templates": [
+    "symbolic_correspondence",
+    "coordination_coherence"
+  ],
+  "decompression_calibration_rows": 235,
+  "regenerated_existing_system_model_rows": [
+    216,
+    217,
+    218,
+    219,
+    220
+  ],
+  "candidate_bundle": "calibration_output/candidate_bundles/2026-12-02",
+  "new_proposed_ungraded_entries": 18,
+  "candidate_revision": "0.2.2rc1",
+  "candidate_groups": {
+    "patterns": 10,
+    "coherence": 8
+  },
+  "candidate_execution_scope": "Public fixture outputs and projections only; NOT_RUN semantic specifications are not executed compiler tests. Public derivatives do not reproduce private source cases.",
+  "router_policy": {
+    "background_max_domain_document_frequency": 11,
+    "small_inventory_rule": "min(11, max(1, int(template_count * 0.25)))",
+    "legacy_eligibility_preserved_below_templates": 44,
+    "eligibility_invariant": "At 44 or more templates, unrelated additions cannot reactivate an existing background token; below the cap, the legacy quarter-share policy applies.",
+    "ranking_invariant": false,
+    "new_domains_require_subject_anchor": true
+  },
+  "training_ready": false,
+  "gold_awarded": false,
+  "production_certified": false,
+  "review_evidence": "docs/INTEGRATION_2026-12-02_V5_1_0.md",
+  "local_validation": "docs/evidence/release-5.1.0/validation.json",
+  "ci_policy": "Merge through a pull request with the required test check; inspect exact-head distribution and compatibility results on GitHub.",
+  "publication": "Source version only; no GitHub Release or registry package publication implied.",
+  "public_source_policy": {
+    "candidate_scope": "SOURCE_MINIMIZED_PUBLIC_DERIVATIVE",
+    "private_submission_included": false,
+    "private_correspondence_included": false,
+    "personal_activity_inventory_included": false,
+    "generators_require_private_inputs": false,
+    "capture_percentage_and_date_examples": "Explicitly declared synthetic inputs",
+    "public_parent_commit": "750a6aafa6ad464641d6c534d606032f735acd8e"
+  }
+}

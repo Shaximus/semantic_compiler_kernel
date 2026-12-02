@@ -62,6 +62,8 @@ def test_calibration_corpus_category_coverage():
         "astrology",
         "domain_expansion",
         "soul_bomb_sovereignty",
+        "symbolic_correspondence",
+        "coordination_coherence",
     }
     for row in corpus:
         if row["domain"] in wired:

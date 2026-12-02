@@ -1,6 +1,6 @@
 # Domain organization and review retrieval
 
-The review catalog groups the existing **46 domain templates** into seven families,
+The review catalog groups the existing **48 domain templates** into seven families,
 indexes all **13 gate modules**, preserves template-declared cross-domain links,
 and records where consent, acquisition and related reference evaluators are relevant.
 It is a navigation and review layer. It does not change routing weights, execute
@@ -11,6 +11,12 @@ Checkout command: [`scripts/domain_catalog.py`](../scripts/domain_catalog.py).
 The index derives template references and compiled-entry membership from the live
 files and manifest; no second copy of the corpus is maintained.
 
+V5.1.0 adds `symbolic_correspondence` and `coordination_coherence` after structural,
+validator and routing review. Their 18 source candidates remain proposed and
+ungraded, outside the canonical corpus. The template components are descriptive
+models, not implementations of all the modeled checks. See the
+[integration record](INTEGRATION_2026-12-02_V5_1_0.md) for evidence and limits.
+
 ## Review families
 
 Every template belongs to exactly one review family. Cross-domain relationships
@@ -18,12 +24,12 @@ are recorded separately, so a family does not imply literal equivalence.
 
 | Family | Domains |
 |---|---|
-| `ai_and_computation` | `agentic_tool_orchestration`, `ci_build_invariants`, `computation`, `distributed_consensus`, `formal_verification`, `informational`, `kv_cache_inference`, `reflexion`, `speculative_decoding` |
+| `ai_and_computation` | `agentic_tool_orchestration`, `ci_build_invariants`, `computation`, `coordination_coherence`, `distributed_consensus`, `formal_verification`, `informational`, `kv_cache_inference`, `reflexion`, `speculative_decoding` |
 | `security_and_networks` | `android_connectivity`, `bluetooth`, `capability_isolation`, `cellular_middlebox_tethering`, `epistemic_ledger_verification`, `mobile_security`, `networking`, `quota_bypass_mechanics`, `remote_attestation`, `sovereign_local_mesh`, `trust_chain` |
 | `agency_and_cognition` | `client_server_reality`, `consciousness_cognition`, `input_semantic_adapter`, `psychology`, `reward_hijacking`, `soul_bomb_sovereignty` |
 | `governance_and_society` | `corporate`, `economic`, `finance_economics`, `government`, `law`, `military`, `organizational`, `social` |
 | `natural_and_engineered_systems` | `biology`, `construction`, `ecology`, `environmental`, `evolutionary`, `medical`, `wireless_power` |
-| `symbolic_and_game_systems` | `astrology`, `domain_expansion`, `numerology`, `poe_chaos_inoculation` |
+| `symbolic_and_game_systems` | `astrology`, `domain_expansion`, `numerology`, `poe_chaos_inoculation`, `symbolic_correspondence` |
 | `fallback` | `universal_generic` |
 
 ## Gate wiring and applicability

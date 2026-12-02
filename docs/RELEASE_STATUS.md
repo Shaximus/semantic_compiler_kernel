@@ -1,24 +1,26 @@
 # Release status and documentation maintenance
 
-**Integration checkpoint:** 2026-12-01. Source, publication and deployment are distinct.
+**Integration checkpoint:** 2026-12-02. Source, publication and deployment are distinct.
 
 | Surface | State | Authority |
 |---|---|---|
-| Source/package/kernel | 5.0.0 | [Package](../pyproject.toml), [kernel](../core/packet.py), [manifest](../calibration_output/RELEASE_MANIFEST_V5_0_0.json) |
+| Source/package/kernel | 5.1.0 | [Package](../pyproject.toml), [kernel](../core/packet.py), [manifest](../calibration_output/RELEASE_MANIFEST_V5_1_0.json) |
 | Main production remediation | PR #110 merged at d9bac31 | [Merge commit](https://github.com/Shaximus/semantic_compiler_kernel/commit/d9bac3154364f45a72964ee4f102176c0664c08b), [CI](https://github.com/Shaximus/semantic_compiler_kernel/actions/runs/46669735871) |
-| V5 integration | PR #108; live merge/check status on GitHub | [Integration PR](https://github.com/Shaximus/semantic_compiler_kernel/pull/108) |
-| Published GitHub Release at checkpoint | v3.8.0 | [Releases](https://github.com/Shaximus/semantic_compiler_kernel/releases) |
+| V5 reference integration | Historical PR #108 | [Integration PR](https://github.com/Shaximus/semantic_compiler_kernel/pull/108) |
+| V5.1 reviewed source integration | Source-minimized public candidates, two domains and router fix | [Integration evidence](INTEGRATION_2026-12-02_V5_1_0.md) |
+| Published GitHub Releases | Check the release page separately; historical December 1 checkpoint was v3.8.0 | [Releases](https://github.com/Shaximus/semantic_compiler_kernel/releases) |
 | Schema | 3.5.0 | [Schema](../schemas/logos_semantic_training_sample_v3_5_0.schema.json) |
 | Canonical corpus | 69 entries: 12 GOLD, 57 SILVER | [Manifest](../calibration_output/compiled_entries/manifest.json) |
-| Expansion | 46 YAML templates (45 domains + generic fallback) | [Directory](../expansion/templates/) |
+| Expansion | 48 YAML templates (47 domains + generic fallback); two reviewed structural additions | [Directory](../expansion/templates/) |
+| December 2 source candidates | 18 PROPOSED_UNGRADED entries; no canonical admission | [Reviewed bundle](../calibration_output/candidate_bundles/2026-12-02/README.md) |
 
 The historical V4.1.0 manifest describes 65 entries at its original checkpoint; the subsequent SC-SOV-TRADE-001 addition brought the corpus to 66 entries (11 GOLD, 55 SILVER). The December 1 consent/domain integration adds Ashborn, Yuta and RADPATH as entries 67–69, with their supplied grades preserved. The V5 source integrates those changes and all RC1–RC7 work. The seven V5 reference capabilities are packaged, while the three proposed structured entries remain ungraded and outside canonical routing and training admission. The 99 V5 reference test methods are a code inventory, not empirical validation. SC-SOV-TRADE-001 remains an unaudited reference with R-16 unmet.
 
-Historical release manifests and incoming source bytes are preserved. The current compiled manifest remains at compiler version 5.0.0 and now records the amended payload hashes plus the two added entries. Scores and schema are unchanged; see the [consent/domain integration record](INTEGRATION_2026-12-01_CONSENT_DOMAINS.md). A source version record is not a tag, published artifact or registry release.
+Historical release manifests remain unchanged. The December 2 private submission and review correspondence are excluded; the public candidate derivative is revision 0.2.2rc1 and rebuilds from public definitions and synthetic examples. The current compiled manifest advances its compiler version to 5.1.0 while retaining all 69 canonical entry payloads, hashes and grades from the base commit. Schema remains 3.5.0. The earlier payload additions are documented in the [consent/domain integration record](INTEGRATION_2026-12-01_CONSENT_DOMAINS.md). A source version record is not a tag, published artifact or registry release.
 
 ## Which version should a reader install?
 
-Use the actual release page for published artifacts. For V5 source, clone the repository, verify the desired reviewed commit and inspect installed package metadata. See PR #108 for the integration state, [production integration and readiness](PRODUCTION_READINESS.md) for deployment boundaries, and [production pass evidence](PRODUCTION_PASS_2026-12-01.md) for exact independently tested commits. Do not infer production authorization from compiler grades or a passing build.
+Use the actual release page for published artifacts. For V5.1 source, clone the repository, verify the desired reviewed commit and inspect installed package metadata. See the [V5.1 integration record](INTEGRATION_2026-12-02_V5_1_0.md), [production integration and readiness](PRODUCTION_READINESS.md) for deployment boundaries, and [earlier production pass evidence](PRODUCTION_PASS_2026-12-01.md) for historical independently tested commits. Do not infer production authorization from compiler grades or a passing build.
 
 ## About description
 

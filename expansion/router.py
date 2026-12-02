@@ -88,9 +88,16 @@ FILLER_WORDS: frozenset[str] = frozenset(
     }
 ) - PROTECTED_RELATIONAL_WORDS
 
-# A token present in more than this share of domain templates is not
-# discriminative and is ignored as standalone evidence.
-MAX_DOMAIN_DF_SHARE = 0.25
+# A token shared by more than this many domain templates is background rather
+# than standalone evidence. The ceiling of 11 preserves the eligibility boundary
+# of the original 46-domain inventory: an uncapped quarter-share rule promoted
+# "human" (DF=12) when unrelated templates grew the catalog to 48. Inventories
+# below 44 retain the stricter 5.0 quarter-share cutoff, including the minimum
+# of one, because template_dir supports reduced catalogs. At 44 domains and
+# above, unrelated additions cannot raise the ceiling; actual vocabulary spread
+# can still make a token less discriminative. The Elevator still recomputes IDF,
+# so this policy does not freeze every score or ranking when the corpus changes.
+MAX_DOMAIN_DOCUMENT_FREQUENCY = 11
 # Multi-word phrase matches are stronger evidence than loose tokens.
 PHRASE_BOOST = 1.5
 # Analogy subject clause weight vs. the analogy source clause.
@@ -286,7 +293,8 @@ class DomainRouter:
 
     def _discriminative(self, tok: str) -> bool:
         df = self._domain_df.get(tok, 0)
-        return 0 < df <= max(1, int(self._n_domains * MAX_DOMAIN_DF_SHARE))
+        cutoff = min(MAX_DOMAIN_DOCUMENT_FREQUENCY, max(1, int(self._n_domains * 0.25)))
+        return 0 < df <= cutoff
 
     def _score_clause(
         self,
@@ -334,6 +342,8 @@ class DomainRouter:
     def route(self, text: str, *, top_k: int = 3) -> RoutingResult:
         if not isinstance(text, str):
             raise TypeError(f"text must be str, got {type(text).__name__}")
+        from semantic_compiler.expansion import _domain_subject_eligible
+
         self._refresh_df()
         el = self._elevator
         scores: dict[str, float] = defaultdict(float)
@@ -392,7 +402,14 @@ class DomainRouter:
                     if kw not in phrases_hit[domain] and kw not in terms[domain]:
                         (phrases_hit[domain] if " " in kw else terms[domain]).append(kw)
 
-        ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+        # Generic template vocabulary must not select an anchor-gated domain or
+        # change a rival's margin. Apply the shared gate after all score sources,
+        # including compiled-entry lifts, and before ranking or qualification.
+        ranked = sorted(
+            ((domain, score) for domain, score in scores.items()
+             if _domain_subject_eligible(domain, text)),
+            key=lambda kv: (-kv[1], kv[0]),
+        )
         if not ranked:
             from semantic_compiler.expansion.deliberation import annotate_routing_result
             return annotate_routing_result(

@@ -1,0 +1,200 @@
+{
+  "note": "Traceability from public candidate definitions to template components and illustrative fixtures. A link does not implement the whole component or execute its semantic acceptance criteria. DESCRIPTIVE_ONLY means no numerical fixture is claimed.",
+  "status_values": {
+    "COMPONENT": "the pattern has at least one template component",
+    "NOT_IN_DOMAIN": "deliberately left out of the template, with the reason"
+  },
+  "symbolic_correspondence": {
+    "bundle": "patterns",
+    "patterns": {
+      "P01": {
+        "status": "COMPONENT",
+        "components": [
+          "chart_statement_register",
+          "role_catalogue_aligner"
+        ]
+      },
+      "P02": {
+        "status": "NOT_IN_DOMAIN",
+        "components": [],
+        "reason": "P02 is a procedure (accept, act, assess, continue, with permission), not a rule about typing a record. It stays a standalone candidate entry; its fixture is decision_table."
+      },
+      "P03": {
+        "status": "COMPONENT",
+        "components": [
+          "typed_relation_graph"
+        ]
+      },
+      "P04": {
+        "status": "COMPONENT",
+        "components": [
+          "typed_tally_register",
+          "method_independence_checker"
+        ]
+      },
+      "P05": {
+        "status": "COMPONENT",
+        "components": [
+          "report_boundary_separator"
+        ]
+      },
+      "P06": {
+        "status": "COMPONENT",
+        "components": [
+          "memory_policy_separator"
+        ]
+      },
+      "P07": {
+        "status": "COMPONENT",
+        "components": [
+          "value_provenance_labeler"
+        ]
+      },
+      "P08": {
+        "status": "COMPONENT",
+        "components": [
+          "capture_deduplicator",
+          "label_container_binder"
+        ]
+      },
+      "P09": {
+        "status": "COMPONENT",
+        "components": [
+          "responsibility_judgment_separator"
+        ]
+      },
+      "P10": {
+        "status": "COMPONENT",
+        "components": [
+          "invitation_scope_separator"
+        ]
+      }
+    },
+    "component_fixtures": {
+      "chart_statement_register": "DESCRIPTIVE_ONLY",
+      "role_catalogue_aligner": [
+        "archangel_catalogues"
+      ],
+      "typed_relation_graph": [
+        "pentagram_relations",
+        "zodiac_wheel"
+      ],
+      "typed_tally_register": [
+        "typed_counts",
+        "balance_puzzle"
+      ],
+      "method_independence_checker": [
+        "life_path_methods"
+      ],
+      "value_provenance_labeler": [
+        "synthetic_percentage_chart",
+        "birth_number_groups",
+        "pythagorean_letter_map"
+      ],
+      "capture_deduplicator": [
+        "synthetic_capture_inventory",
+        "duplicate_coverage"
+      ],
+      "label_container_binder": [
+        "synthetic_capture_inventory"
+      ],
+      "report_boundary_separator": "DESCRIPTIVE_ONLY",
+      "memory_policy_separator": "DESCRIPTIVE_ONLY",
+      "responsibility_judgment_separator": "DESCRIPTIVE_ONLY",
+      "invitation_scope_separator": "DESCRIPTIVE_ONLY"
+    },
+    "fixtures_not_used_by_the_template": {
+      "decision_table": "belongs to P02, which is not in this domain"
+    },
+    "open_question_for_review": "P05, P06, P09 and P10 are rules about keeping kinds of statement apart (feeling and accusation; history and policy; six judgments; display and grant). They are housed here as four separator components with no fixture. Whether they belong in a domain about symbolic charts, in the existing consent family, or in a domain of their own is a judgment this template does not settle."
+  },
+  "coordination_coherence": {
+    "bundle": "coherence",
+    "patterns": {
+      "ICI-C01": {
+        "status": "COMPONENT",
+        "components": [
+          "independent_first_pass",
+          "agreement_meter",
+          "task_performance_probe",
+          "structured_challenge"
+        ]
+      },
+      "ICI-C02": {
+        "status": "COMPONENT",
+        "components": [
+          "dependence_estimator"
+        ]
+      },
+      "ICI-C03": {
+        "status": "COMPONENT",
+        "components": [
+          "task_performance_probe"
+        ]
+      },
+      "ICI-C04": {
+        "status": "COMPONENT",
+        "components": [
+          "feedback_age_clock"
+        ]
+      },
+      "ICI-C05": {
+        "status": "COMPONENT",
+        "components": [
+          "typed_cost_register"
+        ]
+      },
+      "ICI-C06": {
+        "status": "COMPONENT",
+        "components": [
+          "intervention_trial"
+        ]
+      },
+      "ICI-C07": {
+        "status": "COMPONENT",
+        "components": [
+          "optimum_derivation_check"
+        ]
+      },
+      "ICI-C08": {
+        "status": "COMPONENT",
+        "components": [
+          "summary_decomposer",
+          "authorization_separator"
+        ]
+      }
+    },
+    "component_fixtures": {
+      "independent_first_pass": "DESCRIPTIVE_ONLY",
+      "agreement_meter": [
+        "antiphase"
+      ],
+      "dependence_estimator": [
+        "correlation"
+      ],
+      "task_performance_probe": [
+        "tautology"
+      ],
+      "feedback_age_clock": [
+        "delay_stability"
+      ],
+      "typed_cost_register": [
+        "landauer"
+      ],
+      "intervention_trial": [
+        "noise_controls",
+        "schedules"
+      ],
+      "optimum_derivation_check": [
+        "objective"
+      ],
+      "summary_decomposer": [
+        "compression",
+        "laplacian_scaling"
+      ],
+      "structured_challenge": "DESCRIPTIVE_ONLY",
+      "authorization_separator": "DESCRIPTIVE_ONLY"
+    },
+    "fixtures_not_used_by_the_template": {}
+  }
+}
