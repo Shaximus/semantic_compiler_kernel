@@ -1,20 +1,20 @@
 # Decompression Calibration Report V2.2
 
-- Total samples: 225
+- Total samples: 235
 - Categories: 8 (minimum 10 each)
-- Domains covered: 45
+- Domains covered: 47
 - Samples with detected pathologies: 0
 
 ## Samples per category
 
-- adversarial: 37
-- architecture_improvement: 39
+- adversarial: 39
+- architecture_improvement: 41
 - boundary_case: 10
 - cross_domain_analogy: 12
-- fragmentary: 39
-- pathology_positive: 39
+- fragmentary: 41
+- pathology_positive: 41
 - privacy_restricted: 10
-- strong_whole_system: 39
+- strong_whole_system: 41
 
 ## Samples per domain
 
@@ -30,6 +30,7 @@
 - computation: 5
 - consciousness_cognition: 5
 - construction: 5
+- coordination_coherence: 5
 - corporate: 5
 - distributed_consensus: 5
 - domain_expansion: 5
@@ -61,5 +62,6 @@
 - soul_bomb_sovereignty: 5
 - sovereign_local_mesh: 5
 - speculative_decoding: 5
+- symbolic_correspondence: 5
 - trust_chain: 5
 - wireless_power: 5

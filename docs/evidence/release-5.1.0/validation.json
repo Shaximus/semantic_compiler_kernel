@@ -1,0 +1,151 @@
+{
+  "release": "5.1.0",
+  "candidate_revision": "0.2.2rc1",
+  "date": "2026-12-02",
+  "base_commit": "750a6aafa6ad464641d6c534d606032f735acd8e",
+  "scope": "Fresh local execution of the source-minimized public derivative before publication; exact PR-head CI is separate.",
+  "baseline_pytest": {
+    "passed": 1499,
+    "xfailed": 6,
+    "subtests_passed": 2232,
+    "seconds": 33.88,
+    "scope": "Previously measured unchanged public base."
+  },
+  "release_pytest": {
+    "command": "python -m pytest tests -q -p no:cacheprovider",
+    "passed": 1552,
+    "xfailed": 6,
+    "warnings": 1,
+    "warning_scope": "Local third-party AnyIO pytest plugin deprecation; no repository test failed.",
+    "subtests_passed": 2313,
+    "seconds": 69.96
+  },
+  "release_unittest": {
+    "command": "python -m unittest discover",
+    "tests": 1070,
+    "expected_failures": 6,
+    "seconds": 62.604,
+    "result": "OK"
+  },
+  "candidate_verification": {
+    "command": "python scripts/verify_candidate_bundles.py",
+    "result": "PASS",
+    "patterns": {
+      "entries": 10,
+      "claims": 57,
+      "dv_records": 22,
+      "public_cases": 26,
+      "validator_checks": 793,
+      "recomputed_record_results": 12,
+      "recomputed_case_results": 12,
+      "fixture_test_methods": 14,
+      "validator_test_methods": 4,
+      "mutations_refused": 37,
+      "mutations_total": 37
+    },
+    "coherence": {
+      "entries": 8,
+      "claims": 35,
+      "dv_records": 24,
+      "public_cases": 23,
+      "validator_checks": 784,
+      "recomputed_record_results": 15,
+      "recomputed_case_results": 15,
+      "fixture_test_methods": 10,
+      "validator_test_methods": 2,
+      "mutations_refused": 25,
+      "mutations_total": 25
+    },
+    "traceability_checks": 117,
+    "semantic_acceptance_cases_executed": 0,
+    "scope": "Numerical results, strict structure, complete generated content and public provenance. Private source cases are excluded and not claimed as reproduced."
+  },
+  "public_rebuild": {
+    "test": "tests/test_reviewed_candidate_bundles.py",
+    "result": "PASS",
+    "identical_generated_files": 22,
+    "inputs": "Only public build/common code plus three already-public schema/manifest reference files. No generated output or private source is supplied to the isolated rebuild."
+  },
+  "public_bundle_integrity": {
+    "manifest": "calibration_output/candidate_bundles/2026-12-02/SHA256SUMS.txt",
+    "manifest_sha256": "a1cb1af9ef05788bacaeec506352b623090d5ae9641f8cff8e2da7a8d8d177b4",
+    "files_checksummed": 43,
+    "files_including_manifest": 44
+  },
+  "canonical_preservation": {
+    "entry_records_identical": 69,
+    "jsonl_payloads_identical": 69,
+    "schema_files_changed": false,
+    "manifest_metadata_changed": [
+      "compiler_version",
+      "updated_at"
+    ]
+  },
+  "distribution": {
+    "checks_passed": 7,
+    "checks_total": 7,
+    "offline": false,
+    "installed_version": "5.1.0",
+    "modules_imported": 132,
+    "canonical_entries_verified": 69,
+    "domain_slots": 48,
+    "invariant_class_slots": 14,
+    "probe_decisions_identical": 5,
+    "wheel_files": 267,
+    "evidence": "distribution.json"
+  },
+  "routing_broad": {
+    "inputs_deduplicated_within_group": 4444,
+    "ordered_changes": 0,
+    "statistical_changes": 148,
+    "elevator_changes": 71,
+    "moves_into_new_domains": 0,
+    "evidence": "routing_all_surfaces.json"
+  },
+  "routing_maintained": {
+    "baseline_unique": 467,
+    "release_unique": 477,
+    "new_prompts": 10,
+    "removed_prompts": 0,
+    "changed_existing_prompts": 3,
+    "evidence": "routing_maintained_comparison.json",
+    "baseline_fingerprint": "43a211a665a86604a607a74c66f88c816db89d2d17427f2252b2016770982438",
+    "release_fingerprint": "860be452d28544a914b5fb35eec338fa87361f74e51ccea54f6b7dec79ac0a09"
+  },
+  "small_inventory": {
+    "sizes": [
+      12,
+      20,
+      30,
+      40
+    ],
+    "current_eligibility_matches_legacy": true,
+    "maintained_prompts_per_size": 477,
+    "current_changed_routes_per_size": 0,
+    "out_of_domain_prompts_per_size": 31,
+    "out_of_domain_non_abstaining_per_size": 0,
+    "scope": "Policy parity on the same 5.1.0 indexes, not full-release parity with 5.0.0.",
+    "evidence": "small_inventory.json"
+  },
+  "inventory_growth": {
+    "sizes": [
+      48,
+      50,
+      64,
+      96,
+      148
+    ],
+    "background_term_remained_ineligible": true,
+    "all_rankings_frozen": false
+  },
+  "publication_scope_review": "public_source_review.json",
+  "ci": "Require exact-head test, distribution and Python 3.10/3.11/3.13 compatibility results before merge.",
+  "not_claimed": [
+    "reproduction_of_private_source_cases",
+    "semantic_execution_of_NOT_RUN_cases",
+    "empirical_agent_validation",
+    "new_canonical_grades",
+    "production_certification",
+    "GitHub_or_registry_release_publication"
+  ]
+}

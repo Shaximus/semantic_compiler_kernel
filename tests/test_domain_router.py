@@ -1,7 +1,7 @@
 """Discriminative router: filler suppression, abstention, ambiguity, anchors.
 
 Fixtures live in tests/fixtures/routing_eval/. Labeled in-domain data is the
-225-sample decompression calibration corpus (5 inputs x 45 domains).
+235-sample decompression calibration corpus (5 inputs x 47 domains).
 """
 
 from __future__ import annotations

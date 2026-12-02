@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "semantic-compiler-kernel"
-version = "5.0.0"
+version = "5.1.0"
 description = "Reflexion Semantic Compiler: evidence-conditioned semantic compilation, cross-domain invariants, schema-validated training data and governance reference checks"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -31,7 +31,7 @@ Discussions = "https://github.com/Shaximus/semantic_compiler_kernel/discussions"
 Funding = "https://buymeacoffee.com/kingsleywmk"
 
 [project.optional-dependencies]
-test = ["pytest>=7.0"]
+test = ["pytest>=7.0", "numpy>=1.24"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

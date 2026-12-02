@@ -251,6 +251,24 @@ _DOMAIN_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
         "stellium", "saturn return", "planetary dignity", "midheaven",
         "synastry", "ephemeris", "retrograde planet",
     )),
+    # Reviewed structural domains (5.1.0, 2026-12-02). The Domain Elevator indexes every token
+    # of every keyword, so phrases are chosen for tokens that are rare in ordinary prose.
+    # Deliberately absent, with the reason: "source lineage" (both candidate domains use it);
+    # "role catalogue", "evidence-label", "typed count", "label binding", "value provenance",
+    # "effective independent count", "evidence age", "feedback age", "independent first pass"
+    # (their tokens "role", "evidence", "count", "label", "provenance", "age", "pass" are common
+    # across this repository's own documentation and pulled unrelated paragraphs in measurement).
+    ("symbolic_correspondence", (
+        "symbolic correspondence", "correspondence chart", "typed cardinality",
+        "typed relation", "typed tally", "felt signal",
+        "duplicate capture", "capture deduplication",
+    )),
+    ("coordination_coherence", (
+        "coordination coherence", "over-synchronization", "oversynchronization", "rank collapse",
+        "correlated agents", "correlated errors", "error correlation", "phase synchrony",
+        "kuramoto", "stale feedback", "copied agreement", "antiphase",
+        "retained differentiation", "aperiodicity",
+    )),
     ("domain_expansion", (
         "domain expansion", "innate domain", "domain clash", "guaranteed hit",
         "sure-hit", "sure hit", "malevolent shrine", "unlimited void",
@@ -376,6 +394,33 @@ def _keyword_pattern(keywords: tuple[str, ...]) -> re.Pattern[str]:
 
 
 _DOMAIN_PATTERNS = tuple((domain, _keyword_pattern(words)) for domain, words in _DOMAIN_KEYWORDS)
+
+# These two structural templates necessarily discuss broad concepts such as
+# answers, summaries, provenance and permission. Those words alone captured
+# unrelated status reports and security documentation during the 5.1.0 review.
+# Require a curated subject phrase (or the domain name) before their prose can
+# compete in either statistical routing or Elevator delivery. Existing domains
+# retain their current policy. Paraphrases without an anchor may be missed;
+# adding a precise keyword is an explicit, reviewable recall change.
+_SUBJECT_ANCHOR_DOMAINS = frozenset({"symbolic_correspondence", "coordination_coherence"})
+_DOMAIN_SUBJECT_ANCHOR_PATTERNS = {
+    domain: _keyword_pattern(tuple(dict.fromkeys(
+        re.sub(r"[\s_-]+", " ", word)
+        for word in (domain, *dict(_DOMAIN_KEYWORDS).get(domain, ()))
+    )))
+    for domain in _SUBJECT_ANCHOR_DOMAINS
+}
+
+
+def _domain_subject_eligible(domain: str, text: str) -> bool:
+    """Shared subject gate for the two broad structural domains, not a score.
+
+    Domain slugs, ordinary spaces and hyphenated subject phrases are equivalent.
+    Whole-word boundaries and the keyword router's plural handling are retained.
+    """
+    pattern = _DOMAIN_SUBJECT_ANCHOR_PATTERNS.get(domain)
+    return pattern is None or pattern.search(re.sub(r"[\s_-]+", " ", text)) is not None
+
 
 # Unambiguous SC-SB-001 / SC-LU-SAO-* phrases take precedence when a prompt also
 # mentions broader reward_hijacking ("reward signal", "reward model") or

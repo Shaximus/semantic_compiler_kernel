@@ -20,6 +20,30 @@ APPROVED = {"privacy_sensitivity": "PUBLIC", "external_training_use": "approved"
 
 
 class AssessmentExportTests(unittest.TestCase):
+    def test_rejected_orbit_claim_is_not_admitted_as_a_repair_sample(self):
+        # This maintained-corpus prompt gained a target and positive repair
+        # utility during the 5.1.0 routing review. Target selection and utility
+        # tier may change; neither may turn its rejected claim into admission.
+        text = "Magnetism explains the Moon's orbit because opposites attract."
+        for context in (None, APPROVED):
+            with self.subTest(context=context):
+                packet = compile_semantic_packet(text, context=context)
+                self.assertEqual(packet.decision.name, "REJECT")
+                self.assertEqual(packet.semantic_error_class, "PHYSICAL_CATEGORY_ERROR")
+                for row in (packet.dataset_row, build_dataset_row(packet)):
+                    self.assertEqual(row["status"], "REJECTED")
+                    self.assertEqual(row["quality"]["semantic_quality_tier"], "REJECTED")
+                    self.assertFalse(row["quality"]["training_ready"])
+                    self.assertTrue(all(
+                        mapping["training_ready"] is False
+                        for mapping in row["isomorphism_analysis"]["mappings"]
+                    ))
+                    metadata = row["training_payloads"]["sft"]["metadata"]
+                    self.assertFalse(metadata["qwen_sft_ready"])
+                    self.assertEqual(metadata["review_status"], "draft")
+                self.assertFalse(packet.qwen_sft_output["metadata"]["qwen_sft_ready"])
+                self.assertEqual(packet.qwen_sft_output["metadata"]["review_status"], "draft")
+
     def test_clean_public_approved_sample_can_be_ready_without_mutation(self):
         packet = compile_semantic_packet(POSITIVE, context=APPROVED)
         self.assertTrue(packet.dataset_row["audit"]["schema_valid"])

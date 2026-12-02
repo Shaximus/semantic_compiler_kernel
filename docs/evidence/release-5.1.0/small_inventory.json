@@ -1,0 +1,113 @@
+{
+  "baseline_commit": "750a6aafa6ad464641d6c534d606032f735acd8e",
+  "release": "5.1.0",
+  "scope": "Real reduced template inventories; old, fixed-11 and current eligibility policies compared on the same 5.1.0 indexes. Other routing policies, including subject anchors, are held constant. This is not a comparison of complete 5.0.0 and 5.1.0 routers.",
+  "selection": "First N-1 shipped template names in sorted order, plus universal_generic; DomainElevator(template_dir=..., auto_refresh=False) with the normal compiled-entry corpus.",
+  "policy": "min(11, max(1, int(domain_count * 0.25)))",
+  "public_test": "tests/test_router_inventory_growth.py",
+  "rows": [
+    {
+      "templates": 12,
+      "legacy_cutoff": 3,
+      "current_cutoff": 3,
+      "eligible_tokens": {
+        "current": 2837,
+        "legacy": 2837,
+        "fixed_11": 3014
+      },
+      "eligibility_matches_legacy": true,
+      "maintained_prompts": 477,
+      "current_route_changes_vs_legacy": 0,
+      "fixed_11_route_changes_vs_legacy": 53,
+      "fixed_11_newly_routed_vs_legacy": 40,
+      "out_of_domain_prompts": 31,
+      "out_of_domain_not_abstaining": {
+        "current": 0,
+        "legacy": 0,
+        "fixed_11": 0
+      },
+      "elevator_non_generic_out_of_domain": 0
+    },
+    {
+      "templates": 20,
+      "legacy_cutoff": 5,
+      "current_cutoff": 5,
+      "eligible_tokens": {
+        "current": 3843,
+        "legacy": 3843,
+        "fixed_11": 3944
+      },
+      "eligibility_matches_legacy": true,
+      "maintained_prompts": 477,
+      "current_route_changes_vs_legacy": 0,
+      "fixed_11_route_changes_vs_legacy": 37,
+      "fixed_11_newly_routed_vs_legacy": 19,
+      "out_of_domain_prompts": 31,
+      "out_of_domain_not_abstaining": {
+        "current": 0,
+        "legacy": 0,
+        "fixed_11": 0
+      },
+      "elevator_non_generic_out_of_domain": 0
+    },
+    {
+      "templates": 30,
+      "legacy_cutoff": 7,
+      "current_cutoff": 7,
+      "eligible_tokens": {
+        "current": 4707,
+        "legacy": 4707,
+        "fixed_11": 4768
+      },
+      "eligibility_matches_legacy": true,
+      "maintained_prompts": 477,
+      "current_route_changes_vs_legacy": 0,
+      "fixed_11_route_changes_vs_legacy": 24,
+      "fixed_11_newly_routed_vs_legacy": 14,
+      "out_of_domain_prompts": 31,
+      "out_of_domain_not_abstaining": {
+        "current": 0,
+        "legacy": 0,
+        "fixed_11": 0
+      },
+      "elevator_non_generic_out_of_domain": 0
+    },
+    {
+      "templates": 40,
+      "legacy_cutoff": 10,
+      "current_cutoff": 10,
+      "eligible_tokens": {
+        "current": 5833,
+        "legacy": 5833,
+        "fixed_11": 5853
+      },
+      "eligibility_matches_legacy": true,
+      "maintained_prompts": 477,
+      "current_route_changes_vs_legacy": 0,
+      "fixed_11_route_changes_vs_legacy": 4,
+      "fixed_11_newly_routed_vs_legacy": 2,
+      "out_of_domain_prompts": 31,
+      "out_of_domain_not_abstaining": {
+        "current": 0,
+        "legacy": 0,
+        "fixed_11": 0
+      },
+      "elevator_non_generic_out_of_domain": 0
+    }
+  ],
+  "full_inventory": {
+    "templates": 48,
+    "effective_cutoff": 11,
+    "eligible_tokens": 6870
+  },
+  "source_sha256": {
+    "expansion/router.py": "537cd047332f79b19aca8f5b3915d232f749aa12fe5d9882efa1c598893ebef9",
+    "tests/test_router_inventory_growth.py": "9c5b92a326b56aa12952a8219fc05d5ff576b820c72c2c05d82550f8c76bed91"
+  },
+  "limitations": [
+    "The reduced inventories are deterministic subsets of shipped templates; other subsets can have different routes.",
+    "Parity is with the legacy document-frequency eligibility rule on each unchanged index, not with every behavior of the complete 5.0.0 release.",
+    "The quarter-share cutoff remains inventory-sensitive below 44 domains. Above that boundary the ceiling stays 11; IDF weighting can still change scores and rankings.",
+    "The subject-anchor precision policy is unchanged; this experiment does not establish broader subject recall."
+  ]
+}

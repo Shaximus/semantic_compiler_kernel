@@ -1,8 +1,8 @@
 {
   "manifest_version": "1.0.0",
   "framework": "Systemic Isomorphic Invariants",
-  "compiler_version": "5.0.0",
-  "updated_at": "2026-12-01",
+  "compiler_version": "5.1.0",
+  "updated_at": "2026-12-02",
   "entries": [
     {
       "entry_id": "SC-DIVINE-RLHF-001",

@@ -1,0 +1,200 @@
+# Structural template reviewed for the 5.1.0 integration on 2026-12-02.
+# The ten source entries remain PROPOSED_UNGRADED. Components describe a representation;
+# they do not implement every modeled check or establish the truth of a symbolic system.
+# Technical basis: P01-P10; public candidate derivative revision 0.2.2rc1.
+# Current bounded definitions and fixture scope are in the public candidate bundle.
+# Covers P01 and P03-P10. P02 (the accept / act / assess / continue procedure) is a workflow,
+# not a typing rule, and is deliberately left out; it stays a standalone candidate entry.
+# This header is a YAML comment on purpose: template text is indexed for routing, and status
+# words such as "candidate" or "review" are not vocabulary of the subject.
+domain: symbolic_correspondence
+version: 1.0
+description: >
+  Handling of symbolic charts, cards and catalogues: what a chart states is kept apart
+  from any mapping proposed about it, relations keep their kind, tallies keep what they
+  tally, missing provenance stays unknown, and a feeling or a tap is not promoted into
+  an assertion about another person or into agreement.
+
+components:
+  - name: chart_statement_register
+    function: keeps each chart or card statement with its origin and locator, apart from any mapping proposed about it
+    criticality: high
+    medical_map: diagnosis
+
+  - name: role_catalogue_aligner
+    function: aligns two catalogues of named figures and their functions and returns match, partial match, different holder or unmatched
+    criticality: high
+    medical_map: homeostasis
+
+  - name: typed_relation_graph
+    function: stores each edge with its relation kind (creates, controls, shares a category, mirrors) and reports form, instance and member agreement separately
+    criticality: high
+    medical_map: homeostasis
+
+  - name: typed_tally_register
+    function: keeps every tally with the kind of thing tallied and separates values a constraint fixes from values it leaves open
+    criticality: medium
+    medical_map: diagnosis
+
+  - name: method_independence_checker
+    function: tests whether several calculation methods are one computation written several ways before their agreement is treated as corroboration
+    criticality: high
+    medical_map: immune_system
+
+  - name: value_provenance_labeler
+    function: labels a displayed number as measured, derived, assigned, copied or unknown, with a separate validation state
+    criticality: high
+    medical_map: immune_system
+
+  - name: capture_deduplicator
+    function: merges repeated or split screenshots of one card and keeps the kind and reason of every join
+    criticality: medium
+    medical_map: quarantine
+
+  - name: label_container_binder
+    function: binds a caption or badge to the card that contains it and marks a binding across a frame edge as inferred
+    criticality: medium
+    medical_map: immune_system
+
+  - name: report_boundary_separator
+    function: keeps a felt signal, a choice about one's own participation, an assertion about another person and a statement of certainty in separate fields
+    criticality: high
+    medical_map: immune_system
+
+  - name: memory_policy_separator
+    function: keeps what happened, present condition, interpretation and policy in separate fields
+    criticality: medium
+    medical_map: treatment
+
+  - name: responsibility_judgment_separator
+    function: keeps causal contribution, culpability, duty to repair, forgiveness, trust and renewed access as separate judgments
+    criticality: medium
+    medical_map: physiotherapy
+
+  - name: invitation_scope_separator
+    function: keeps display, request, offered terms and an actual scoped grant as separate events with a way to withdraw
+    criticality: high
+    medical_map: vaccination
+
+relationships:
+  - from: capture_deduplicator
+    to: chart_statement_register
+    type: feeds
+  - from: label_container_binder
+    to: capture_deduplicator
+    type: annotates
+  - from: chart_statement_register
+    to: role_catalogue_aligner
+    type: feeds
+  - from: chart_statement_register
+    to: typed_relation_graph
+    type: feeds
+  - from: chart_statement_register
+    to: typed_tally_register
+    type: feeds
+  - from: method_independence_checker
+    to: typed_tally_register
+    type: constrains
+  - from: value_provenance_labeler
+    to: chart_statement_register
+    type: guards
+  - from: report_boundary_separator
+    to: chart_statement_register
+    type: guards
+  - from: invitation_scope_separator
+    to: report_boundary_separator
+    type: constrains
+  - from: memory_policy_separator
+    to: responsibility_judgment_separator
+    type: informs
+
+invariants:
+  - "A role shared across vocabularies is a proposal carrying its chart, symbol, assigned function and residue."
+  - "Sharing a category, mirroring a position, creating and controlling are different relations; a match in form is reported apart from a match in members."
+  - "A tally names what it tallies; equal tallies establish no relation between two collections."
+  - "Calculation methods that are provably one computation do not provide independent corroboration of one another."
+  - "Missing provenance stays unknown and unverified; an absent visible label does not establish that the underlying property is absent."
+  - "A merged tally is conditional on its joins, and every join keeps its kind and reason."
+  - "A feeling or a declined invitation needs no proof of another person's intent, and does not establish that intent."
+  - "What happened is kept while policy may change; forgiveness is a state, and renewed access is a separate permission."
+  - "Display, request, offered terms and a scoped grant are distinct events; permission depends on the shown scope and recorded affirmative choice, not a tap without that context."
+  - >
+    CONSCIOUSNESS_COGNITION_LINK: The set of functions a symbolic
+    tradition distinguishes is the substrate; one chart's naming of
+    them is cognition (terminal output). Several charts can name one
+    function set without being the same chart.
+    Cross-ref: consciousness_cognition.yaml [DERIVED]
+  - >
+    CLIENT_SERVER_LINK: The published chart = server (L1); capture
+    and transcription = rendering engine (L2); the normalized register
+    with locators, joins and stated unknowns = client cache (L3); the
+    reading offered to a person = avatar (L4). The cache must not
+    assert more than the server showed.
+    Cross-ref: client_server_reality.yaml [DERIVED]
+
+failure_modes:
+  - name: cross_chart_composition
+    medical_map: pathogen
+    description: statements from different charts that reuse a symbol are composed into a causal assertion neither chart makes
+    indicators:
+      - symbol_reused_across_charts
+      - locator_dropped_in_normalization
+
+  - name: equal_tally_equivalence
+    medical_map: cancer
+    description: collections with the same number of members are treated as one structure, and the pattern grows with every further coincidence
+    indicators:
+      - equivalence_without_relation_preserving_map
+      - tally_without_kind
+
+  - name: form_member_conflation
+    medical_map: acute
+    description: two schemes with the same shape are reported as agreeing, or a mirrored pair is read as a shared-category pair
+    indicators:
+      - single_verdict_for_form_and_members
+      - class_sizes_never_compared
+
+  - name: provenance_fabrication
+    medical_map: autoimmune
+    description: absence of a method is converted into a definite origin, or absence of a label into a negative finding
+    indicators:
+      - unknown_replaced_without_new_observation
+      - no_visible_label_read_as_absent
+
+  - name: duplicate_capture_corroboration
+    medical_map: metastasis
+    description: repeated screenshots, equivalent methods or one chart arriving twice are tallied as independent corroboration
+    indicators:
+      - tally_rises_on_recapture
+      - join_reason_missing
+
+  - name: certainty_as_proof
+    medical_map: inflammation
+    description: a reporter's certainty or a confident badge raises the standing of an assertion about another person
+    indicators:
+      - standing_changes_with_wording_only
+      - boundary_read_as_accusation
+
+  - name: invitation_scope_creep
+    medical_map: chronic
+    description: display or a single tap is read as agreement to adjacent uses, or forgiveness is read as renewed access
+    indicators:
+      - grant_without_terms_shown
+      - access_renewed_without_separate_permission
+
+architecture_patterns:
+  - name: statement_then_mapping
+    medical_map: diagnosis
+    description: the chart statement with its locator first, then the mapping with its residue
+
+  - name: form_instance_member_comparison
+    medical_map: homeostasis
+    description: any comparison of two symbolic schemes returns form, instance and member results separately and may return partial or unresolved
+
+  - name: observation_interpretation_unresolved
+    medical_map: quarantine
+    description: what was seen, what a reader interprets and what the material leaves open are separate fields
+
+  - name: conditional_normalization
+    medical_map: treatment
+    description: proposed identities, joins and inferred bindings are stored with reasons, so every derived tally states what it is conditional on

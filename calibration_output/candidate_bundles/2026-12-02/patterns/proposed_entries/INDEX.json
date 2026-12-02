@@ -1,0 +1,112 @@
+{
+  "generated": "2026-12-02T00:00:00Z",
+  "revision": "0.2.2rc1",
+  "status": "PROPOSED_UNGRADED",
+  "publication_scope": "SOURCE_MINIMIZED_PUBLIC_DERIVATIVE",
+  "fixtures": [
+    "archangel_catalogues",
+    "balance_puzzle",
+    "birth_number_groups",
+    "decision_table",
+    "duplicate_coverage",
+    "life_path_methods",
+    "pentagram_relations",
+    "pythagorean_letter_map",
+    "synthetic_capture_inventory",
+    "synthetic_percentage_chart",
+    "typed_counts",
+    "zodiac_wheel"
+  ],
+  "entries": [
+    {
+      "entry_id": "PC-20261202-P01",
+      "entry_revision": "0.2.2rc1",
+      "claims": 5,
+      "records": 2,
+      "records_computed": 1,
+      "review_cases": 2,
+      "review_cases_computed": 1
+    },
+    {
+      "entry_id": "PC-20261202-P02",
+      "entry_revision": "0.2.2rc1",
+      "claims": 6,
+      "records": 2,
+      "records_computed": 1,
+      "review_cases": 2,
+      "review_cases_computed": 1
+    },
+    {
+      "entry_id": "PC-20261202-P03",
+      "entry_revision": "0.2.2rc1",
+      "claims": 6,
+      "records": 3,
+      "records_computed": 2,
+      "review_cases": 3,
+      "review_cases_computed": 2
+    },
+    {
+      "entry_id": "PC-20261202-P04",
+      "entry_revision": "0.2.2rc1",
+      "claims": 10,
+      "records": 6,
+      "records_computed": 5,
+      "review_cases": 6,
+      "review_cases_computed": 5
+    },
+    {
+      "entry_id": "PC-20261202-P05",
+      "entry_revision": "0.2.2rc1",
+      "claims": 4,
+      "records": 1,
+      "records_computed": 0,
+      "review_cases": 2,
+      "review_cases_computed": 0
+    },
+    {
+      "entry_id": "PC-20261202-P06",
+      "entry_revision": "0.2.2rc1",
+      "claims": 4,
+      "records": 1,
+      "records_computed": 0,
+      "review_cases": 2,
+      "review_cases_computed": 0
+    },
+    {
+      "entry_id": "PC-20261202-P07",
+      "entry_revision": "0.2.2rc1",
+      "claims": 6,
+      "records": 2,
+      "records_computed": 1,
+      "review_cases": 2,
+      "review_cases_computed": 1
+    },
+    {
+      "entry_id": "PC-20261202-P08",
+      "entry_revision": "0.2.2rc1",
+      "claims": 7,
+      "records": 3,
+      "records_computed": 2,
+      "review_cases": 3,
+      "review_cases_computed": 2
+    },
+    {
+      "entry_id": "PC-20261202-P09",
+      "entry_revision": "0.2.2rc1",
+      "claims": 4,
+      "records": 1,
+      "records_computed": 0,
+      "review_cases": 2,
+      "review_cases_computed": 0
+    },
+    {
+      "entry_id": "PC-20261202-P10",
+      "entry_revision": "0.2.2rc1",
+      "claims": 5,
+      "records": 1,
+      "records_computed": 0,
+      "review_cases": 2,
+      "review_cases_computed": 0
+    }
+  ]
+}

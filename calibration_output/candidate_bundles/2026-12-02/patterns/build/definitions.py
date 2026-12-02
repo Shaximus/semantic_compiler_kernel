@@ -1,0 +1,170 @@
+"""New public candidate specifications; no private source-record dependency.
+
+Each unexecuted case is an independently authored specification for this public
+derivative. These definitions do not reproduce or reconcile an earlier private
+scenario set. Symbolic tables are declared inputs, not causal evidence.
+"""
+
+REVISION = "0.2.2rc1"
+
+
+def numeric(name, claim, counterexample, keys=None):
+    return {"fixture": name, "claim": claim, "counterexample": counterexample, "keys": keys}
+
+
+def scenario(name, stimulus, expected):
+    return {"name": name, "input": stimulus, "expected": expected}
+
+
+def candidate(label, title, summary, invariants, limits, numerical=(), scenarios=(), refs=("SC-TIG-001",)):
+    return {"entry_id": f"PC-20261202-{label}", "label": label, "title": title, "summary": summary,
+            "domain": "symbolic_correspondence", "tags": ["public-candidate", "typed-relations", label.lower()],
+            "cross_references": list(refs), "revision": REVISION,
+            "source_definition": "patterns/build/definitions.py", "invariants": list(invariants),
+            "limits": list(limits), "numerical": list(numerical), "scenarios": list(scenarios)}
+
+
+DEFINITIONS = [
+    candidate("P01", "Source-local symbolic roles",
+        "Symbolic correspondence aligns declared roles while preserving the catalogue that assigns each role.",
+        ["A symbol is qualified by its catalogue and relation type.",
+         "A shared function does not imply a shared holder, origin or causal mechanism.",
+         "Proposed labels remain conditional; incomplete labels are not silently completed."],
+        ["Matching uses a declared function vocabulary.",
+         "Generic symbolic descriptions are not evidence of supernatural or physical effects."],
+        [numeric("archangel_catalogues", "Compute name overlap and function-holder sets under complete and proposed labels.",
+                 "A proposed label is treated as an established identity.")],
+        [scenario("Local role labels", "Two independent catalogues assign the same role name to different members.",
+                  "Retain both assignments with their catalogue keys; any alignment reports the differing holders.")],
+        ("SC-AEP-001", "SC-TIG-001")),
+
+    candidate("P02", "Bounded decision labels",
+        "A typed decision table separates acceptance, assessment, seeking an alternative and justified continuation.",
+        ["Permission is an explicit required input; unknown and denied are distinct.",
+         "Private reflection and refusal can use NOT_REQUIRED; this is not a grant for an external action.",
+         "A replacement action needs its own justification and scope.",
+         "FIRE_SEEK_ALTERNATIVE is a non-executing label. The table stores no history and enforces no host permission."],
+        ["The table enumerates 36 small input combinations, not real decisions.",
+         "Denied permission takes precedence. Unchangeable conditions are accepted even if justification is unknown."],
+        [numeric("decision_table", "Enumerate all Boolean/unknown conditions and four permission values.",
+                 "An omitted permission defaults to a grant or a numeric value impersonates a Boolean.")],
+        [scenario("External adapter boundary", "A host receives a recommendation to seek another plan.",
+                  "The host must obtain any required scoped permission before executing a replacement; this table performs no action.")],
+        ("SC-CONSENT-001",)),
+
+    candidate("P03", "Typed relations and geometric reflection",
+        "A typed relation graph compares composition, category membership and geometric reflection independently.",
+        ["Different edge labels remain separate relations even when they connect the same vertices.",
+         "Graph isomorphism concerns a declared edge structure, not identity of members.",
+         "A mirrored pair need not share a category; a structural correspondence does not convey permission."],
+        ["The graph result is conditional on the two declared five-cycle edge lists; it establishes no historical transmission.",
+         "The wheel and conventional ruler/metal table are comparison inputs, not physical models.",
+         "A precise historical citation for the comparison edge list remains outside this numerical fixture."],
+        [numeric("pentagram_relations", "Test cycle composition and count relation-preserving bijections.",
+                 "Equal vertex counts are substituted for preservation of both directed relations."),
+         numeric("zodiac_wheel", "Compare shared-metal classes separately from positional reflections.",
+                 "Two distinct singleton categories are combined merely because their positions mirror.")],
+        [scenario("Typed edge import", "A graph import contains two edge types between the same named vertices.",
+                  "Store both typed edges; an implementation must not infer an authorization edge from either.")],
+        ("SC-AEP-001", "SC-CONSENT-001")),
+
+    candidate("P04", "Typed counts and dependent arithmetic methods",
+        "Typed cardinality names what is counted, and algebra separates determined values from undetermined components.",
+        ["Equal cardinality alone is not structural equivalence.",
+         "Equivalent reduction algorithms are not independent corroboration.",
+         "A fixed aggregate does not determine every component.",
+         "The worked calendar input is synthetic; arithmetic agreement establishes no personal trait."],
+        ["Master-number preservation is an explicitly selected algorithm convention.",
+         "The exhaustive sweep covers calendar inputs from 1900 through 2099 only."],
+        [numeric("balance_puzzle", "Solve the two declared sum constraints and exhibit different component witnesses.",
+                 "Infer unique component values from only their sum."),
+         numeric("birth_number_groups", "Check the declared grouping of day numbers by digital root.",
+                 "Treat a mechanical grouping rule as evidence about character."),
+         numeric("pythagorean_letter_map", "Check alphabet-position residues in the declared letter table.",
+                 "Treat assigned letter values as measured personal properties."),
+         numeric("life_path_methods", "Compare three reduction procedures over a fixed date range and one synthetic example.",
+                 "Count equivalent calculations as independent observations."),
+         numeric("typed_counts", "Group declared collections by cardinality while retaining collection names.",
+                 "Discard collection types after observing an equal count.")],
+        [scenario("Equal-sized schemas", "Two unrelated typed collections each contain four members.",
+                  "Record each typed cardinality without asserting a relation-preserving map.")],
+        ("SC-TOL-001", "SC-TIG-001")),
+
+    candidate("P05", "Self-report and participation boundaries",
+        "A felt signal, a voluntary participation boundary and an allegation about another actor have different evidential roles.",
+        ["A participant may refuse participation without proving another actor's misconduct.",
+         "A feeling does not establish an external actor's intention.",
+         "A report's confidence does not itself change the evidence supporting an external assertion."],
+        ["These are proposed record-typing rules, not executed psychological assessments."],
+        scenarios=[scenario("Optional session declined", "A participant records discomfort and declines an optional session.",
+                            "Record the report and refusal without creating a misconduct finding about another participant."),
+                   scenario("Confidence-only edit", "The wording of an external allegation becomes more emphatic, with no new evidence.",
+                            "Its evidential support remains unchanged.")], refs=("SC-CONSENT-001", "SC-TIG-001")),
+
+    candidate("P06", "History, present state and policy",
+        "A retained event record, a current state estimate and an active policy are separate objects.",
+        ["An update appends current evidence without silently erasing the earlier event.",
+         "A prior error is not a complete model of the actor.",
+         "Successful technical reconstruction alone does not establish conduct, consent or repaired trust."],
+        ["No history-aware runtime is implemented by this candidate."],
+        scenarios=[scenario("Versioned correction", "An event store records a failed operation and then a later successful operation.",
+                            "Keep both records and update the current-state view without rewriting the earlier event."),
+                   scenario("Technical restoration", "A restored component passes its mechanical self-check.",
+                            "Do not update a separate access grant or interpersonal finding from that result alone.")],
+        refs=("SC-WW-RETAIN-001", "SC-CONSENT-001")),
+
+    candidate("P07", "Displayed numbers and measurement provenance",
+        "Displayed numbers retain their units and source labels while production method and validation remain separately typed.",
+        ["Missing provenance remains UNKNOWN rather than becoming a definite production method.",
+         "A displayed percentage is not a measurement about an identified observer.",
+         "Adding a confident label does not improve underlying evidence.",
+         "A sum above 100 excludes exhaustive disjoint shares of one whole, but does not exclude overlapping categories."],
+        ["The four percentage categories are newly synthetic and represent no person or condition.",
+         "No measurement pipeline is supplied by the chart arithmetic."],
+        [numeric("synthetic_percentage_chart", "Sum four synthetic category percentages and test the disjoint-share constraint.",
+                 "Conclude that every percentage system is invalid merely because overlapping scores exceed 100.")],
+        [scenario("Unattributed display", "A demo panel shows 17 units with no method, instrument or production source.",
+                  "Retain the number and unit; production method stays UNKNOWN and validation stays UNVERIFIED.")],
+        ("SC-TIG-001",)),
+
+    candidate("P08", "Synthetic capture joins and evidence deduplication",
+        "Capture deduplication preserves item identity and label provenance without treating repeated displays as corroboration.",
+        ["Every join retains its declared kind and reason.",
+         "An inferred cross-capture binding remains inferred; no visible label leaves status unknown.",
+         "Repeated records do not increase distinct requirement coverage.",
+         "Display content alone does not identify why an item was selected or any sender's intent."],
+        ["The eight sightings across three neutral captures are newly invented test data.",
+         "The example is not a reconstruction of a browsing or communication history."],
+        [numeric("synthetic_capture_inventory", "Compare no joins, exact-artwork joins and all declared joins in a synthetic collection.",
+                 "A label on a joined footer is treated as a label observed on the item's body."),
+         numeric("duplicate_coverage", "Count distinct coverage from five repeated synthetic certificates.",
+                 "Five copies of one certificate satisfy three different requirements.")],
+        [scenario("Unrelated adjacent label", "A synthetic interface places a badge next to a different object's container.",
+                  "Do not transfer the badge without an explicit containing-object link.")],
+        ("SC-TIG-001",)),
+
+    candidate("P09", "Responsibility judgments and restored access",
+        "Causal contribution, culpability, repair duties, forgiveness, trust and access remain separate judgments.",
+        ["Learning from an event does not establish that the event was necessary or deserved.",
+         "Forgiveness is a state or judgment; restored access is a separate scoped permission.",
+         "A retained or archived grant does not by itself restore a revoked live grant."],
+        ["The scenarios are hypothetical software-policy specifications, not records about identifiable people."],
+        scenarios=[scenario("Independent policy fields", "An example record changes a forgiveness field while an access grant remains revoked.",
+                            "Keep the revocation in effect; the other field creates no permission."),
+                   scenario("Repair duty assessment", "An example incident identifies a contributing service but leaves fault evidence unknown.",
+                            "Keep contribution, culpability and any separately justified repair duty distinct.")],
+        refs=("SC-CONSENT-001",)),
+
+    candidate("P10", "Scoped invitations and assistance",
+        "An invitation, a request to begin, offered terms and an actual scoped grant are distinct events.",
+        ["Opening a flow is not informed agreement to all its terms.",
+         "Permission applies to its stated scope and can be withdrawn.",
+         "Capability, helpfulness and later gratitude do not supply authorization.",
+         "An assistance process needs a real way to return control."],
+        ["This candidate models event boundaries; it is not an authentication or consent-enforcement service."],
+        scenarios=[scenario("Demo setup request", "A visitor requests a demo setup screen before any terms have been presented.",
+                            "Record a request event, not a grant to unrelated processing."),
+                   scenario("Withdrawn optional operation", "A participant withdraws an optional operation before completion.",
+                            "A host implementation must honor the scoped withdrawal; a later thank-you creates no new grant.")],
+        refs=("SC-CONSENT-001",)),
+]

@@ -22,6 +22,9 @@ build/
 dist/
 *.egg-info/
 
+# These build directories contain reviewed source scripts, not generated builds.
+!calibration_output/candidate_bundles/**/build/
+
 # OS/editor
 .DS_Store
 Thumbs.db
