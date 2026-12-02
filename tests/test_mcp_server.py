@@ -1,0 +1,160 @@
+"""MCP server: tool functions, packaging entry point, and a real stdio round trip.
+
+The tool-function and packaging tests run without the optional ``mcp`` dependency.
+The protocol tests are skipped when it is not installed.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+REPO = Path(__file__).resolve().parent.parent
+SAMPLE = "The GPU is the weapon; support gems consume VRAM."
+
+try:
+    import mcp  # noqa: F401
+
+    HAVE_MCP = True
+except ImportError:  # pragma: no cover
+    HAVE_MCP = False
+
+if sys.version_info >= (3, 11):
+    import tomllib
+else:  # pragma: no cover
+    tomllib = None
+
+
+class ToolFunctionTests(unittest.TestCase):
+    def test_summary_omits_raw_input_by_default(self) -> None:
+        from semantic_compiler.mcp_server import compile_summary
+
+        summary = compile_summary(SAMPLE)
+        self.assertEqual(summary["schema"], "summary_v1")
+        for key in ("raw_input", "normalized_input", "forward_text"):
+            self.assertNotIn(key, summary)
+        json.dumps(summary)
+
+    def test_summary_includes_raw_input_only_on_opt_in(self) -> None:
+        from semantic_compiler.mcp_server import compile_summary
+
+        summary = compile_summary(SAMPLE, include_raw_input=True)
+        self.assertEqual(summary["raw_input"], SAMPLE)
+
+    def test_matches_public_api(self) -> None:
+        from semantic_compiler.api import compile_json
+        from semantic_compiler.mcp_server import compile_summary
+
+        self.assertEqual(compile_summary(SAMPLE, mode="auto"), compile_json(SAMPLE, mode="auto"))
+
+    def test_unknown_mode_raises(self) -> None:
+        from semantic_compiler.mcp_server import compile_summary
+
+        with self.assertRaises(ValueError):
+            compile_summary(SAMPLE, mode="FOO")
+
+    def test_input_limit_is_enforced_and_configurable(self) -> None:
+        from semantic_compiler.mcp_server import MAX_INPUT_ENV, compile_summary, server_info
+
+        with mock.patch.dict(os.environ, {MAX_INPUT_ENV: "10"}):
+            with self.assertRaises(ValueError):
+                compile_summary("x" * 11)
+            self.assertEqual(server_info()["max_input_chars"], 10)
+        with mock.patch.dict(os.environ, {MAX_INPUT_ENV: "junk"}):
+            self.assertEqual(server_info()["max_input_chars"], 100_000)
+
+    def test_non_string_input_raises(self) -> None:
+        from semantic_compiler.mcp_server import compile_summary
+
+        with self.assertRaises(ValueError):
+            compile_summary(123)  # type: ignore[arg-type]
+
+    def test_server_info_has_no_input_or_secrets(self) -> None:
+        import semantic_compiler
+        from semantic_compiler.mcp_server import server_info
+
+        info = server_info()
+        self.assertEqual(info["kernel_version"], semantic_compiler.__version__)
+        self.assertIn("AUTO", info["modes"])
+        self.assertIs(info["calibrated_scores"], False)
+
+
+class ImportAndPackagingTests(unittest.TestCase):
+    def test_module_import_does_not_import_mcp(self) -> None:
+        code = "import sys, semantic_compiler.mcp_server; sys.exit(1 if 'mcp' in sys.modules else 0)"
+        done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+
+    @unittest.skipIf(tomllib is None, "tomllib requires Python 3.11+")
+    def test_console_script_and_extra_are_declared(self) -> None:
+        project = tomllib.loads((REPO / "pyproject.toml").read_text())["project"]
+        self.assertEqual(project["scripts"]["semantic-compiler-mcp"], "semantic_compiler.mcp_server:main")
+        self.assertTrue(any(dep.startswith("mcp") for dep in project["optional-dependencies"]["mcp"]))
+        self.assertFalse(any(dep.startswith("mcp") for dep in project["dependencies"]), "mcp must stay optional")
+
+    def test_entry_point_target_is_callable(self) -> None:
+        from semantic_compiler.mcp_server import main
+
+        self.assertTrue(callable(main))
+
+    def test_missing_mcp_gives_install_hint_and_exit_2(self) -> None:
+        from semantic_compiler import mcp_server
+
+        with mock.patch.dict(sys.modules, {"mcp": None, "mcp.server": None, "mcp.server.mcpserver": None}):
+            with mock.patch("sys.stderr") as err:
+                self.assertEqual(mcp_server.main([]), 2)
+        written = "".join(call.args[0] for call in err.write.call_args_list)
+        self.assertIn("semantic-compiler-kernel[mcp]", written)
+
+
+@unittest.skipUnless(HAVE_MCP, "mcp package not installed")
+class ProtocolTests(unittest.TestCase):
+    def test_in_memory_round_trip(self) -> None:
+        from mcp import Client
+        from semantic_compiler.mcp_server import build_server
+
+        async def run() -> tuple[list[str], dict]:
+            async with Client(build_server()) as client:
+                tools = await client.list_tools()
+                result = await client.call_tool("compile_summary", {"text": SAMPLE})
+                return sorted(t.name for t in tools.tools), result.structured_content
+
+        names, summary = asyncio.run(run())
+        self.assertEqual(names, ["compile_summary", "server_info"])
+        self.assertEqual(summary["schema"], "summary_v1")
+        self.assertNotIn("raw_input", summary)
+
+    def test_bad_mode_is_a_tool_error_not_a_crash(self) -> None:
+        from mcp import Client
+        from semantic_compiler.mcp_server import build_server
+
+        async def run():
+            async with Client(build_server()) as client:
+                bad = await client.call_tool("compile_summary", {"text": SAMPLE, "mode": "FOO"})
+                good = await client.call_tool("server_info", {})
+                return bad, good
+
+        bad, good = asyncio.run(run())
+        self.assertTrue(bad.is_error)
+        self.assertIn("FOO", bad.content[0].text)  # the model can read why
+        self.assertFalse(good.is_error)
+
+    def test_stdio_subprocess_keeps_stdout_clean_json_rpc(self) -> None:
+        """The same raw JSON-RPC handshake any client performs; stdout must carry only JSON-RPC."""
+        script = REPO / "scripts" / "mcp_smoke.py"
+        done = subprocess.run(
+            [sys.executable, str(script), "--", sys.executable, "-m", "semantic_compiler.mcp_server"],
+            capture_output=True, text=True, timeout=120,
+        )
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertIn("OK: initialize", done.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

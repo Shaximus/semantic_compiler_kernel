@@ -31,7 +31,11 @@ Discussions = "https://github.com/Shaximus/semantic_compiler_kernel/discussions"
 Funding = "https://buymeacoffee.com/kingsleywmk"
 
 [project.optional-dependencies]
+mcp = ["mcp>=2.0,<3"]
 test = ["pytest>=7.0"]
+
+[project.scripts]
+semantic-compiler-mcp = "semantic_compiler.mcp_server:main"
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
