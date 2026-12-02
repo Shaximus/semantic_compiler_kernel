@@ -1,0 +1,32 @@
+{
+  "release": "5.1.0",
+  "candidate_revision": "0.2.2rc1",
+  "scope": "Added and changed content relative to public base750a6aa; existing public history is outside this content review.",
+  "public_parent_commit": "750a6aafa6ad464641d6c534d606032f735acd8e",
+  "private_archive_roots_in_release": false,
+  "original_review_attachment_in_release": false,
+  "personal_activity_inventory_in_release": false,
+  "new_public_candidate_bundle_files": 44,
+  "public_definitions_and_generators": true,
+  "private_inputs_required_for_regeneration": false,
+  "synthetic_examples": [
+    "P07 numeric categories",
+    "P08 neutral capture records",
+    "P04 arithmetic date",
+    "mathematical constructions with declared inputs"
+  ],
+  "verification": [
+    "Read-only independent source/privacy review of the public diff.",
+    "Inspection of parsed JSON values and Python string literals in new files, plus added lines in modified files.",
+    "Clean-room regeneration with public code and three public schema/manifest references.",
+    "Public-bundle file integrity and omitted archive-root assertions in the regular suite."
+  ],
+  "automated_scan_scope": "Known private-source markers, personal activity references, account-address patterns, local absolute paths and attachment encodings; not a general secret-detection guarantee.",
+  "reviewed_benign_matches": [
+    "Existing technical-author attribution in the public pattern README.",
+    "Test literals that prevent author/review-status words from entering routing vocabulary."
+  ],
+  "unresolved_private_source_findings_in_release": 0,
+  "source_case_reproduction_claimed": false,
+  "remaining_scope": "Private review-case payloads remain excluded. Numerical consistency does not validate natural-language claims or grant training/operational permission."
+}

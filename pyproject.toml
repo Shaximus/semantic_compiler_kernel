@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "semantic-compiler-kernel"
-version = "5.0.0"
+version = "5.1.0"
 description = "Reflexion Semantic Compiler: evidence-conditioned semantic compilation, cross-domain invariants, schema-validated training data and governance reference checks"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -32,9 +32,10 @@ Funding = "https://buymeacoffee.com/kingsleywmk"
 
 [project.optional-dependencies]
 mcp = ["mcp>=2.0,<3"]
-test = ["pytest>=7.0"]
+test = ["pytest>=7.0", "numpy>=1.24"]
 
 [project.scripts]
+semantic-compiler = "semantic_compiler.cli:main"
 semantic-compiler-mcp = "semantic_compiler.mcp_server:main"
 
 [tool.pytest.ini_options]

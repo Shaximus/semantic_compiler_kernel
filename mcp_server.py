@@ -8,7 +8,7 @@ Run:
     semantic-compiler-mcp                       # stdio (Claude Desktop, Cursor, ...)
     semantic-compiler-mcp --transport streamable-http --port 8000   # 127.0.0.1 only
 
-Requires the optional ``mcp`` extra: ``pip install 'semantic-compiler-kernel[mcp]'``.
+Requires the optional ``mcp`` extra; see ``docs/INSTALL_MCP.md`` for source installation.
 The ``mcp`` package is imported lazily so ``import semantic_compiler.mcp_server``
 works (and is checked by the distribution verifier) without it.
 
@@ -92,7 +92,8 @@ def build_server() -> Any:
     except ImportError as exc:  # pragma: no cover - exercised via main() in tests
         raise RuntimeError(
             "The MCP server needs the 'mcp' package (2.x). Install it with: "
-            "pip install 'semantic-compiler-kernel[mcp]'"
+            "pip install 'semantic-compiler-kernel[mcp] @ "
+            "git+https://github.com/Shaximus/semantic_compiler_kernel'"
         ) from exc
 
     import semantic_compiler

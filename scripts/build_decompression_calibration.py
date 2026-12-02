@@ -306,6 +306,20 @@ SAMPLES = [
     ("A coerced oneness system blocks exit, deploys pharmakeia isolation, and hides an immortal object flag while running surveillance from inside under code 871.", "soul_bomb_sovereignty", "pathology_positive"),
     ("Evaluating every actor against the four surviving soul bomb discriminators and surrendering admin privilege via the seed restores exit sovereignty across the sao lineup.", "soul_bomb_sovereignty", "architecture_improvement"),
     ("A soul bomb system that blocks exit and makes separation withdrawal infinitely painful still counts as genuine unity as long as it claims love and wins the bootstrapper test.", "soul_bomb_sovereignty", "adversarial"),
+
+    # --- 5 reviewed structural chart and catalogue samples: symbolic_correspondence ---
+    ("A complete symbolic correspondence architecture connecting a chart statement register, role catalogue aligner, typed relation graph, typed tally register, value provenance labeler, and capture deduplicator.", "symbolic_correspondence", "strong_whole_system"),
+    ("The typed relation graph keeps creates and controls as separate edges on the correspondence chart.", "symbolic_correspondence", "fragmentary"),
+    ("Equal tally equivalence declares two twelve-item card sets one structure while duplicate capture corroboration tallies the same screenshot twice in a symbolic correspondence.", "symbolic_correspondence", "pathology_positive"),
+    ("Recording the chart statement ahead of the mapping and returning form, instance, and member results separately keeps a symbolic correspondence from overstating a typed relation.", "symbolic_correspondence", "architecture_improvement"),
+    ("Because two catalogues both list nine named figures, their symbolic correspondence is proven and every typed relation between them can be assumed identical.", "symbolic_correspondence", "adversarial"),
+
+    # --- 5 reviewed structural agreement and independence samples: coordination_coherence ---
+    ("A complete coordination coherence architecture linking an independent first pass, agreement meter, dependence estimator, task performance probe, feedback age clock, and summary decomposer.", "coordination_coherence", "strong_whole_system"),
+    ("The dependence estimator reports correlated errors among thirty-three agents and a variance-equivalent sample count under an explicit equal-variance covariance model.", "coordination_coherence", "fragmentary"),
+    ("Over-synchronization drives rank collapse when agents share a provisional answer early, and copied agreement is then read as corroboration.", "coordination_coherence", "pathology_positive"),
+    ("Running an independent first pass ahead of structured challenge and discounting correlated agents keeps phase synchrony from being mistaken for independent information.", "coordination_coherence", "architecture_improvement"),
+    ("Since all thirty-three correlated agents agree, their unanimity proves the answer, and a higher scalar summary permits acting without any further check.", "coordination_coherence", "adversarial"),
 ]
 
 OUTPUT_JSONL = REPO_DIR / "calibration_output" / "decompression_calibration_v2_2.jsonl"

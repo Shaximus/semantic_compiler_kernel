@@ -1,13 +1,13 @@
 # Production integration and readiness
 
-**Review date: 2026-12-01.** This is deployment guidance, not production certification. Source version 5.0.0, schema 3.5.0 and the checkpoint's published GitHub Release v3.8.0 are distinct; see [release status](RELEASE_STATUS.md).
+**Review date: 2026-12-02.** This is deployment guidance, not production certification. Source version 5.1.0 and schema 3.5.0 are distinct from published GitHub Releases; see [release status](RELEASE_STATUS.md).
 
 | Component | Verified implementation scope | Production boundary |
 |---|---|---|
 | Compiler | Python packet/IR, semantic decisions, audit and dataset row ([pipeline](../core/pipeline.py)) | Host authentication, authorization, execution and exception handling remain external. |
 | Compact API | [api.py](../api.py): compile_json returns a summary_v1 dictionary | Raw-input fields omitted by default, but unknowns, questions and warnings can carry excerpts. Not anonymization. |
 | Dataset | [dataset.py](../core/dataset.py): schema checks and training-readiness dispositions | Provenance, permission, privacy, review and task-specific quality are separate; no automatic training permission. |
-| Domain expansion | 46 YAML templates, 225 historical calibration rows and 26 catalog classes (14 seeds) | Structural representations, not implementations of every modeled protocol, medical diagnosis or empirical proof. |
+| Domain expansion | 48 YAML templates, including two reviewed structural additions; 235 calibration rows and 26 catalog classes (14 seeds) | Structural representations, not implementations of every modeled protocol, medical diagnosis or empirical proof. The 18 new source entries remain proposed and ungraded. |
 | Elevator | [elevator.py](../expansion/elevator.py): indexed lookup, matching, park/retrieve and rotation; 69 manifest-listed entries | Warm direct lookup is average-case O(1); tokenization, postings, scoring, refresh and I/O incur additional costs. Verify actual deployed inventory. |
 | Bilateral authentication | [SC-SOV-TRADE-001](SC-SOV-TRADE-001_SOVEREIGN_BILATERAL_AUTH_EXCHANGE.md): reference package and tests | Production HSM custody, root ceremonies, RFC 3161 timestamps, mTLS, hybrid ML-DSA and independent assurance R-16 remain unmet by the reference. |
 | Test-only references | [Harness inventory](../tests/reference/README.md) | No deployed containment, consent or authority service. Proposed GOLD is not awarded GOLD. |

@@ -13,7 +13,7 @@ Please include, as far as you are willing to share:
 
 - Organization or product name
 - What you are using (library, templates, hosted/SaaS, training/fine-tuning, or something else)
-- Whether you are complying with AGPL-3.0 (including source disclosure for network use) or seeking a commercial license
+- Whether you are complying with AGPL-3.0 (including Section 13's source offer where applicable) or seeking a commercial license
 - A contact for licensing or payment questions
 
 ## How to pay or contribute

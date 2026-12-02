@@ -13,6 +13,7 @@ client_server_reality
 computation
 consciousness_cognition
 construction
+coordination_coherence
 corporate
 distributed_consensus
 domain_expansion
@@ -44,6 +45,7 @@ social
 soul_bomb_sovereignty
 sovereign_local_mesh
 speculative_decoding
+symbolic_correspondence
 trust_chain
 universal_generic
 wireless_power

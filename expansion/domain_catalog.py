@@ -26,8 +26,8 @@ MANIFEST_PATH = "calibration_output/compiled_entries/manifest.json"
 DOMAIN_FAMILIES: dict[str, tuple[str, ...]] = {
     "ai_and_computation": (
         "agentic_tool_orchestration", "ci_build_invariants", "computation",
-        "distributed_consensus", "formal_verification", "informational",
-        "kv_cache_inference", "reflexion", "speculative_decoding",
+        "coordination_coherence", "distributed_consensus", "formal_verification",
+        "informational", "kv_cache_inference", "reflexion", "speculative_decoding",
     ),
     "security_and_networks": (
         "android_connectivity", "bluetooth", "capability_isolation",
@@ -49,6 +49,7 @@ DOMAIN_FAMILIES: dict[str, tuple[str, ...]] = {
     ),
     "symbolic_and_game_systems": (
         "astrology", "domain_expansion", "numerology", "poe_chaos_inoculation",
+        "symbolic_correspondence",
     ),
     "fallback": ("universal_generic",),
 }

@@ -1,8 +1,30 @@
-# Install the Semantic Compiler as an MCP server
+# Install the Semantic Compiler CLI and MCP server
 
-`semantic-compiler-mcp` runs the Semantic Compiler locally and exposes it to any MCP client (Claude Desktop, Cursor, or any other) over stdio. Nothing leaves your machine: it is a local process, not a hosted service.
+## Terminal CLI
 
-This is the open-source local server (AGPL-3.0-or-later, see [LICENSE](../LICENSE); closed-stack use needs a [commercial licence](../COMMERCIAL_LICENSE.md)). It is not the hosted Edge Brain API / Remote MCP key mentioned in the README's support section.
+Install the core library with Python 3.10+ and Git:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install 'semantic-compiler-kernel @ git+https://github.com/Shaximus/semantic_compiler_kernel'
+semantic-compiler --text 'PagedAttention uses a block table.'
+```
+
+On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. The CLI prints one JSON `summary_v1` result to stdout, including `decision` and `score_provenance`. It also reads piped standard input:
+
+```bash
+printf '%s' 'PagedAttention uses a block table.' | semantic-compiler
+semantic-compiler --version
+```
+
+No MCP SDK or API key is needed for the core CLI. `--mode AUTO` is the default. `--include-raw-input` opts into echoing the complete input; derived fields may contain short excerpts even without that option. Invalid arguments or input over the default 100,000-character limit return a nonzero exit status and a message on stderr. `SC_MCP_MAX_INPUT_CHARS` configures the shared CLI/MCP limit.
+
+## Local MCP server
+
+`semantic-compiler-mcp` runs the Semantic Compiler locally and exposes it to MCP clients over stdio. The compiler performs no network call while compiling. Your MCP host receives the result and may send it to its model provider under that host's settings; a local server does not make the whole client workflow offline.
+
+This is the open-source local server (AGPL-3.0-or-later, see [LICENSE](../LICENSE)). Commercial use is permitted subject to the license; a separate [commercial licence](../COMMERCIAL_LICENSE.md) is available for integrations requiring alternative permissions. No AI Privacy Shield key, hosted Compiler account or repository invitation is required to install it.
 
 ## Tools
 
@@ -17,7 +39,7 @@ Input is limited to 100,000 characters per call; set `SC_MCP_MAX_INPUT_CHARS` to
 
 ## Requirements
 
-Python 3.10 or newer. The server needs the optional `mcp` extra (the MCP Python SDK, 2.x), so the plain `pip install semantic-compiler-kernel` stays small for on-device use.
+Python 3.10 or newer and Git for the source installation below. The server needs the optional `mcp` extra (the MCP Python SDK, 2.x); the core library keeps that dependency optional.
 
 ## Install
 
@@ -92,6 +114,36 @@ Add the same block to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` 
   }
 }
 ```
+
+### VS Code
+
+Use **Chat: Open Customizations → MCP Servers → Add Server** and choose a command (stdio). Enter `uvx` with these arguments:
+
+```text
+--from "semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel" semantic-compiler-mcp
+```
+
+For the editor-managed `.vscode/mcp.json` format:
+
+```json
+{
+  "servers": {
+    "semantic-compiler": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel",
+        "semantic-compiler-mcp"
+      ]
+    }
+  }
+}
+```
+
+VS Code also supports Copilot-managed configurations with a different location and format. Use its guided add-server flow or [current configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) rather than copying an editor-managed file into a Copilot configuration. The Claude example follows the [MCP local-server guide](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
+
+These are MCP connections to an installed local process. They are not a standalone desktop application, browser extension or native app-store add-on. Automated protocol and installed-wheel checks cover the server; the graphical clients are configuration examples, not a claim of manual GUI testing.
 
 ### Any other MCP client (stdio)
 

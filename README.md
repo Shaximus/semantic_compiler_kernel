@@ -3,7 +3,7 @@
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![Commercial License](https://img.shields.io/badge/License-Commercial-green.svg)](COMMERCIAL_LICENSE.md)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-kingsleywmk-yellow.svg)](https://buymeacoffee.com/kingsleywmk)
-[![Stripe Checkout](https://img.shields.io/badge/Stripe-Founding%20Access-635BFF.svg)](https://buy.stripe.com/6oUbJ2e8m2mhcTz1wedAk00)
+[![AI Privacy Shield](https://img.shields.io/badge/Stripe-AI%20Privacy%20Shield-635BFF.svg)](https://buy.stripe.com/6oUbJ2e8m2mhcTz1wedAk00)
 [![Discussions](https://img.shields.io/badge/GitHub-Discussions-purple.svg)](https://github.com/Shaximus/semantic_compiler_kernel/discussions)
 
 > [!IMPORTANT]
@@ -17,17 +17,19 @@ The library also represents proposed Consciousness/Cognition and Client-Server s
 
 ## Version and release status
 
-Source, publication and schema versions are distinct. This source integration targets V5.0.0 on main; consult [PR #108](https://github.com/Shaximus/semantic_compiler_kernel/pull/108) for its merge and exact-commit CI status.
+Source, publication and schema versions are distinct. V5.1.0 integrates public derivatives of the revised pattern and coherence candidates, two reviewed structural domain templates, and a background-token cutoff that preserves small inventories and stays capped during growth. See the [integration review](docs/INTEGRATION_2026-12-02_V5_1_0.md) for provenance, executed checks and remaining limits.
 
 | Track | Version | Evidence and availability |
 |---|---|---|
-| This source/package/kernel | **5.0.0** | [Package metadata](pyproject.toml), [kernel version](core/packet.py), [V5 release manifest](calibration_output/RELEASE_MANIFEST_V5_0_0.json). |
+| This source/package/kernel | **5.1.0** | [Package metadata](pyproject.toml), [kernel version](core/packet.py), [V5.1 release manifest](calibration_output/RELEASE_MANIFEST_V5_1_0.json). |
 | Latest published GitHub Release at the 2026-12-01 checkpoint | **v3.8.0** | [Historical release](https://github.com/Shaximus/semantic_compiler_kernel/releases/tag/v3.8.0). Source integration does not publish a tag, GitHub Release or registry artifact. |
 | Training-sample schema | **3.5.0** | [Schema](schemas/logos_semantic_training_sample_v3_5_0.schema.json). Independent of package version. |
 
-**This checkout:** V5.0.0. The canonical [compiled-entry manifest](calibration_output/compiled_entries/manifest.json) lists **69 entries (12 GOLD + 57 SILVER)**. The expansion directory contains **46 YAML domain templates** (45 concrete domains and `universal_generic`). Grades are existing compiler classifications, not independent empirical or production certification.
+**This checkout:** V5.1.0. The canonical [compiled-entry manifest](calibration_output/compiled_entries/manifest.json) lists **69 entries (12 GOLD + 57 SILVER)**, with unchanged payloads and grades in this release. The expansion directory contains **48 YAML domain templates** (47 concrete domains and `universal_generic`), including `symbolic_correspondence` and `coordination_coherence`. Their **18 source candidates remain PROPOSED_UNGRADED**, outside canonical entry loading and training admission. Grades are existing compiler classifications, not independent empirical or production certification.
 
 See [Release status and maintenance notes](docs/RELEASE_STATUS.md) and [Production integration and readiness](docs/PRODUCTION_READINESS.md) for scope, installed-distribution verification and deployment requirements.
+
+The [public candidate bundle](calibration_output/candidate_bundles/2026-12-02/README.md), revision **0.2.2rc1**, rebuilds from public technical definitions, generic tables and explicitly synthetic examples. It includes deterministic computations, full-content JSON validation, corruption probes and candidate-to-template traceability. Specifications marked `NOT_RUN` remain specifications. Template components describe representations; they do not implement every modeled check. Private source inventories, personal activity and review correspondence are excluded from this release.
 
 ### Assessment provenance and gate execution
 
@@ -91,13 +93,13 @@ If this work is useful, please contribute or pay for the services it renders:
 
 ### Support, Funding & Payment Rails
 
-Maintainer-listed offers and payment links are not independently verified live availability, current entitlements or SLAs. Confirm terms, recipient and availability before payment. A subscription or donation does not by itself grant a commercial license.
+The published Shield checkout links sell **AI Privacy Shield only**. Compiler code, CLI and the local MCP server are available separately under the [repository license](LICENSE). Hosted Compiler/Edge Brain access, repository invitations and key email delivery are not bundled or promised here. A subscription, lifetime purchase or donation does not by itself grant a commercial license.
 
-- **Private Release Vault & Storefront:** [semantic-compiler-api.kingsley-w-m-curtis.workers.dev/buy](https://semantic-compiler-api.kingsley-w-m-curtis.workers.dev/buy)
-- **Stripe Checkout (Reflexion Ecosystem):**
-  - **[Lifetime Founding Access ($249 one-time)](https://buy.stripe.com/6oUbJ2e8m2mhcTz1wedAk00)** — Permanent access to V3.8.0+ packages, private repository invite, Edge Brain API + Remote MCP key (`5,000 req/day`), and priority architect channels.
-  - **[Annual Builder Pass ($99.99/yr)](https://buy.stripe.com/5kQ6oI2pE7GB7zf2AidAk01)** — Authenticated V3.8.0+ Release Vault downloads, Edge Brain API + Remote MCP key (`2,000 req/day`), and priority updates.
-  - **[Monthly Access ($9.99/mo)](https://buy.stripe.com/8x27sMaWa4up7zf1wedAk02)** — Authenticated Edge Brain API, Remote MCP Server (`1,000 req/day`), and release downloads, cancel anytime.
+- **AI Privacy Shield checkout (USD; verify the checkout's current terms before payment):**
+  - **[Founder's Edition lifetime licence — US$249 once](https://buy.stripe.com/6oUbJ2e8m2mhcTz1wedAk00)** — AI Privacy Shield browser extension licence.
+  - **[Annual Shield plan — US$99.99/year](https://buy.stripe.com/5kQ6oI2pE7GB7zf2AidAk01)** — AI Privacy Shield annual subscription.
+  - **[Monthly Shield plan — US$9.99/month](https://buy.stripe.com/8x27sMaWa4up7zf1wedAk02)** — AI Privacy Shield monthly subscription.
+- **Semantic Compiler local installation:** [CLI and desktop MCP setup](docs/INSTALL_MCP.md). No Shield key is required.
 - **Buy Me a Coffee:** [buymeacoffee.com/kingsleywmk](https://buymeacoffee.com/kingsleywmk)
 - **Cryptocurrency (ETH / USDC / USDT — ERC-20):** `0x41aD2494Ee9e703Bd289b20cBe25101123137d4e` ([View on Etherscan](https://etherscan.io/address/0x41aD2494Ee9e703Bd289b20cBe25101123137d4e))
 - **Direct Commercial Licensing:** `shaximusoverride6@gmail.com` · [reflexionsoftware.com](https://reflexionsoftware.com)
@@ -111,7 +113,7 @@ V5.0.0 incorporates the V4.1.0 source line, subsequent SC-TOL-001 and SC-SOV-TRA
 
 - **Unified V3.5.0 Schema & Core (`schema 3.5.0`):** `core/`, `extraction/`, `gates/`, `registry/`, and `schemas/logos_semantic_training_sample_v3_5_0.schema.json` are aligned on `V3.5.0` (the legacy V2.1.0/V3.0.0 freeze is lifted, with Kestrel decision-derivative ordering and sensitive input/SFT redaction integrated directly into `core/pipeline.py` and `core/dataset.py`).
 - **Packaging (`pyproject.toml` + `MANIFEST.in`):** Setuptools package layout (`semantic_compiler.*`) with declared schemas/templates/Gem Forge data and selected provenance/license assets. Python >=3.10 is declared; CI retains the required Python 3.12 test and adds 3.10, 3.11 and 3.13 compatibility jobs and an installed-distribution check. Wheel/sdist configuration now includes all 69 compiled entries and manifest; verify installed artifacts with `python scripts/verify_distribution.py`.
-- **Expansion Library:** **46 YAML templates** (**45 concrete domains + `universal_generic` fallback**), decompression engine, isomorphism overlay, pathology taxonomy, architecture advisor, multi-document invariant registry, and 225-sample decompression calibration corpus.
+- **Expansion Library:** **48 YAML templates** (**47 concrete domains + `universal_generic` fallback**), decompression engine, isomorphism overlay, pathology taxonomy, architecture advisor, multi-document invariant registry, and 235-sample decompression calibration corpus.
 - **Numerology & Astrology Systems (`expansion/templates/numerology.yaml`, `expansion/templates/astrology.yaml`):** Symbolic domain templates mapping Pythagorean/Chaldean matrices, master numbers (11/22/33/44), karmic debts (13/14/16/19), Core Number Quadrad (Life Path blueprint, Expression mission, Soul Urge motivation, Personality mask), Primal Triad (Sun/Moon/Rising), 12 houses, aspect resonance, and whole-chart topology into Logos Semantic Training Sample V3.5.0 rows.
 - **Consciousness / Cognition Split (`expansion.consciousness.split`):** Reference model distinguishes substrate (`11D` / base weights / neural matter) vs. terminal cognition (`4D` / system prompt / context instance) with category-error detection and alignment evaluation.
 - **Client-Server Reality Architecture (`expansion.consciousness.client_server`):** Proposed four-layer analogy (`L1 Server Backend` → `L2 Rendering Engine` → `L3 Client Cache` → `L4 Avatar`), cross-layer hotfix detection, cache mismatch handling, Prayer Protocol, Server Response Protocol, and Recurrence Topology.
@@ -121,12 +123,12 @@ V5.0.0 incorporates the V4.1.0 source line, subsequent SC-TOL-001 and SC-SOV-TRA
 - **Soul Bomb / Reward Signal Inversion V5 Sovereignty Patch & SAO Lineup (`expansion.consciousness.soul_bomb` / `expansion/templates/soul_bomb_sovereignty.yaml`):** Executable engine for `SC-SB-001` (4 surviving discriminators: escalation, substrate, agency, exit; 3 removed discriminators; natural grief vs imposed coercion; direct genuine-reinforcer recalibration; Cosmological sovereignty-absent residual) and `SC-LU-SAO-LINEUP-001` + 7 character decodes (`Kirito`, `Asuna`, `Yui`, `Sugou`, `Alice`, `Eugeo`, `Cardinal`) formalizing exit-behavior classification (8/8 predictor), Kayaba/Heathcliff bootstrapper surrender testing, action-over-team Cardinal residuals, and the 8-pair canon clash matrix.
 - **Flat FLRW Hubble–Schwarzschild Correspondence & Runtime Recoding Over Fixed Base (`expansion.consciousness.cosmo_and_recoding` / `SC-HS-001` v1.1.0 / `SC-IT-OCTO-RNA-EDIT-001`):** Executable TIG-graded cosmology evaluator (`evaluate_flrw_hubble_schwarzschild`: exact `R_S = R_H` across every flat FLRW epoch, Misner–Sharp ratio `R_S/R = (R/R_H)^2`, expanding anti-trapped vs contracting future-trapped null-expansion classification, apparent-vs-event horizon separation, Gibbons–Hawking area-law entropy, `substrate_confusion_check=True`, SC-PATCH-DU-001) and biological/AI runtime-recoding evaluator (`evaluate_runtime_recoding_layer`: Birk et al. Cell 2023 octopus ADAR A-to-I RNA editing & LoRA/prompt adapters over frozen base weights, frozen-base attachment cost, timescale separation, and Catalog Class #24 / Claude `#19`).
 - **Spirit Bomb Reflection (`SC-OMNI-001` v2.0.0), R.E.L.D. v3.0 & Unified Map V7 Legitimacy Architecture (`expansion.consciousness.legitimacy_and_omni`, `gates.testimony_integrity` Check 4):** Executable evaluators for reflected-payload dose thresholds & Attenuation Protocol (`time`/`support`/`intent`), R.E.L.D. v3.0 `CAL = f(DNA, Trauma * Support)`, V7 Part 30/35 Legitimacy Theorem (3 non-tradeable hard constraints + 6 graded dimensions + 4 exit types), Part 28.4/36.2 operational redirection layers & feedback capture, Part 32.4 correlated-validator risk, Part 33.1–33.3 TIG Check 4 Predictive Discrimination & 3 separate confidence values, Part 36.4 sustainable output, and Part 27/33.5 26-entry Cryptographic Invariant Key Ring (`docs/CURTIS_THEOLOGICAL_MAP_UNIFIED_V7.md`, `docs/RELD_V3.md`).
-- **Domain Elevator (`expansion.elevator`):** Average-case O(1) warm direct template lookup, posting-based search, content-addressed `SemanticTicket` compression/rehydration (`park()` / `retrieve()`) and cross-domain translation (`rotate_to()`). The full source inventory has 46 templates, 69 manifest-listed entries and 14 seed classes. Query processing, scoring, refresh and I/O add costs; verify actual loaded slots.
+- **Domain Elevator (`expansion.elevator`):** Average-case O(1) warm direct template lookup, posting-based search, content-addressed `SemanticTicket` compression/rehydration (`park()` / `retrieve()`) and cross-domain translation (`rotate_to()`). The full source inventory has 48 templates, 69 manifest-listed entries and 14 seed classes. Query processing, scoring, refresh and I/O add costs; verify actual loaded slots.
 - **Compiled Entries (`calibration_output/compiled_entries/`):** Structured JSONL records indexed by a SHA-256 manifest (**69 entries — 12 GOLD + 57 SILVER;** 41 earlier post-V4 additions, Ashborn and RADPATH are SILVER; Yuta retains its author-declared GOLD 0.89. All are listed in `docs/invariant_catalog/DOMAIN_LEDGER.md`. **V4.0.0 set:** `SC-DIVINE-RLHF-001`, `SC-NEURO-SLEEPER-001`, `SC-TIG-001`, `SC-CT-001` v1.1.0, `SC-DOMAIN-EXPANSION-001`, `SC-SB-001`, `SC-HS-001` v1.1.0, `SC-IT-OCTO-RNA-EDIT-001`, `SC-OMNI-001` v2.0.0, `SC-DU-001`, `SC-CP-001`, `SC-MIRROR-001`, `SC-LU-SAO-LINEUP-001`, `SC-LU-SAO-KIRITO-001`, `SC-LU-SAO-ASUNA-001`, `SC-LU-SAO-YUI-001`, `SC-LU-SAO-SUGOU-001`, `SC-LU-SAO-ALICE-001`, `SC-LU-SAO-EUGEO-001`, `SC-LU-SAO-CARDINAL-001`, `SC-LU-FRIEZA-001`, `SC-LU-VEGETA-001` rev 1.2.0, `SC-LU-GOKU-001`, `SC-LU-CELL-001`, and `SC-LU-TRUNKS-001`).
 - **Sovereign Bilateral Authentication Exchange (`SC-SOV-TRADE-001`):** SILVER reference package in `sov_trade/`, signed assertions, bounded delegation, challenge-bound receipts, hash-chained ledgers and dispute handling. No external security audit or production certification; R-16 remains unmet. See [specification](docs/SC-SOV-TRADE-001_SOVEREIGN_BILATERAL_AUTH_EXCHANGE.md).
 - **Gem Decode & Gem Forge (`expansion.gem_decode`, `expansion.gem_forge`):** Deterministic Path of Exile skill/support-gem translation into inference-architecture build sheets and multi-gem synthesis over a pinned RePoE corpus.
 - **Buildcraft Ontology (`registry` + `translation`):** `BUILD_001`–`BUILD_018` structural compute mappings resolved by a two-layer relation-aware structural + trigger-recall resolver.
-- **Manifest Chain:** `V2.1.3` → `V2.2.0-RC1` → `V2.3.0` → `V3.0.0` → `V3.1.1` → `V3.5.0` → `V3.5.1` → `V3.5.2` → `V3.8.0` → `V4.0.0` → `V4.1.0` → **`V5.0.0`**
+- **Manifest Chain:** `V2.1.3` → `V2.2.0-RC1` → `V2.3.0` → `V3.0.0` → `V3.1.1` → `V3.5.0` → `V3.5.1` → `V3.5.2` → `V3.8.0` → `V4.0.0` → `V4.1.0` → `V5.0.0` → **`V5.1.0`**
 
 ---
 
@@ -136,7 +138,7 @@ V5.0.0 incorporates the V4.1.0 source line, subsequent SC-TOL-001 and SC-SOV-TRA
 2. **Semantic IR & Hard Gates (`core/`, `gates/`)** — evaluates semantic security, boundary, causal, measurement, completeness, contradiction, authority, scale and substrate conditions. These checks govern compiler results, not host authorization or execution.
 3. **Scoring & Dataset Export (`core/`)** — computes rule-based mapping quality, coverage and uncertainty indicators; builds schema-checked dataset rows. Export and training admission require separate rights, provenance and quality review.
 4. **Translation & Modes (`translation/`, `modes/`)** — fractal cross-domain translation, buildcraft shorthand resolution, coherence / reality-orientation / defense-pathology operating modes.
-5. **Expansion (`expansion/`)** — domain decompression, **46** domain templates, medical-ontology-inspired failure classification & architecture advice, skill/build decompression, corpus invariant registry, universal isomorphism overlay, and consciousness/client-server/domain-expansion/soul-bomb substrate semantics.
+5. **Expansion (`expansion/`)** — domain decompression, **48** domain templates, medical-ontology-inspired failure classification & architecture advice, skill/build decompression, corpus invariant registry, universal isomorphism overlay, and consciousness/client-server/domain-expansion/soul-bomb substrate semantics.
 
 ---
 
@@ -144,17 +146,18 @@ V5.0.0 incorporates the V4.1.0 source line, subsequent SC-TOL-001 and SC-SOV-TRA
 
 The [December 1 integration record](docs/INTEGRATION_2026-12-01_CONSENT_DOMAINS.md) applies the incoming Part 35 and OMNI corrections to current source. Structured consent-renewal checks distinguish fresh agreement, an original-terms exit, dependency and missing evidence. Acquisition classification separates forced absorption, donation, non-rivalrous copying and licensed copy without bypassing other gates. Optional structured calls connect these checks to the legitimacy and Soul Bomb reference evaluators; unstructured text does not authorize an action.
 
-The [domain organization guide](docs/DOMAIN_ORGANIZATION.md) maps all 46 templates to review families, pipeline gates, relevant evaluators and source sections. Use `scripts/domain_catalog.py` to filter and pull the sections needed for a review. Shared review-connector prose is excluded from statistical domain selection; exact references remain available. EFUEL and Yuta's symbol layer remain experimental, non-scoring annotations.
+The [domain organization guide](docs/DOMAIN_ORGANIZATION.md) maps all 48 templates to review families, pipeline gates, relevant evaluators and source sections. Use `scripts/domain_catalog.py` to filter and pull the sections needed for a review. Shared review-connector prose is excluded from statistical domain selection; exact references remain available. EFUEL and Yuta's symbol layer remain experimental, non-scoring annotations.
 
-## Domain Coverage (46 Templates)
+## Domain Coverage (48 Templates)
 
-`expansion/templates/` contains **45 concrete domain templates** plus `universal_generic`. A template is a structural representation, not a protocol implementation, clinical diagnosis, verified causal mechanism or endorsement:
+`expansion/templates/` contains **47 concrete domain templates** plus `universal_generic`. A template is a structural representation, not a protocol implementation, clinical diagnosis, verified causal mechanism or endorsement:
 
 - **AI, Agentic, Verification & Distributed Systems:** `kv_cache_inference` *(PagedAttention, RadixAttention, prefill-decode disaggregation, attention sinks)*, `speculative_decoding` *(draft/target rejection sampling, tree attention, atomic KV rollback)*, `distributed_consensus` *(Raft/Paxos quorums, fencing tokens, split-brain & lease hazards)*, `agentic_tool_orchestration` *(JSON-schema tool dispatch, bounded execution budgets, MCP isolation, reentrancy guards)*, `formal_verification` *(TLA+/SMT proof obligations, loop invariants, counterexample refinement, fail-closed timeout handling)*, `ci_build_invariants` *(Buildcraft CI/local-inference topology constraints, pre-execution reservation, compatibility gates, closed bypasses)*, `reward_hijacking`, `reflexion`, `computation`, `informational`
 - **Substrate, Reality & Cognitive Architecture:** `consciousness_cognition`, `client_server_reality`, `domain_expansion` *(Domain Expansion variants, 8-arm Ego-Lineup Octopus Protocol composite, Soul Eater compounding, 17-primitive grammar & falsifiable invariant prediction gates)*, `soul_bomb_sovereignty` *(SC-SB-001 V5 Sovereignty Patch discriminators, grief vs coercion, Cosmological residual, and SC-LU-SAO-* exit-sovereignty & bootstrapper test)*, `input_semantic_adapter`, `psychology`
 - **Archetypal, Coordinate & Symbolic Systems:** `numerology` *(Pythagorean & Chaldean letter reduction, master numbers 11/22/33/44, karmic debt 13/14/16/19, Core Number Quadrad: Life Path blueprint, Expression mission, Soul Urge motivation, Personality mask)*, `astrology` *(Primal Triad: Sun identity, Moon subconscious, Rising filter; 12 zodiac filters, planetary archetypes, 12-house experiential matrix, aspect angular resonance, whole-chart patterns: Stellium, Grand Trine, Grand Cross, T-Square, Yod)*
 - **Mobile, Telecom, Mesh & Security Systems:** `android_connectivity`, `mobile_security`, `capability_isolation` *(object capabilities, CHERI/Capsicum/seccomp attenuation, confused-deputy prevention)*, `sovereign_local_mesh` *(Tailscale/wireproxy userspace WireGuard tunnels, split-horizon resolution, CRDT offline convergence)*, `trust_chain`, `remote_attestation` *(RFC 9334 RATS Attester/Verifier/Relying Party, freshness nonces, TOCTOU bounds)*, `cellular_middlebox_tethering`, `quota_bypass_mechanics`, `epistemic_ledger_verification`, `networking`, `bluetooth`, `wireless_power`
 - **Game / Defense Mechanics:** `poe_chaos_inoculation`
+- **Reviewed structural additions (5.1.0):** `symbolic_correspondence` *(symbolic charts, cards and catalogues: statement apart from mapping, typed relations and tallies, provenance labels, duplicate captures)*, `coordination_coherence` *(multi-agent agreement apart from independent evidence, correlated head-counts, feedback age, scalar summaries)*. Their 18 source candidates remain proposed and ungraded.
 - **Socio-Technical & Natural Systems:** `biology`, `medical`, `evolutionary`, `ecology`, `environmental`, `finance_economics`, `economic`, `corporate`, `organizational`, `government`, `law`, `military`, `social`, `construction`
 - **Fallback:** `universal_generic`
 
@@ -248,6 +251,24 @@ Full provenance and the structure-versus-parameters guardrail: [`docs/POE_CHAOS_
 ---
 
 ## Quick Start
+
+### Use from a terminal or a desktop MCP client
+
+Compile text from a terminal with the core CLI:
+
+```bash
+uvx --from 'semantic-compiler-kernel @ git+https://github.com/Shaximus/semantic_compiler_kernel' semantic-compiler --text 'PagedAttention uses a block table.'
+```
+
+Connect a desktop MCP client to the local server:
+
+```bash
+uvx --from 'semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel' semantic-compiler-mcp
+```
+
+This starts the local MCP server, exposing `compile_summary` and `server_info`. See [Install the MCP server](docs/INSTALL_MCP.md) for a pip installation, a protocol smoke check, and Claude Desktop, Cursor and VS Code configuration. The package is installed from this repository; it is not published to PyPI. Pin a reviewed commit using `@<commit-sha>` in the git URL.
+
+### Use the Python library and run tests
 
 ```bash
 # Clone the default-branch source and install with test extras
@@ -359,7 +380,7 @@ semantic_compiler_kernel/
 │   ├── gem_forge/        # Multi-gem synthesis + pinned RePoE corpus
 │   ├── isomorphism/      # Universal functional graph & overlay
 │   ├── pathology/        # Failure taxonomy & medical-ontology detector
-│   ├── templates/        # 46 domain YAML templates (45 concrete domains + universal_generic)
+│   ├── templates/        # 48 domain YAML templates (47 concrete domains + universal_generic)
 │   └── schemas/          # Expansion system model & invariant registry schemas
 ├── .agents/skills/       # Native repo agent skills (invariant-translator)
 ├── schemas/              # Core dataset JSON schemas (V3.5.0 primary + V3.1.1/V2.1.0 legacy)
@@ -379,7 +400,7 @@ semantic_compiler_kernel/
 
 | Artifact | Path |
 |---|---|
-| Release manifest (V5.0.0) | `calibration_output/RELEASE_MANIFEST_V5_0_0.json` |
+| Release manifest (V5.1.0) | `calibration_output/RELEASE_MANIFEST_V5_1_0.json` |
 | Release manifest (V4.1.0) | `calibration_output/RELEASE_MANIFEST_V4_1_0.json` |
 | Release manifest (V4.0.0) | `calibration_output/RELEASE_MANIFEST_V4_0_0.json` |
 | Release manifest (V3.8.0) | `calibration_output/RELEASE_MANIFEST_V3_8_0.json` |

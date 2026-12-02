@@ -1,0 +1,193 @@
+# Structural template reviewed for the 5.1.0 integration on 2026-12-02.
+# The eight source entries remain PROPOSED_UNGRADED. Components are descriptive models,
+# not implemented statistical estimators, physical laws, or an authorization service.
+# Technical basis: ICI-C01-C08; public candidate derivative revision 0.2.2rc1.
+# Current bounded definitions and fixture scope are in the public candidate bundle.
+# This header is a YAML comment on purpose: template text is indexed for routing, and status
+# words such as "candidate" or "review" are not vocabulary of the subject.
+domain: coordination_coherence
+version: 1.0
+description: >
+  Coordination among agents that must keep the differences and independent correction
+  their work needs: agreement is measured apart from independent information, head-counts
+  carry their correlation, feedback carries its age, and a scalar summary neither replaces
+  its constituents nor permits acting.
+
+components:
+  - name: independent_first_pass
+    function: each agent answers without seeing the others, so agreement can be told apart from copying
+    criticality: high
+    medical_map: vaccination
+
+  - name: agreement_meter
+    function: measures agreement or phase alignment among answers as its own quantity, with its definition attached
+    criticality: medium
+    medical_map: diagnosis
+
+  - name: dependence_estimator
+    function: reports error correlation measured against independently established reference outcomes and, under a stated covariance model, a variance-equivalent sample count for the arithmetic mean beside the head-count
+    criticality: high
+    medical_map: diagnosis
+
+  - name: task_performance_probe
+    function: checks answers against a held-out reference whose correctness was established separately from the answers being assessed
+    criticality: high
+    medical_map: prognosis
+
+  - name: feedback_age_clock
+    function: stamps each observation and keeps delivery delay and update cadence, so staleness is known at the moment of acting
+    criticality: high
+    medical_map: homeostasis
+
+  - name: typed_cost_register
+    function: keeps each cost with its quantity type, unit, operation and any explicit conversion or normalization before costs are combined
+    criticality: medium
+    medical_map: homeostasis
+
+  - name: intervention_trial
+    function: compares a perturbation, noise level or schedule with controls under a declared objective and matched budget
+    criticality: medium
+    medical_map: treatment
+
+  - name: optimum_derivation_check
+    function: derives a claimed optimum from the stated dependencies and constraints, or evaluates it independently
+    criticality: medium
+    medical_map: diagnosis
+
+  - name: summary_decomposer
+    function: keeps the constituents, definitions and normalization beside any scalar summary; a rescaling stays a rescaling
+    criticality: high
+    medical_map: immune_system
+
+  - name: structured_challenge
+    function: agents contest a provisional answer and the counterexamples are kept with the result
+    criticality: high
+    medical_map: immune_system
+
+  - name: authorization_separator
+    function: external action depends on an applicable live scoped grant, never on a summary value alone
+    criticality: high
+    medical_map: quarantine
+
+relationships:
+  - from: independent_first_pass
+    to: agreement_meter
+    type: feeds
+  - from: independent_first_pass
+    to: dependence_estimator
+    type: feeds
+  - from: dependence_estimator
+    to: agreement_meter
+    type: annotates
+  - from: task_performance_probe
+    to: agreement_meter
+    type: contextualizes
+  - from: task_performance_probe
+    to: dependence_estimator
+    type: provides_reference_outcomes
+  - from: structured_challenge
+    to: agreement_meter
+    type: corrects
+  - from: feedback_age_clock
+    to: structured_challenge
+    type: gates
+  - from: intervention_trial
+    to: task_performance_probe
+    type: measured_by
+  - from: optimum_derivation_check
+    to: intervention_trial
+    type: constrains
+  - from: typed_cost_register
+    to: summary_decomposer
+    type: feeds
+  - from: summary_decomposer
+    to: authorization_separator
+    type: informs_without_permitting
+
+invariants:
+  - "Independent information and task performance are assessed apart from agreement or phase alignment."
+  - "Head-count alone does not establish independent corroboration; error correlation and the sampling method stay attached to it."
+  - "The finite variance-equivalent count N / (1 + (N - 1) rho) applies to an arithmetic mean under equal positive finite variances, a common admissible pairwise correlation, and a positive denominator. The zero-variance boundary is handled separately; this count is not a general measure of information."
+  - "A quantity defined from other quantities is not an independently measured outcome."
+  - "Feedback carries its observation moment, delivery delay and update cadence."
+  - "Work, heat, entropy production, duration and forecast error keep their quantity types and units; a combined score states its conversion or normalization and does not inherit a physical bound automatically."
+  - "A perturbation, noise level or schedule is preferred only when it beats a control under a declared objective."
+  - "A claimed optimum is derived from the stated dependencies or evaluated independently; a diagram does not supply the derivation."
+  - "Equal summaries do not establish equal ensembles, and a higher summary permits nothing."
+  - "Whether synchrony helps depends on the work: exact agreement can be correct, but shared outputs alone do not show independent corroboration."
+  - >
+    CONSCIOUSNESS_COGNITION_LINK: What the agents are all asked about
+    is the substrate; each agent's answer is cognition (terminal
+    output). Agreement among terminals does not show that each one
+    consulted the substrate independently.
+    Cross-ref: consciousness_cognition.yaml [DERIVED]
+  - >
+    CLIENT_SERVER_LINK: Ground truth and the declared objective =
+    server (L1); each agent's inference = rendering engine (L2);
+    shared summaries = client cache (L3); the aggregate answer =
+    avatar (L4). A stale or over-shared cache makes renders converge
+    with no new read from the server.
+    Cross-ref: client_server_reality.yaml [DERIVED]
+
+failure_modes:
+  - name: unanimity_as_corroboration
+    medical_map: metastasis
+    description: agents copy or converge on one answer and their agreement is treated as independent corroboration
+    indicators:
+      - agreement_without_independence_measure
+      - first_answers_shared_before_independent_pass
+
+  - name: correlated_headcount_inflation
+    medical_map: cancer
+    description: adding agents with correlated errors is reported as adding equivalent independent corroboration
+    indicators:
+      - confidence_scales_with_headcount
+      - no_dependence_estimate_beside_count
+
+  - name: self_referential_validation
+    medical_map: autoimmune
+    description: a relation is confirmed against quantities defined from it, or generated answers become their own reference labels
+    indicators:
+      - residual_term_absorbs_every_discrepancy
+      - no_held_out_target
+
+  - name: stale_feedback_overcorrection
+    medical_map: inflammation
+    description: an old observation is acted on as current, or a strong correction lands on a situation that has already changed
+    indicators:
+      - observation_without_timestamp_when_acting
+      - repeated_correction_of_corrected_condition
+
+  - name: untyped_cost_field
+    medical_map: chronic
+    description: physical cost, forecast error and disagreement are combined in one field with no units or conversion
+    indicators:
+      - subtraction_across_different_dimensions
+      - physical_bound_quoted_for_another_operation
+
+  - name: unearned_intervention_preference
+    medical_map: acute
+    description: a favoured ratio, noise spectrum or schedule is adopted without beating a control under a declared objective
+    indicators:
+      - optimum_without_objective_or_comparator
+      - result_transferred_between_unlike_ensembles
+
+  - name: summary_as_permission
+    medical_map: pathogen
+    description: a high or equal scalar summary is treated as permission to act, or as proof that two ensembles are the same
+    indicators:
+      - acting_on_summary_without_live_grant
+      - constituents_discarded_on_summarization
+
+architecture_patterns:
+  - name: independent_then_aggregate
+    medical_map: vaccination
+    description: independent first passes followed by aggregation; the reference arrangement for the value of initial independence
+
+  - name: early_share_with_agreement_checks
+    medical_map: diagnosis
+    description: a provisional answer is shared early and agreement is checked often; the arrangement used to measure convergence pressure
+
+  - name: independent_then_structured_challenge
+    medical_map: treatment
+    description: independent first passes followed by structured challenge with kept counterexamples; it must earn its result against the other two

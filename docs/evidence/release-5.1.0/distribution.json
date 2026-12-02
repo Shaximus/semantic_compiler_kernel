@@ -1,0 +1,335 @@
+{
+  "artifacts": {
+    "semantic_compiler_kernel-5.1.0-py3-none-any.whl": {
+      "bytes": 1804055,
+      "sha256": "f1304a33960d5c8bf495bfff4081d9aa1d866788c8e8691d50d293efa6ea5e80"
+    },
+    "semantic_compiler_kernel-5.1.0.tar.gz": {
+      "bytes": 1866903,
+      "sha256": "6256ecee0ebcdd5df2ebfd204d76318fa5486e0a6923c39c9cb38d6ee9c32064"
+    }
+  },
+  "checks": [
+    {
+      "check": "wheel built from the sdist has the same files as the wheel built from the tree",
+      "detail": "267 files; only in tree build: []; only in sdist build: []",
+      "passed": true
+    },
+    {
+      "check": "installed package is imported from the virtual environment, not the source tree",
+      "detail": "installed probe: <work>/venv/lib/python3.12/site-packages/semantic_compiler; source probe: <work>/source_pkg/semantic_compiler",
+      "passed": true
+    },
+    {
+      "check": "installed version matches pyproject.toml",
+      "detail": "installed 5.1.0, declared 5.1.0",
+      "passed": true
+    },
+    {
+      "check": "every module in the wheel imports",
+      "detail": "132 imported; failed: []",
+      "passed": true
+    },
+    {
+      "check": "installed compiled corpus matches its manifest",
+      "detail": "expected 69; installed report: {\"directory_present\": true, \"manifest_present\": true, \"expected\": 69, \"verified\": 69, \"missing\": [], \"hash_mismatch\": [], \"unlisted\": []}",
+      "passed": true
+    },
+    {
+      "check": "installed Domain Elevator has the same slots as the source tree",
+      "detail": "installed {'compiled_entry_slots': 69, 'domain_slots': 48, 'invariant_class_slots': 14}; source {'compiled_entry_slots': 69, 'domain_slots': 48, 'invariant_class_slots': 14}",
+      "passed": true
+    },
+    {
+      "check": "installed package compiles the probe inputs to the same decisions as the source tree",
+      "detail": "identical for all 5 inputs",
+      "passed": true
+    }
+  ],
+  "declared_version": "5.1.0",
+  "installed": {
+    "corpus": {
+      "directory_present": true,
+      "expected": 69,
+      "hash_mismatch": [],
+      "invalid_manifest": [],
+      "manifest_present": true,
+      "manifest_sha256": "066e8bf22fbd70c32f936cf0d9cdec3f8c90d9a6355058b4f3250f19ec1e4edd",
+      "missing": [],
+      "ok": true,
+      "size_mismatch": [],
+      "unlisted": [],
+      "verified": 69
+    },
+    "corpus_warnings": 0,
+    "decisions": {
+      "Apply SC-OMNI-001 to this reflected payload and report the dose threshold.": [
+        "NEEDS_REVISION",
+        "SILVER",
+        "soul_bomb_sovereignty"
+      ],
+      "PagedAttention uses a block table.": [
+        "NEEDS_REVISION",
+        "SILVER",
+        "kv_cache_inference"
+      ],
+      "SC-SOV-TRADE-001: verify the bilateral receipt and the delegation chain.": [
+        "NEEDS_REVISION",
+        "SILVER",
+        "trust_chain"
+      ],
+      "The meeting moved to Thursday.": [
+        "PASS_THROUGH",
+        "BRONZE",
+        null
+      ],
+      "Under SC-HS-001 the Hubble radius equals the Schwarzschild radius in flat FLRW.": [
+        "COMPILED",
+        "SILVER",
+        "client_server_reality"
+      ]
+    },
+    "location": "<work>/venv/lib/python3.12/site-packages/semantic_compiler",
+    "modules_failed": [],
+    "modules_imported": 132,
+    "python": "3.12.16",
+    "slots": {
+      "compiled_entry_slots": 69,
+      "domain_slots": 48,
+      "invariant_class_slots": 14
+    },
+    "version": "5.1.0"
+  },
+  "offline": false,
+  "ok": true,
+  "scope": "Fresh online build/install check for the source-minimized 5.1.0 implementation. Local work paths are display-redacted. Final validation receipt edits do not alter runtime code; exact PR-head CI is checked separately.",
+  "source": {
+    "corpus": {
+      "directory_present": true,
+      "expected": 69,
+      "hash_mismatch": [],
+      "invalid_manifest": [],
+      "manifest_present": true,
+      "manifest_sha256": "066e8bf22fbd70c32f936cf0d9cdec3f8c90d9a6355058b4f3250f19ec1e4edd",
+      "missing": [],
+      "ok": true,
+      "size_mismatch": [],
+      "unlisted": [],
+      "verified": 69
+    },
+    "corpus_warnings": 0,
+    "decisions": {
+      "Apply SC-OMNI-001 to this reflected payload and report the dose threshold.": [
+        "NEEDS_REVISION",
+        "SILVER",
+        "soul_bomb_sovereignty"
+      ],
+      "PagedAttention uses a block table.": [
+        "NEEDS_REVISION",
+        "SILVER",
+        "kv_cache_inference"
+      ],
+      "SC-SOV-TRADE-001: verify the bilateral receipt and the delegation chain.": [
+        "NEEDS_REVISION",
+        "SILVER",
+        "trust_chain"
+      ],
+      "The meeting moved to Thursday.": [
+        "PASS_THROUGH",
+        "BRONZE",
+        null
+      ],
+      "Under SC-HS-001 the Hubble radius equals the Schwarzschild radius in flat FLRW.": [
+        "COMPILED",
+        "SILVER",
+        "client_server_reality"
+      ]
+    },
+    "location": "<work>/source_pkg/semantic_compiler",
+    "modules_failed": [
+      [
+        "semantic_compiler.tests.expansion.test_calibration_corpus",
+        "ModuleNotFoundError",
+        "No module named 'scripts'"
+      ],
+      [
+        "semantic_compiler.tests.expansion.test_candidate_domains_20261202",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.expansion.test_cellular_middlebox_template",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.expansion.test_consciousness_cognition",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.expansion.test_corpus",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.expansion.test_gem_decode",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.expansion.test_gem_forge_corpus_pin",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.expansion.test_gem_mapper_hardening",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.expansion.test_medical_ontology_review",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.expansion.test_numerology_astrology_domains",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.expansion.test_party_value_optimizer",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.expansion.test_poe_chaos_inoculation_template",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.expansion.test_poe_ci_reference_model",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.reference.sc_mafuba_001",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.reference.sc_tol_001.fixtures",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.reference.scc_001",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.reference.scc_001_ac",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.test_api_summary_v1",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.test_domain_elevator",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.test_domain_expansion_and_invariants",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.test_domain_inventory",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.test_kernel_mobile_decision_paths",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.test_measurement_applicability",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.test_router_inventory_growth",
+        "ModuleNotFoundError",
+        "No module named 'scripts'"
+      ],
+      [
+        "semantic_compiler.tests.test_sc_mafuba_001_reference",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.test_sc_sov_trade_001",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.test_sc_sov_trade_001_adversarial",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.test_sc_tol_001_acceptance",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.test_sc_tol_001_kernel",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.test_sc_tol_001_rc6",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.test_sc_tol_001_rc7",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.test_scc_001_ac_anti_capture",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.test_scc_001_reference",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ],
+      [
+        "semantic_compiler.tests.test_score_provenance",
+        "ModuleNotFoundError",
+        "No module named 'pytest'"
+      ],
+      [
+        "semantic_compiler.tests.test_soul_bomb_and_sao_lineup",
+        "ModuleNotFoundError",
+        "No module named 'tests'"
+      ]
+    ],
+    "modules_imported": 231,
+    "python": "3.12.16",
+    "slots": {
+      "compiled_entry_slots": 69,
+      "domain_slots": 48,
+      "invariant_class_slots": 14
+    },
+    "version": "5.1.0"
+  }
+}

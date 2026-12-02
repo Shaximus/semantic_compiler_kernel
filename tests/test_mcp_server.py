@@ -19,7 +19,7 @@ REPO = Path(__file__).resolve().parent.parent
 SAMPLE = "The GPU is the weapon; support gems consume VRAM."
 
 try:
-    import mcp  # noqa: F401
+    from mcp.server.mcpserver import MCPServer  # noqa: F401
 
     HAVE_MCP = True
 except ImportError:  # pragma: no cover

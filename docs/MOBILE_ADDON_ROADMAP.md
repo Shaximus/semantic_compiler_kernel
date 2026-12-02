@@ -18,7 +18,7 @@ Every statement below is tagged:
 |---|---|---|
 | Language / runtime | Pure Python, `requires-python >=3.10`. No C extensions in the repo itself. | [Code] `pyproject.toml` |
 | Runtime deps | `jsonschema>=4.0`, `PyYAML>=6.0`. `jsonschema` pulls `referencing`, `attrs`, `jsonschema-specifications` and **`rpds-py` (a Rust native extension)**. | [Measured] venv `pip list` |
-| Where deps are used | `jsonschema` validates templates/schemas (`expansion/schema/*`, `expansion/gem_decode/schema.py`, `core/dataset.py`). `PyYAML` loads the 46 domain templates (`expansion/templates/*.yaml`). | [Code] |
+| Where deps are used | `jsonschema` validates templates/schemas (`expansion/schema/*`, `expansion/gem_decode/schema.py`, `core/dataset.py`). `PyYAML` loads the 48 domain templates (`expansion/templates/*.yaml`). | [Code] |
 | Network / process I/O | No `requests`/`urllib`/`socket`/`subprocess` use in library code. Fully offline-capable. | [Code] grep over non-test `.py` |
 | Models / ML | None. The pipeline is deterministic rule/regex/graph logic — no weights, no GPU, no LLM calls. | [Code] `core/pipeline.py`, `extraction/*` |
 | Public entry point | `semantic_compiler.compile_semantic_packet(input_text, registry=None, context=None, mode="AUTO") -> SemanticPacket`; `SemanticPacket.to_dict()`; `semantic_compiler.expansion.decompress(packet)`. | [Code] `__init__.py`, `core/pipeline.py:1101`, `core/packet.py:186` |
@@ -65,7 +65,7 @@ Grounded in the current pipeline stages (`core/pipeline.py`):
 
 1. **Pre-prompt compiler** — run `compile_semantic_packet(user_text)` before the LLM call; inject a compact summary (decision, selected target domain, contradictions, unknowns, category errors) into the system prompt or as a tool result.
 2. **Post-response audit** — compile the model's answer and surface the gate results (`testimony_integrity_gate`, `causal_analysis`, `contradictions`, `category_errors`) as a "reasoning check" badge.
-3. **Domain router** — `expansion.decompress()` / the Domain Elevator (`expansion/elevator.py`) picks one of 46 domain templates; host apps can use that to pick prompts, tools, or specialist models.
+3. **Domain router** — `expansion.decompress()` / the Domain Elevator (`expansion/elevator.py`) picks one of 48 domain templates; host apps can use that to pick prompts, tools, or specialist models.
 4. **Dataset tap** — `core/dataset.py` already emits SFT/DPO rows with redaction; an opt-in "export my compiled sessions" feature for fine-tuning.
 
 **Required API work before any SDK [Code-grounded]:**

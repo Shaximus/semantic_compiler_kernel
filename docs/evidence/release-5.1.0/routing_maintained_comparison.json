@@ -1,0 +1,94 @@
+{
+  "baseline_commit": "750a6aafa6ad464641d6c534d606032f735acd8e",
+  "baseline_version": "5.0.0",
+  "release_version": "5.1.0",
+  "scope": "Fresh-interpreter compiler snapshots of four maintained calibration datasets and routing/mobile fixtures. Source text only, AUTO mode, no historical context injection. Inputs are identified by SHA-256; source paragraphs and review prose are omitted. This measures behavior on these inputs, not general semantic correctness, export admission or repair-text validity.",
+  "tool": "scripts/routing_regression_snapshot.py",
+  "baseline_prompts": 467,
+  "release_prompts": 477,
+  "common": 467,
+  "new": 10,
+  "removed": 0,
+  "baseline_fingerprint": "43a211a665a86604a607a74c66f88c816db89d2d17427f2252b2016770982438",
+  "release_fingerprint": "860be452d28544a914b5fb35eec338fa87361f74e51ccea54f6b7dec79ac0a09",
+  "changed_existing": [
+    {
+      "sha256": "030795e8343d2f869eafe565109e5a0237f0dd1dd3f0b81057c0b916953ee6d4",
+      "changed": {
+        "dataset_tier": [
+          "REJECT",
+          "GOLD"
+        ],
+        "selected_target": [
+          null,
+          "client_server_reality"
+        ],
+        "structural_fit": [
+          null,
+          0.65
+        ]
+      },
+      "decision_before": "REJECT",
+      "decision_after": "REJECT",
+      "semantic_error_before": "PHYSICAL_CATEGORY_ERROR",
+      "semantic_error_after": "PHYSICAL_CATEGORY_ERROR"
+    },
+    {
+      "sha256": "99299536211af53c5023e98861e93bb639e64836b6630421ae024e704491ee35",
+      "changed": {
+        "dataset_tier": [
+          "BRONZE",
+          "SILVER"
+        ],
+        "decision": [
+          "AMBIGUOUS",
+          "COMPILED"
+        ],
+        "route_to": [
+          [
+            "HOST_CLARIFY"
+          ],
+          []
+        ],
+        "selected_target": [
+          null,
+          "numerology"
+        ],
+        "structural_fit": [
+          null,
+          0.65
+        ]
+      },
+      "decision_before": "AMBIGUOUS",
+      "decision_after": "COMPILED",
+      "semantic_error_before": null,
+      "semantic_error_after": null
+    },
+    {
+      "sha256": "a784436379afa3eea35ff75e7827f01ba4b1d141e929a992230536d52da7d9ad",
+      "changed": {
+        "selected_target": [
+          "organizational",
+          "astrology"
+        ]
+      },
+      "decision_before": "NEEDS_REVISION",
+      "decision_after": "NEEDS_REVISION",
+      "semantic_error_before": null,
+      "semantic_error_after": null
+    }
+  ],
+  "added_prompt_sha256": [
+    "0f85fd0b6407b60ff1ab8a8d41ee8f7eb7f669d42cb334ccc3d3ade423dbc36f",
+    "381db19344528b064f0308aefcd3da2dfd11adc93e4ba9af0b6cec520ec92168",
+    "6d068e058e7fb54abd897abd0a749aa3de9f9119fad20fe70031391c5bfb1538",
+    "8737e03d5fe00a5f5c28dd027fb46b70407b3783dcab55084713b4c43d65e596",
+    "9a6bd22d98c8146d2b9c68d62883ad6bbf2eacd8ed2c6d115014018bbc3cf4d9",
+    "a26eb87a4978e6e7b91187b099b61f21187fa9cd02f4d864ecc09eb86424b15c",
+    "a36f3c7fa12819ea8f17c858d245ed9b4faca67a54d0af5eb4725cd360224bf9",
+    "da4dc77f2a25b6c5d7762c0399a3a8ec7eb3ef1c87c06ef95ef002a622b090f2",
+    "ed1c79d6d401e668d986b9c158f866fa9c6fe72fd5858f8e1a57acd82df0b2fd",
+    "ee0f3e66fb86423073a8aabfbb5bb828d18247f729e12e75a2f451704c85a425"
+  ],
+  "removed_prompt_sha256": []
+}

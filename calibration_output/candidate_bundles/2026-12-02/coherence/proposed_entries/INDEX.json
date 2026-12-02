@@ -1,0 +1,116 @@
+{
+  "generated": "2026-12-02T00:00:00Z",
+  "status": "PROPOSED_UNGRADED",
+  "revision": "0.2.2rc1",
+  "publication_scope": "SOURCE_MINIMIZED_PUBLIC_DERIVATIVE",
+  "entries": [
+    {
+      "entry_id": "PC-20261202-ICI-C01",
+      "label": "ICI-C01",
+      "title": "Coordination retains distinct measurements",
+      "entry_revision": "0.2.2rc1",
+      "claims": 4,
+      "records": 3,
+      "records_computed": 2,
+      "review_cases": 3,
+      "review_cases_computed": 2,
+      "semantic_cases_executed": 0
+    },
+    {
+      "entry_id": "PC-20261202-ICI-C02",
+      "label": "ICI-C02",
+      "title": "Variance-equivalent counts retain their covariance model",
+      "entry_revision": "0.2.2rc1",
+      "claims": 4,
+      "records": 3,
+      "records_computed": 2,
+      "review_cases": 3,
+      "review_cases_computed": 2,
+      "semantic_cases_executed": 0
+    },
+    {
+      "entry_id": "PC-20261202-ICI-C03",
+      "label": "ICI-C03",
+      "title": "Definitions retain dependency direction",
+      "entry_revision": "0.2.2rc1",
+      "claims": 4,
+      "records": 3,
+      "records_computed": 2,
+      "review_cases": 3,
+      "review_cases_computed": 2,
+      "semantic_cases_executed": 0
+    },
+    {
+      "entry_id": "PC-20261202-ICI-C04",
+      "label": "ICI-C04",
+      "title": "Feedback age is interpreted within declared dynamics",
+      "entry_revision": "0.2.2rc1",
+      "claims": 4,
+      "records": 2,
+      "records_computed": 1,
+      "review_cases": 2,
+      "review_cases_computed": 1,
+      "semantic_cases_executed": 0
+    },
+    {
+      "entry_id": "PC-20261202-ICI-C05",
+      "label": "ICI-C05",
+      "title": "Costs retain units and physical assumptions",
+      "entry_revision": "0.2.2rc1",
+      "claims": 4,
+      "records": 2,
+      "records_computed": 1,
+      "review_cases": 2,
+      "review_cases_computed": 1,
+      "semantic_cases_executed": 0
+    },
+    {
+      "entry_id": "PC-20261202-ICI-C06",
+      "label": "ICI-C06",
+      "title": "Interventions are compared under stated objectives",
+      "entry_revision": "0.2.2rc1",
+      "claims": 5,
+      "records": 4,
+      "records_computed": 2,
+      "review_cases": 3,
+      "review_cases_computed": 2,
+      "semantic_cases_executed": 0
+    },
+    {
+      "entry_id": "PC-20261202-ICI-C07",
+      "label": "ICI-C07",
+      "title": "An optimum follows from specified dependencies",
+      "entry_revision": "0.2.2rc1",
+      "claims": 5,
+      "records": 4,
+      "records_computed": 3,
+      "review_cases": 4,
+      "review_cases_computed": 3,
+      "semantic_cases_executed": 0
+    },
+    {
+      "entry_id": "PC-20261202-ICI-C08",
+      "label": "ICI-C08",
+      "title": "Scalar summaries retain components and permissions",
+      "entry_revision": "0.2.2rc1",
+      "claims": 5,
+      "records": 3,
+      "records_computed": 2,
+      "review_cases": 3,
+      "review_cases_computed": 2,
+      "semantic_cases_executed": 0
+    }
+  ],
+  "fixtures": [
+    "antiphase",
+    "compression",
+    "correlation",
+    "delay_stability",
+    "landauer",
+    "laplacian_scaling",
+    "noise_controls",
+    "objective",
+    "schedules",
+    "tautology"
+  ]
+}

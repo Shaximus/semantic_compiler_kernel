@@ -1883,6 +1883,7 @@ class DomainElevator:
 
         t0 = time.perf_counter()
         # Discriminative routing verdict over the same index (outside the lock).
+        from semantic_compiler.expansion import _domain_subject_eligible
         from semantic_compiler.expansion.router import ABSTAIN, ENTRY_LIFT_TIE_RATIO, DomainRouter, _is_filler
 
         pre_ready = self._ensure_ready()
@@ -1958,6 +1959,8 @@ class DomainElevator:
                 if slot.kind == "domain":
                     if slot.key == "universal_generic" and not explicit_generic:
                         continue
+                    if not _domain_subject_eligible(slot.key, query_text):
+                        continue
                     domain_hits.append((score, sid))
                 elif slot.kind == "compiled_entry":
                     entry_hits.append((score, sid))
@@ -1982,6 +1985,10 @@ class DomainElevator:
                 top_entry_score, top_entry_sid = (lift_hits or entry_hits)[0]
                 top_entry_id = self._slots[top_entry_sid].key
                 hint_domain = self._entry_to_domain_hint.get(top_entry_id)
+                # A compiled-entry lift must not reintroduce a domain excluded
+                # by the same subject gate used by the statistical router.
+                if hint_domain and not _domain_subject_eligible(hint_domain, query_text):
+                    hint_domain = None
                 # EXPLICIT_ONLY entries lift their home domain only when the query names the ID
                 # (same rule as DomainRouter's entry lift): "swim trunks" must not lift it.
                 if (hint_domain

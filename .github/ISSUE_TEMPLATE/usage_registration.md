@@ -8,6 +8,6 @@ Registration is voluntary. Opening this issue does not grant a commercial licens
 
 - **Organization or product name:**
 - **How you are using this repository** (library / templates / hosted or SaaS service / training or fine-tuning / other):
-- **License path:** AGPL-3.0 compliance (including source disclosure for network use) / seeking a commercial license / not sure
+- **License path:** AGPL-3.0 compliance (including Section 13's source offer where applicable) / seeking a commercial license / not sure
 - **Contact for licensing or payment questions:**
 - **Anything else you want the author to know:**
