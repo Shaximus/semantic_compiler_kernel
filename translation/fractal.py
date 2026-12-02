@@ -232,6 +232,7 @@ def translate_across_scales(
         "source_implementation": source_impl,
         "target_implementation": target_impl,
         "mapping_class": MappingClass.STRUCTURAL_ANALOGY.name,
+        "declared_class": MappingClass.STRUCTURAL_ANALOGY.name,
         "preserved_invariants": [
             f"Function: {source_department.name}",
             "Required by any system of sufficient complexity",

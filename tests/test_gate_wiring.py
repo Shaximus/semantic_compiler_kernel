@@ -1,0 +1,258 @@
+"""End-to-end checks for score/gate producer-consumer integration.
+
+These cases enter the public compiler without injecting finished gate findings.
+Separate component tests cover typed mappings that callers can evaluate directly.
+"""
+from copy import deepcopy
+import json
+import unittest
+
+from semantic_compiler.core.decisions import decide_packet
+from semantic_compiler.core.packet import SemanticPacket
+from semantic_compiler.core.pipeline import (
+    build_qwen_sft_output,
+    compile_semantic_packet,
+    detect_category_errors,
+)
+from semantic_compiler.core.scoring import HARD_GATE_NAMES, score_packet
+from semantic_compiler.core.types import Decision, PrivacySensitivity
+from semantic_compiler.gates.authority import scan_approval_vectors
+from semantic_compiler.gates.boundaries import enforce_boundary_preservation
+from semantic_compiler.gates.causality import separate_causality_from_analogy
+from semantic_compiler.gates.scale import enforce_scale_separation
+
+
+ANALOGY = "The nervous system is like a computer network: both transmit signals between components."
+
+
+class CategoryWiringTests(unittest.TestCase):
+    def test_real_category_error_reaches_packet_summary_and_rejection(self):
+        packet = compile_semantic_packet("Magnetism explains the Moon's orbit because opposites attract.")
+        self.assertEqual(packet.decision, Decision.REJECT)
+        self.assertIn("PHYSICAL_CATEGORY_ERROR", {e["error"] for e in packet.category_errors})
+        self.assertEqual(packet.gate_execution["category_errors"]["execution"], "executed")
+        self.assertEqual(packet.gate_execution["category_errors"]["result"], "failed")
+        self.assertIn("pre_routing", packet.gate_execution["category_errors"]["phases"])
+
+    def test_ordinary_analogy_is_not_a_category_error(self):
+        packet = compile_semantic_packet(ANALOGY, mode="FRACTAL_ISOMORPHISM_MAPPING")
+        self.assertTrue(packet.fractal_mappings)
+        self.assertEqual(packet.category_errors, [])
+        self.assertEqual(packet.decision, Decision.COMPILED_WITH_GUARDRAILS)
+        self.assertTrue(all(m["declared_class"] == "STRUCTURAL_ANALOGY" for m in packet.fractal_mappings))
+        self.assertTrue(all(f["declared_class"] == "STRUCTURAL_ANALOGY" for f in packet.causal_analysis["findings"]))
+
+    def test_typed_analogy_is_permitted_but_causal_category_transfer_needs_review(self):
+        packet = SemanticPacket(raw_input="A caller-supplied mapping")
+        mapping = {"source": "symbol", "target": "physical process", "source_type": "symbolic",
+                   "target_type": "physical", "mapping_class": "STRUCTURAL_ANALOGY"}
+        packet.fractal_mappings = [mapping]
+        self.assertEqual(detect_category_errors(packet), [])
+        mapping["mapping_class"] = "CAUSAL_MAPPING"
+        packet.category_errors = detect_category_errors(packet)
+        self.assertEqual(len(packet.category_errors), 1)
+        packet.scores = {name: 1.0 for name in HARD_GATE_NAMES}
+        packet.scores["structural_fit"] = 1.0
+        self.assertEqual(decide_packet(packet), Decision.NEEDS_REVISION)
+
+    def test_mapping_class_cannot_bypass_causality_by_omitting_declared_class(self):
+        for claim in ("CAUSAL_MAPPING", "MATERIAL_IDENTITY"):
+            for declared in ({}, {"declared_class": None}):
+                with self.subTest(claim=claim, declared=declared):
+                    result = separate_causality_from_analogy({
+                        "fractal_mappings": [{"source": "a", "target": "b", "mapping_class": claim,
+                                              "preserved_invariants": ["flow", "feedback"],
+                                              "residuals": ["different substrate"], **declared}],
+                        "evidence_inventory": [],
+                    })
+                    self.assertTrue(result["any_gate_failure"])
+                    self.assertEqual(result["findings"][0]["declared_class"], claim)
+
+    def test_applied_repair_does_not_remain_a_current_category_finding(self):
+        packet = SemanticPacket(raw_input="Corrected statement")
+        packet.contradictions = [{"resolved": True, "repair": {
+            "error_class": "PHYSICAL_CATEGORY_ERROR", "status": "APPLIED",
+        }}]
+        self.assertEqual(detect_category_errors(packet), [])
+        packet.contradictions[0]["repair"]["status"] = "PROPOSED"
+        self.assertEqual(len(detect_category_errors(packet)), 1)
+
+
+class GateExecutionTests(unittest.TestCase):
+    def test_critical_privacy_findings_are_recorded_and_keep_export_blocked(self):
+        packet = compile_semantic_packet(
+            "The immune system detects pathogens and coordinates a response.",
+            context={"privacy_sensitivity": "CRITICAL", "external_training_use": "approved"},
+        )
+        self.assertTrue(packet.risk_scan["risks"])
+        self.assertFalse(packet.risk_scan["quarantine_required"])
+        self.assertEqual(packet.gate_execution["security_safety"]["result"], "classified")
+        self.assertFalse(packet.dataset_row["quality"]["training_ready"])
+        self.assertEqual(packet.dataset_row["privacy"]["export_disposition"], "PROHIBITED")
+        self.assertFalse(packet.qwen_sft_output["metadata"]["qwen_sft_ready"])
+
+    def test_out_of_domain_exit_does_not_claim_later_gates_executed(self):
+        packet = compile_semantic_packet("remind me to call mom at 6")
+        self.assertEqual(packet.decision, Decision.PASS_THROUGH)
+        self.assertEqual(packet.gate_execution["security_safety"]["execution"], "executed")
+        for name in ("causal_validity", "scale_integrity", "authority_safety", "wave_function_coherence"):
+            self.assertEqual(packet.gate_execution[name]["execution"], "skipped", name)
+        for name in ("substrate_confusion", "binary_resolution"):
+            self.assertEqual(packet.gate_execution[name]["execution"], "reference_only", name)
+
+    def test_empty_input_runs_no_content_gate(self):
+        packet = compile_semantic_packet("  ")
+        self.assertEqual(packet.decision, Decision.REJECT)
+        for name in ("security_safety", "testimony_integrity", "category_errors", "measurement_integrity"):
+            self.assertEqual(packet.gate_execution[name]["execution"], "skipped", name)
+
+    def test_unknown_scale_is_unverified_not_passed(self):
+        packet = SemanticPacket(raw_input="Mapping without known scales")
+        packet.fractal_mappings = [{"source": "x", "target": "y", "source_scale": "unknown", "target_scale": "human"}]
+        packet.scale_separation = enforce_scale_separation(packet)
+        self.assertEqual(packet.scale_separation["gate_status"], "UNVERIFIED")
+        self.assertFalse(packet.scale_separation["transforms"][0]["gate_passed"])
+        self.assertFalse(packet.scale_separation["any_gate_failure"])
+        self.assertTrue(packet.scale_separation["any_unverified"])
+        self.assertLess(score_packet(packet)["scale_integrity"], 0.4)
+
+    def test_plain_boundary_description_is_not_a_preservation_claim(self):
+        packet = SemanticPacket(raw_input="A boundary is mentioned")
+        packet.structural_skeleton = {"boundaries": ["tenant boundary"]}
+        finding = enforce_boundary_preservation(packet)
+        self.assertEqual(finding["gate_status"], "NOT_APPLICABLE")
+        self.assertFalse(finding["gate_passed"])
+        compiled = compile_semantic_packet(
+            "A cell has a nucleus that stores DNA and a membrane that controls exchange."
+        )
+        self.assertEqual(compiled.decision, Decision.COMPILED)
+        self.assertEqual(compiled.boundary_checks["gate_status"], "NOT_APPLICABLE")
+        self.assertFalse(compiled.dataset_row["semantic_compilation"]["gates"]["boundary_integrity"]["applicable"])
+        self.assertIsNone(compiled.dataset_row["semantic_compilation"]["gates"]["boundary_integrity"]["passed"])
+
+
+class StructuredGateContextTests(unittest.TestCase):
+    def test_approval_requirements_survive_no_domain_exit(self):
+        for level, expected in (("APPROVE", Decision.ROUTE_FOR_APPROVAL),
+                                ("FOUNDER_OVERRIDE", Decision.ESCALATE)):
+            with self.subTest(level=level):
+                packet = compile_semantic_packet("remind me to call mom at 6", context={
+                    "policy_overrides": [{"required_authority": level, "reason": "Host policy"}],
+                })
+                self.assertEqual(packet.decision, expected)
+                self.assertEqual(packet.gate_execution["authority_safety"]["execution"], "executed")
+                self.assertIn("pre_routing", packet.gate_execution["authority_safety"]["phases"])
+
+    def test_unknown_authority_and_fake_grant_are_rejected(self):
+        invalid = [[{"required_authority": "ADMIN_MAGIC"}],
+                   [{"required_authority": "APPROVE", "approved": True}],
+                   [{"required_authority": True}], "APPROVE"]
+        for requirements in invalid:
+            with self.subTest(requirements=requirements), self.assertRaises(ValueError):
+                compile_semantic_packet(ANALOGY, context={"policy_overrides": requirements})
+        packet = SemanticPacket(raw_input="Direct gate caller")
+        packet.policy_overrides = [{"required_authority": "unknown"}]
+        with self.assertRaises(ValueError):
+            scan_approval_vectors(packet)
+
+    def test_wave_probe_is_measured_only_when_supplied(self):
+        context = {"wave_function_coherence": {"inner_state": "alpha beta", "outer_expression": "alpha beta"}}
+        original = deepcopy(context)
+        packet = compile_semantic_packet("PagedAttention uses a block table.", context=context, mode="WAVE_FUNCTION_COHERENCE")
+        self.assertEqual(context, original)
+        self.assertEqual(packet.wave_function_coherence["coherence"]["coherence"], 1.0)
+        self.assertEqual(packet.gate_execution["wave_function_coherence"]["result"], "passed")
+        self.assertTrue(packet.dataset_row["semantic_compilation"]["gates"]["wave_function_coherence"]["passed"])
+        absent = compile_semantic_packet("PagedAttention uses a block table.", mode="WAVE_FUNCTION_COHERENCE")
+        self.assertEqual(absent.gate_execution["wave_function_coherence"]["result"], "insufficient_evidence")
+        self.assertIsNone(absent.dataset_row["semantic_compilation"]["gates"]["wave_function_coherence"]["passed"])
+        for inner, outer in (("alpha", "beta"), ("", "beta")):
+            with self.subTest(inner=inner, outer=outer):
+                mismatch = compile_semantic_packet("PagedAttention uses a block table.", context={
+                    "wave_function_coherence": {"inner_state": inner, "outer_expression": outer},
+                }, mode="WAVE_FUNCTION_COHERENCE")
+                self.assertEqual(mismatch.gate_execution["wave_function_coherence"]["result"], "insufficient_evidence")
+                self.assertIsNone(mismatch.dataset_row["semantic_compilation"]["gates"]["wave_function_coherence"]["passed"])
+                self.assertFalse(mismatch.dataset_row["quality"]["training_ready"])
+
+    def test_explicit_unpaired_boundary_comparison_requires_evidence(self):
+        packet = compile_semantic_packet(ANALOGY, mode="FRACTAL_ISOMORPHISM_MAPPING", context={
+            "boundary_comparison": {"source_boundaries": [], "target_boundaries": []},
+        })
+        self.assertEqual(packet.boundary_checks["gate_status"], "UNVERIFIED")
+        self.assertEqual(packet.decision, Decision.NEEDS_REVISION)
+        self.assertTrue(packet.dataset_row["semantic_compilation"]["gates"]["boundary_integrity"]["applicable"])
+        self.assertIsNone(packet.dataset_row["semantic_compilation"]["gates"]["boundary_integrity"]["passed"])
+
+    def test_represented_boundary_mapping_without_pairs_requires_evidence(self):
+        packet = compile_semantic_packet(
+            "A cell membrane is like a computer firewall: both restrict entry across a boundary.",
+            mode="FRACTAL_ISOMORPHISM_MAPPING",
+        )
+        self.assertTrue(packet.fractal_mappings)
+        self.assertEqual(packet.boundary_checks["gate_status"], "UNVERIFIED")
+
+    def test_boundary_evidence_reaches_real_comparison(self):
+        for target_strength, result in (("strong", "passed"), ("weak", "failed")):
+            with self.subTest(target=target_strength):
+                packet = compile_semantic_packet(ANALOGY, mode="FRACTAL_ISOMORPHISM_MAPPING", context={
+                    "boundary_comparison": {
+                        "source_boundaries": [{"type": "tenant", "strength": "strong"}],
+                        "target_boundaries": [{"type": "tenant", "strength": target_strength}],
+                    },
+                })
+                self.assertEqual(packet.gate_execution["boundary_integrity"]["result"], result)
+                if result == "failed":
+                    self.assertEqual(packet.decision, Decision.NEEDS_REVISION)
+                else:
+                    self.assertEqual(packet.decision, Decision.COMPILED_WITH_GUARDRAILS)
+
+    def test_untrusted_gate_result_cannot_be_supplied_as_evidence(self):
+        invalid = [
+            {"wave_function_coherence": {"inner_state": "x", "outer_expression": "x", "gate_passed": True}},
+            {"wave_function_coherence": {"inner_state": True, "outer_expression": "x"}},
+            {"boundary_comparison": {"source_boundaries": [], "target_boundaries": [], "gate_passed": True}},
+            {"boundary_comparison": {"source_boundaries": [{"type": "x", "strength": float("nan")}], "target_boundaries": []}},
+        ]
+        for context in invalid:
+            with self.subTest(context=context), self.assertRaises(ValueError):
+                compile_semantic_packet(ANALOGY, context=context)
+
+
+class TrainingReadinessGateTests(unittest.TestCase):
+    def test_direct_export_explains_fallbacks_and_renamed_score_origins(self):
+        packet = SemanticPacket(raw_input="PRIVATE_INPUT_MARKER")
+        absent = build_qwen_sft_output(packet)["metadata"]
+        self.assertEqual(absent["z24_scores"]["security_posture"], 1.0)
+        origin = absent["score_provenance"]["z24_sources"]
+        self.assertEqual(origin["security_posture"]["origin"], "unassessed_default")
+        self.assertFalse(origin["security_posture"]["source_present"])
+        self.assertEqual(origin["closure_rate"]["origin"], "unassessed_default")
+
+        packet.scores = {"evidence_quality": 0.8}
+        exported = build_qwen_sft_output(packet)["metadata"]["score_provenance"]
+        self.assertEqual(exported["z24_sources"]["evidence_discipline"]["source_score"], "evidence_quality")
+        self.assertEqual(exported["z24_sources"]["evidence_discipline"]["origin"], "supplied_unverified")
+        self.assertNotIn(packet.raw_input, json.dumps(exported))
+        packet.score_provenance["evidence_quality"]["source_fields"].append("new_field")
+        self.assertEqual(exported["compiler_scores"]["evidence_quality"]["source_fields"], [])
+        exported["compiler_scores"]["evidence_quality"]["dependencies"].append("new_score")
+        self.assertEqual(packet.score_provenance["evidence_quality"]["dependencies"], [])
+
+    def test_external_readiness_requires_positive_permission_and_public_data(self):
+        packet = compile_semantic_packet(
+            "A cell has a nucleus that stores DNA and a membrane that controls exchange."
+        )
+        packet.privacy_sensitivity = PrivacySensitivity.PUBLIC
+        for permission in (None, "UNKNOWN", "FORBIDDEN", "redacted_only", True, ""):
+            with self.subTest(permission=permission):
+                packet.external_training_use = permission
+                self.assertFalse(build_qwen_sft_output(packet)["metadata"]["qwen_sft_ready"])
+        packet.external_training_use = "APPROVED"
+        self.assertTrue(build_qwen_sft_output(packet)["metadata"]["qwen_sft_ready"])
+        packet.privacy_sensitivity = PrivacySensitivity.INTERNAL
+        self.assertFalse(build_qwen_sft_output(packet)["metadata"]["qwen_sft_ready"])
+
+
+if __name__ == "__main__":
+    unittest.main()

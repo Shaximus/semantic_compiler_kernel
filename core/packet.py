@@ -117,10 +117,15 @@ class SemanticPacket:
     scale_separation: dict[str, Any] = field(default_factory=dict)
     boundary_checks: dict[str, Any] = field(default_factory=dict)
     measurement_integrity: dict[str, Any] = field(default_factory=dict)
+    # Execution/applicability records are distinct from numeric gate scores.
+    # A catalog connection or a reference result is not automatic execution.
+    gate_execution: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     # --- v2.0 gate additions ---
     wave_function_coherence: dict[str, Any] = field(default_factory=dict)
     cosmological_anchors: list[dict[str, Any]] = field(default_factory=list)
+    substrate_sovereignty: dict[str, Any] = field(default_factory=dict)
+    corpus_completeness: dict[str, Any] = field(default_factory=dict)
 
     # --- Adversarial reasoning ---
     contradictions: list[dict[str, Any]] = field(default_factory=list)
@@ -148,6 +153,10 @@ class SemanticPacket:
 
     # --- Scoring and decision ---
     scores: dict[str, float] = field(default_factory=dict)
+    # Score values retain their existing API. Metadata records whether each
+    # value is an unassessed default, a rule result, a supplied value or a
+    # composite; none of these origins establishes empirical calibration.
+    score_provenance: dict[str, dict[str, Any]] = field(default_factory=dict)
     decision: Optional[Decision] = None
     route_to: list[str] = field(default_factory=list)
     next_questions: list[str] = field(default_factory=list)

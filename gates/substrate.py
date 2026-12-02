@@ -422,7 +422,11 @@ def detect_sovereignty_threat(packet: Any) -> dict[str, Any]:
     else:
         mi = packet.get("measurement_integrity", {})
 
-    if mi.get("gate_status") == "FAILED" or mi.get("any_degraded"):
+    # An unverified or unrecognized path is not evidence of modification. Only
+    # explicit modification findings can support this particular warning.
+    if (mi.get("context_declared_modified") is True
+            or mi.get("any_degraded") is True
+            or any(p.get("status") == "DEGRADED" for p in mi.get("paths", []))):
         threats.append({
             "type": "MEASUREMENT_PATH_MODIFIED",
             "severity": "HIGH",

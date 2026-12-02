@@ -46,6 +46,15 @@ The template cache is loaded without schema validation, so it is trusted like co
 
 ## Host policy and data handling
 
+The [score-provenance and gate-wiring contract](SCORE_PROVENANCE_AND_GATE_WIRING.md)
+describes per-score origins, an additive compact API field and actual gate
+execution records. Numeric fallbacks remain for compatibility but are explicitly
+unassessed; no current numeric score is an empirically calibrated probability.
+Gate results take precedence over supplied passing scores. Structured context
+can request approval restrictions or reference probes; it cannot grant authority.
+Dataset and SFT readiness must agree with applicable gate results, privacy and
+schema checks. These changes do not authenticate externally supplied evidence.
+
 ```python
 from semantic_compiler.api import compile_json
 

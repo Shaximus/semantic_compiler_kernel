@@ -29,6 +29,17 @@ Source, publication and schema versions are distinct. This source integration ta
 
 See [Release status and maintenance notes](docs/RELEASE_STATUS.md) and [Production integration and readiness](docs/PRODUCTION_READINESS.md) for scope, installed-distribution verification and deployment requirements.
 
+### Assessment provenance and gate execution
+
+Packets, audits and dataset extensions identify whether each compiler score is an
+unassessed default, a rule-derived value, an unverified supplied value or a composite.
+All current score records are uncalibrated. The compact `summary_v1` API adds
+`score_provenance`; the six characterization fixtures now use a 3 KiB budget.
+The execution trace distinguishes checks that ran, were skipped or remain
+reference-only. Dataset export does not run gates, and failed or incomplete
+applicable checks block positive training readiness. See the
+[integration contract and examples](docs/SCORE_PROVENANCE_AND_GATE_WIRING.md).
+
 ## V5 reference capabilities
 
 V5.0.0 combines the complete RC1–RC7 reference implementation with the main branch's SC-TOL-001 refinements, SC-SOV-TRADE-001 reference package, documentation review and [merged production remediation #110](https://github.com/Shaximus/semantic_compiler_kernel/pull/110). The seven explicit reference capabilities below are packaged in this source tree. The three proposed structured entries remain outside the canonical corpus and runtime routing.

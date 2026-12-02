@@ -65,6 +65,13 @@ def decide_packet(packet: Any) -> Decision:
         packet.compiler_warnings.append(f"SEMANTIC_ERROR: {error_class}")
         return Decision.REJECT
 
+    # Typed causal/material category mismatches cannot be averaged away by
+    # soft scores. A new unsupported transfer requires review; it is not
+    # automatically proof of a false real-world proposition.
+    if getattr(packet, "category_errors", None):
+        packet.compiler_warnings.append("CATEGORY_ERRORS_REQUIRE_REVIEW")
+        return Decision.NEEDS_REVISION
+
     # 5a. Hard gate failures — CANNOT be overridden
     gate_failures = collect_hard_gate_failures(scores)
     if gate_failures:

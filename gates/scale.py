@@ -181,6 +181,7 @@ def enforce_scale_separation(packet: Any) -> dict[str, Any]:
 
     results: list[dict[str, Any]] = []
     any_failure = False
+    any_unverified = False
 
     for mapping in mappings:
         source_scale_str = mapping.get("source_scale", "")
@@ -203,13 +204,15 @@ def enforce_scale_separation(packet: Any) -> dict[str, Any]:
             )
             result = validate_scale_transform(transform)
         else:
+            any_unverified = True
             result = {
-                "gate_passed": True,
+                "gate_passed": False,
+                "assessment_status": "UNVERIFIED",
                 "warnings": ["Scale types not specified; cannot validate transform."],
                 "errors": [],
             }
 
-        if not result["gate_passed"]:
+        if not result["gate_passed"] and result.get("assessment_status") != "UNVERIFIED":
             any_failure = True
 
         results.append({
@@ -220,5 +223,7 @@ def enforce_scale_separation(packet: Any) -> dict[str, Any]:
     return {
         "transforms": results,
         "any_gate_failure": any_failure,
-        "gate_status": "FAILED" if any_failure else "PASSED",
+        "any_unverified": any_unverified,
+        "gate_status": ("FAILED" if any_failure else "UNVERIFIED" if any_unverified else
+                        "PASSED" if results else "NOT_APPLICABLE"),
     }

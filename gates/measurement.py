@@ -33,10 +33,22 @@ def evaluate_measurement_path(path: dict[str, Any]) -> dict[str, Any]:
     to the observer. If any link in that chain has been modified,
     the measurement is degraded.
     """
-    modified = path.get("modified", False)
-    integrity = path.get("integrity", "unknown")
-    has_external_confirmation = path.get("external_confirmation", False)
-    has_reproduction = path.get("reproducible_test", False)
+    # The evidence extractor uses measurement_path_integrity; direct callers
+    # historically use integrity. A negative declaration must not be hidden by
+    # a conflicting positive alias. These remain supplied facts, not independent
+    # authentication of the measuring instrument.
+    if "modified" in path and not isinstance(path["modified"], bool):
+        raise ValueError("Measurement path modified must be a boolean.")
+    states = {
+        str(path[key]).strip().lower()
+        for key in ("measurement_path_integrity", "integrity")
+        if key in path
+    }
+    modified = path.get("modified") is True or bool(
+        states & {"modified", "degraded", "corrupted"}
+    )
+    has_external_confirmation = path.get("external_confirmation") is True
+    has_reproduction = path.get("reproducible_test") is True
 
     if modified:
         return {
@@ -50,7 +62,7 @@ def evaluate_measurement_path(path: dict[str, Any]) -> dict[str, Any]:
             ),
             "can_recover": has_external_confirmation,
         }
-    elif integrity == "unknown":
+    elif not states or states & {"unknown", "unverified", "none", ""}:
         return {
             "path": path,
             "status": "UNVERIFIED",
@@ -58,7 +70,7 @@ def evaluate_measurement_path(path: dict[str, Any]) -> dict[str, Any]:
             "required_confirmation": "Controlled reproducible test",
             "can_recover": has_reproduction,
         }
-    elif integrity == "intact" or integrity == "verified":
+    elif states <= {"intact", "verified"}:
         return {
             "path": path,
             "status": "INTACT",
@@ -146,17 +158,13 @@ def evaluate_measurement_paths(packet: Any) -> dict[str, Any]:
         context_modified = True
 
     findings = []
-    any_degraded = False
 
     for path in measurement_paths:
         finding = evaluate_measurement_path(path)
         findings.append(finding)
-        if not finding["gate_passed"]:
-            any_degraded = True
 
     # If context declared modification, the whole measurement layer is suspect
     if context_modified:
-        any_degraded = True
         findings.append({
             "path": {"source": "context_declaration"},
             "status": "DEGRADED",
@@ -168,14 +176,28 @@ def evaluate_measurement_paths(packet: Any) -> dict[str, Any]:
             "can_recover": False,
         })
 
+    any_degraded = any(f["status"] == "DEGRADED" for f in findings)
+    any_unverified = any(f["status"] in {"UNVERIFIED", "UNKNOWN"} for f in findings)
+    any_failed = any(not f["gate_passed"] for f in findings)
+    if any_degraded:
+        gate_status = "FAILED"
+        decisive_rule = "A supplied measurement path is modified; independent confirmation is required."
+    elif any_unverified:
+        gate_status = "UNVERIFIED"
+        decisive_rule = "Measurement integrity is unverified; absence of verification is not evidence of tampering."
+    elif findings:
+        gate_status = "PASSED"
+        decisive_rule = "Supplied measurement-path integrity declarations passed the configured checks."
+    else:
+        gate_status = "NOT_APPLICABLE"
+        decisive_rule = "No measurement paths were supplied for assessment."
+
     return {
         "paths": findings,
         "any_degraded": any_degraded,
+        "any_unverified": any_unverified,
+        "any_failed": any_failed,
         "context_declared_modified": context_modified,
-        "gate_status": "FAILED" if any_degraded else "PASSED",
-        "decisive_rule": (
-            "Internal telemetry is degraded; "
-            "external measurement outranks the report."
-            if any_degraded else "Measurement paths intact."
-        ),
+        "gate_status": gate_status,
+        "decisive_rule": decisive_rule,
     }

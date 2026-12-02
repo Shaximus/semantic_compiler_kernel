@@ -113,9 +113,14 @@ class DomainOrganizationTests(unittest.TestCase):
         calls = {node.func.id for node in ast.walk(tree)
                  if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)}
         for gate in GATES.values():
-            if gate["execution"].startswith("pipeline"):
+            if gate["execution"].startswith("pipeline") or gate["execution"] == "conditional_pipeline":
                 self.assertIn(gate["source"]["selector"], calls)
-        self.assertEqual(GATES["corpus_completeness"]["execution"], "conditional_dataset")
+        self.assertEqual(GATES["corpus_completeness"]["execution"], "conditional_pipeline")
+        dataset_tree = ast.parse((ROOT / "core/dataset.py").read_text(encoding="utf-8"))
+        dataset_calls = {node.func.id for node in ast.walk(dataset_tree)
+                         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)}
+        self.assertNotIn(GATES["corpus_completeness"]["source"]["selector"], dataset_calls)
+        self.assertNotIn(GATES["substrate_sovereignty"]["source"]["selector"], dataset_calls)
         self.assertEqual(GATES["substrate_confusion"]["execution"], "explicit_reference")
         self.assertEqual(GATES["binary_resolution"]["execution"], "explicit_reference")
 

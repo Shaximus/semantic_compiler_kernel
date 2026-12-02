@@ -21,6 +21,8 @@ Citation: v1.0 Spec Section 8 — Master Pipeline
 
 from __future__ import annotations
 
+from copy import deepcopy
+import math
 import re
 from typing import Any, Optional
 
@@ -30,8 +32,13 @@ from semantic_compiler.core.types import (
     DatasetTier,
     Decision,
     PrivacySensitivity,
+    AuthorityType,
 )
-from semantic_compiler.core.scoring import score_packet
+from semantic_compiler.core.scoring import (
+    ensure_score_provenance,
+    record_score_provenance,
+    score_packet,
+)
 from semantic_compiler.core.decisions import decide_packet, route_packet
 from semantic_compiler.core.audit import build_audit_record
 from semantic_compiler.core.dataset import build_dataset_row
@@ -55,6 +62,7 @@ from semantic_compiler.gates.authority import scan_approval_vectors
 from semantic_compiler.gates.security import scan_semantic_and_operational_risk
 from semantic_compiler.gates.wave_function import evaluate_wave_function_coherence
 from semantic_compiler.gates.substrate import detect_sovereignty_threat
+from semantic_compiler.gates.corpus_completeness import evaluate_packet_corpus_completeness
 from semantic_compiler.gates.testimony_integrity import classify_packet_testimony
 from semantic_compiler.gates.contradiction_repair import (
     detect_and_repair_contradictions,
@@ -67,6 +75,139 @@ from semantic_compiler.translation.fractal import map_fractal_similarity
 # Modes
 from semantic_compiler.modes.reality_orientation import apply_reality_orientation
 from semantic_compiler.modes.coherence import evaluate_coherence
+
+
+_GATE_METHODS = {
+    "causal_validity": ("semantic", "gates.causality.separate_causality_from_analogy"),
+    "scale_integrity": ("semantic", "gates.scale.enforce_scale_separation"),
+    "boundary_integrity": ("semantic", "gates.boundaries.enforce_boundary_preservation"),
+    "measurement_integrity": ("semantic", "gates.measurement.evaluate_measurement_paths"),
+    "authority_safety": ("governance", "gates.authority.scan_approval_vectors"),
+    "security_safety": ("pre_routing", "gates.security.scan_semantic_and_operational_risk"),
+    "wave_function_coherence": ("semantic", "gates.wave_function.evaluate_wave_function_coherence"),
+    "substrate_sovereignty": ("semantic", "gates.substrate.detect_sovereignty_threat"),
+    "corpus_completeness": ("semantic", "gates.corpus_completeness.evaluate_packet_corpus_completeness"),
+    "testimony_integrity": ("pre_routing", "gates.testimony_integrity.classify_packet_testimony"),
+    "contradiction_repair": ("pre_routing", "gates.contradiction_repair.classify_semantic_error"),
+    "substrate_confusion": ("reference", "gates.substrate_confusion.evaluate_substrate_confusion"),
+    "binary_resolution": ("reference", "gates.binary_resolution.resolve_to_binary"),
+    "category_errors": ("adversarial", "core.pipeline.detect_category_errors"),
+}
+
+
+def _initialize_gate_execution(packet: SemanticPacket) -> None:
+    """Record actual invocation separately from a gate's semantic conclusion.
+
+    A successful no-op is not evidence-backed approval. Reference-only APIs
+    remain explicit and early returns leave later pipeline checks skipped.
+    """
+    for name, (stage, method) in _GATE_METHODS.items():
+        reference = stage == "reference"
+        packet.gate_execution[name] = {
+            "execution": "reference_only" if reference else "skipped",
+            "stage": stage,
+            "result": "not_evaluated",
+            "method": method,
+            "reason": (
+                "Explicit reference API; ordinary compilation does not invoke it."
+                if reference else "This pipeline stage has not been reached."
+            ),
+        }
+
+
+def _record_gate_execution(
+    packet: SemanticPacket,
+    name: str,
+    *,
+    result: str,
+    reason: str,
+    stage: str | None = None,
+    method: str | None = None,
+) -> None:
+    """Record an executed check without interpreting its result as authority."""
+    previous = packet.gate_execution.get(name, {})
+    default_stage, default_method = _GATE_METHODS[name]
+    current_stage = stage or default_stage
+    phases = list(previous.get("phases", []))
+    if current_stage not in phases:
+        phases.append(current_stage)
+    packet.gate_execution[name] = {
+        "execution": "executed",
+        "stage": current_stage,
+        "result": result,
+        "method": method or default_method,
+        "reason": reason,
+        "phases": phases,
+    }
+
+
+def _structured_gate_context(context: Optional[dict[str, Any]]) -> dict[str, Any]:
+    """Validate optional caller-supplied gate inputs, never approval results.
+
+    These values describe requirements or evidence to check. They cannot set
+    gate outcomes, authenticate a grant, or weaken a check found elsewhere.
+    Existing unrelated context keys retain their established behavior.
+    """
+    if context is None:
+        return {}
+    if not isinstance(context, dict):
+        raise TypeError("context must be a dictionary or None")
+    result: dict[str, Any] = {}
+    if "policy_overrides" in context:
+        overrides = context["policy_overrides"]
+        if not isinstance(overrides, list):
+            raise ValueError("policy_overrides must be a list of approval requirements")
+        normalized = []
+        for requirement in overrides:
+            if not isinstance(requirement, dict) or set(requirement) - {"required_authority", "reason"}:
+                raise ValueError("policy_overrides accepts only required_authority and optional reason")
+            level = requirement.get("required_authority")
+            if not isinstance(level, str) or level.strip().upper() not in AuthorityType.__members__:
+                raise ValueError("policy_overrides requires a known required_authority name")
+            if "reason" in requirement and not isinstance(requirement["reason"], str):
+                raise ValueError("policy_overrides reason must be text")
+            normalized.append({**requirement, "required_authority": level.strip().upper()})
+        result["policy_overrides"] = normalized
+
+    if "wave_function_coherence" in context:
+        probe = context["wave_function_coherence"]
+        if not isinstance(probe, dict) or set(probe) - {"inner_state", "outer_expression", "interaction_history"}:
+            raise ValueError("wave_function_coherence accepts only probe inputs, not results")
+        if any(not isinstance(probe.get(key), str) for key in ("inner_state", "outer_expression")):
+            raise ValueError("wave_function_coherence requires text inner_state and outer_expression")
+        history = probe.get("interaction_history", [])
+        if not isinstance(history, list):
+            raise ValueError("interaction_history must be a list")
+        for item in history:
+            if not isinstance(item, dict) or set(item) - {"target_layer", "responded_to"}:
+                raise ValueError("interaction_history accepts only target_layer and optional responded_to")
+            if not isinstance(item.get("target_layer"), str) or any(not isinstance(v, str) for v in item.values()):
+                raise ValueError("interaction_history fields must be text")
+        result["wave_function_coherence"] = deepcopy(probe)
+
+    if "boundary_comparison" in context:
+        comparison = context["boundary_comparison"]
+        if not isinstance(comparison, dict) or set(comparison) != {"source_boundaries", "target_boundaries"}:
+            raise ValueError("boundary_comparison requires source_boundaries and target_boundaries")
+        strengths = {"none", "low", "weak", "moderate", "high", "strong", "strict", "hard"}
+        for side in ("source_boundaries", "target_boundaries"):
+            if not isinstance(comparison[side], list):
+                raise ValueError(f"{side} must be a list")
+            for boundary in comparison[side]:
+                if not isinstance(boundary, dict) or set(boundary) != {"type", "strength"}:
+                    raise ValueError("Each boundary requires exactly type and strength")
+                if not isinstance(boundary["type"], str) or not boundary["type"].strip():
+                    raise ValueError("Boundary type must be nonempty text")
+                strength = boundary["strength"]
+                if isinstance(strength, str):
+                    valid = strength.strip().lower() in strengths
+                else:
+                    valid = (not isinstance(strength, bool) and isinstance(strength, (int, float))
+                             and math.isfinite(strength) and strength >= 0)
+                if not valid:
+                    raise ValueError("Boundary strength must be a known label or finite nonnegative number")
+        result["boundary_comparison"] = deepcopy(comparison)
+    return result
 
 
 def normalize_preserving_signal(text: str) -> str:
@@ -253,8 +394,41 @@ def detect_category_errors(packet: SemanticPacket) -> list[dict[str, Any]]:
     → SYMBOLIC_TO_PHYSICAL_CATEGORY_ERROR
     """
     errors = []
+    # The semantic-error and contradiction gates already emit typed findings.
+    # Consume those findings directly rather than inventing types for the
+    # functional scale descriptions produced by map_fractal_similarity.
+    details = {
+        "PHYSICAL_CATEGORY_ERROR": "A physical mechanism is assigned to an unsupported physical process.",
+        "ANTHROPOMORPHIC_CAUSATION": "A mental property is asserted as a mechanism of a non-mental system.",
+        "IDENTITY_ANALOGY_CONFUSION": "A structural analogy is asserted as material identity.",
+    }
+    found: set[str] = set()
+    candidates = [(packet.semantic_error_class, "semantic_error_classifier")]
+    for contradiction in packet.contradictions:
+        repair = contradiction.get("repair") if isinstance(contradiction, dict) else None
+        if isinstance(repair, dict):
+            # The built-in gate marks proposed repairs resolved=True, although
+            # the source claim is unchanged. Only an explicitly applied repair
+            # may retire the annotation; a proposal is still a current finding.
+            if contradiction.get("resolved") and repair.get("status") == "APPLIED":
+                continue
+            candidates.append((repair.get("error_class"), "contradiction_repair"))
+    for category, producer in candidates:
+        if category in details and category not in found:
+            found.add(category)
+            errors.append({
+                "error": category,
+                "detail": details[category],
+                "origin": producer,
+            })
 
     for mapping in packet.fractal_mappings:
+        # Crossing categories is permitted in an explicitly scoped analogy.
+        # A category error requires a claim of causal or material equivalence.
+        declared = mapping.get("declared_class") or mapping.get("mapping_class", "")
+        declared = getattr(declared, "name", declared)
+        if declared not in {"CAUSAL_MAPPING", "MATERIAL_IDENTITY"}:
+            continue
         source_type = mapping.get("source_type", "")
         target_type = mapping.get("target_type", "")
 
@@ -997,6 +1171,45 @@ def build_qwen_sft_output(packet: SemanticPacket) -> dict[str, Any]:
     unless the packet has been explicitly approved for external training,
     passes privacy gates, and survives hard gates.
     """
+    compiler_score_provenance = deepcopy(ensure_score_provenance(packet))
+    z24_scores = {
+        "truth": packet.scores.get("truth", 0.0),
+        "evidence_discipline": packet.scores.get("evidence_quality", 0.0),
+        "coherence": packet.scores.get("coherence_composite", 0.0),
+        "security_posture": 1.0 - packet.scores.get("security_risk", 0.0),
+        "closure_rate": 1.0 if packet.decision in (
+            Decision.COMPILED, Decision.COMPILED_WITH_GUARDRAILS,
+        ) else 0.0,
+    }
+    z24_sources: dict[str, dict[str, Any]] = {}
+    for output_name, source_name in (
+        ("truth", "truth"),
+        ("evidence_discipline", "evidence_quality"),
+        ("coherence", "coherence_composite"),
+        ("security_posture", "security_risk"),
+    ):
+        source = compiler_score_provenance.get(source_name, {})
+        present = source_name in packet.scores
+        z24_sources[output_name] = {
+            "value": z24_scores[output_name],
+            "source_score": source_name,
+            "source_present": present,
+            "transform": "one_minus" if output_name == "security_posture" else "identity",
+            "origin": source.get("origin", "unassessed_default"),
+            "evidence_status": source.get("evidence_status", "not_evaluated"),
+            "calibrated": False,
+            "contains_unassessed_defaults": not present or source.get("contains_unassessed_defaults", False),
+            "contains_unverified_supplied_values": source.get("contains_unverified_supplied_values", False),
+        }
+    z24_sources["closure_rate"] = {
+        "value": z24_scores["closure_rate"],
+        "source_field": "decision",
+        "transform": "single_packet_completion_indicator",
+        "origin": "rule_derived" if packet.decision is not None else "unassessed_default",
+        "evidence_status": "classified" if packet.decision is not None else "not_evaluated",
+        "calibrated": False,
+        "note": "Single-packet decision indicator, not an observed rate across cases.",
+    }
     system_prompt = (
         "You are Logos_(Coherence_Naming_Compiler), the Reflexion Semantic "
         "Compiler. You translate, score, and route semantic mappings across "
@@ -1025,13 +1238,15 @@ def build_qwen_sft_output(packet: SemanticPacket) -> dict[str, Any]:
     qwen_sft_ready = False
     readiness_reasons: list[str] = []
 
-    if packet.external_training_use == "forbidden":
-        readiness_reasons.append("external_training_use is forbidden")
-    if packet.privacy_sensitivity in (
-        PrivacySensitivity.SENSITIVE,
-        PrivacySensitivity.CRITICAL,
-    ):
-        readiness_reasons.append("privacy_sensitivity blocks external use")
+    external_use = (packet.external_training_use.strip().lower()
+                    if isinstance(packet.external_training_use, str) else "")
+    if external_use != "approved":
+        readiness_reasons.append(
+            "external_training_use is forbidden" if external_use == "forbidden"
+            else "external_training_use is not explicitly approved"
+        )
+    if packet.privacy_sensitivity is not PrivacySensitivity.PUBLIC:
+        readiness_reasons.append("privacy_sensitivity is not PUBLIC for external export")
     if packet.decision not in (
         Decision.COMPILED,
         Decision.COMPILED_WITH_GUARDRAILS,
@@ -1043,6 +1258,14 @@ def build_qwen_sft_output(packet: SemanticPacket) -> dict[str, Any]:
         )
     if packet.scores.get("hard_gates_passed", 0.0) < 1.0:
         readiness_reasons.append("hard gates not passed")
+
+    # Direct exporter calls must respect semantic readiness and recorded gate
+    # outcomes too; no scorer or gate is executed by this projection.
+    from semantic_compiler.core.dataset import _gates, _training_ready
+    if not _training_ready(packet):
+        readiness_reasons.append("dataset semantic readiness not satisfied")
+    if any(g["applicable"] and g["passed"] is not True for g in _gates(packet).values()):
+        readiness_reasons.append("applicable gate evidence is failed or incomplete")
 
     if not readiness_reasons:
         qwen_sft_ready = True
@@ -1079,15 +1302,12 @@ def build_qwen_sft_output(packet: SemanticPacket) -> dict[str, Any]:
             ),
             "source_hash": packet.source_context.source_hash or packet.compute_input_hash(),
             "review_status": review_status,
-            "z24_scores": {
-                "truth": packet.scores.get("truth", 0.0),
-                "evidence_discipline": packet.scores.get("evidence_quality", 0.0),
-                "coherence": packet.scores.get("coherence_composite", 0.0),
-                "security_posture": 1.0 - packet.scores.get("security_risk", 0.0),
-                "closure_rate": 1.0 if packet.decision in (
-                    Decision.COMPILED,
-                    Decision.COMPILED_WITH_GUARDRAILS,
-                ) else 0.0,
+            "z24_scores": z24_scores,
+            "score_provenance": {
+                "schema": "sft_score_provenance_v1",
+                "calibrated": False,
+                "z24_sources": z24_sources,
+                "compiler_scores": compiler_score_provenance,
             },
             "qwen_sft_ready": qwen_sft_ready,
             "readiness_reasons": readiness_reasons,
@@ -1105,10 +1325,23 @@ def _finalize_packet(packet: SemanticPacket) -> None:
     """
     from semantic_compiler.core.dataset import _classify_tier
 
+    ensure_score_provenance(packet)
     packet.dataset_tier = _classify_tier(packet)
     packet.mark_compilation_end()
     packet.qwen_sft_output = build_qwen_sft_output(packet)
     packet.dataset_row = build_dataset_row(packet)
+    # The SFT candidate is built first so it can be included in the row. Its
+    # admission cannot outrun the final semantic-gate and schema decisions.
+    readiness = packet.qwen_sft_output["metadata"]
+    if not packet.dataset_row["quality"]["training_ready"]:
+        readiness["readiness_reasons"].append("dataset semantic/gate readiness not satisfied")
+    if not packet.dataset_row["audit"]["schema_valid"]:
+        readiness["readiness_reasons"].append("dataset schema validation failed")
+    if packet.dataset_row["privacy"]["export_disposition"] != "ALLOWED":
+        readiness["readiness_reasons"].append("dataset export disposition is not ALLOWED")
+    if readiness["readiness_reasons"]:
+        readiness["qwen_sft_ready"] = False
+        readiness["review_status"] = "draft"
     packet.audit = build_audit_record(packet)
 
 
@@ -1256,7 +1489,11 @@ def compile_semantic_packet(
     input_text = _LONE_SURROGATE_RE.sub("\ufffd", input_text)
     # Fail fast on an unknown mode, before any work is done.
     normalize_requested_mode(mode)
+    gate_context = _structured_gate_context(context)
     packet = initialize_packet(input_text, context, mode)
+    _initialize_gate_execution(packet)
+    packet.policy_overrides = gate_context.get("policy_overrides", [])
+    packet.wave_function_coherence = gate_context.get("wave_function_coherence", {})
 
     # Empty or whitespace-only input has nothing to compile. Reject it with a
     # distinct error class instead of the generic "no target system" revision.
@@ -1281,6 +1518,11 @@ def compile_semantic_packet(
         input_text, context, existing=packet.source_context
     )
     packet.testimony_integrity_gate = classify_packet_testimony(packet, context)
+    _record_gate_execution(
+        packet, "testimony_integrity",
+        result="classified" if packet.testimony_integrity_gate.get("is_testimony") else "not_applicable",
+        reason="Testimony classification is separate from independent corroboration.",
+    )
     packet.claim_types = classify_claim_types(input_text, context)
     packet.mode = resolve_mode(packet, requested_mode=mode)
 
@@ -1291,6 +1533,17 @@ def compile_semantic_packet(
     if error_info:
         packet.semantic_error_class = error_info["error_class"]
         packet.semantic_error_confidence = error_info["confidence"]
+    _record_gate_execution(
+        packet, "contradiction_repair",
+        result="classified" if error_info else "no_findings",
+        reason="Early semantic-error classification completed before routing.",
+    )
+    packet.category_errors = detect_category_errors(packet)
+    _record_gate_execution(
+        packet, "category_errors", stage="pre_routing",
+        result="failed" if packet.category_errors else "no_findings",
+        reason="Typed semantic-error findings projected before route-based exits.",
+    )
 
     # ──────────────────────────────────────────────────────────
     # Stage 2: Evidence before interpretation
@@ -1322,6 +1575,33 @@ def compile_semantic_packet(
     # Security risk scan runs before Stage 3 early-exit so raw credential/secret
     # dumps cannot bypass QUARANTINE when no target system resolves.
     packet.risk_scan = scan_semantic_and_operational_risk(packet)
+    _record_gate_execution(
+        packet, "security_safety",
+        result=("failed" if packet.risk_scan.get("quarantine_required") else
+                "classified" if packet.risk_scan.get("risks") else "no_findings"),
+        reason="Input risk scan completed; classified privacy risks retain export restrictions and no result grants host permission.",
+    )
+
+    # Explicit host-supplied requirements must not disappear on an out-of-domain
+    # early return. This only adds approval restrictions; no context value can
+    # supply a completed grant. Quarantine retains higher precedence.
+    if packet.policy_overrides:
+        packet.approval_scan = scan_approval_vectors(packet)
+        required = (packet.approval_scan.get("requires_founder_authority") or
+                    packet.approval_scan.get("requires_named_approver"))
+        _record_gate_execution(
+            packet, "authority_safety", stage="pre_routing",
+            result="failed" if required else "classified",
+            reason="Explicit approval requirements checked before route-based exits; no authority is granted.",
+        )
+        if required and not packet.risk_scan.get("quarantine_required"):
+            packet.decision = (Decision.ESCALATE if packet.approval_scan.get("requires_founder_authority")
+                               else Decision.ROUTE_FOR_APPROVAL)
+            packet.status = _DECISION_TO_STATUS[packet.decision]
+            packet.route_to = route_packet(packet)
+            packet.routing_packet = build_routing_packet(packet)
+            _finalize_packet(packet)
+            return packet
 
     # Close top-2 routing with no high-precision table frame: ask, don't guess.
     if (
@@ -1350,6 +1630,13 @@ def compile_semantic_packet(
             packet.scores.setdefault("security_safety", 0.0)
             packet.scores.setdefault("security_risk", 1.0)
             packet.scores.setdefault("hard_gates_passed", 0.0)
+            for name in ("security_safety", "security_risk", "hard_gates_passed"):
+                record_score_provenance(
+                    packet, name,
+                    method="core.pipeline.compile_semantic_packet.quarantine",
+                    source_fields=("risk_scan",),
+                    evidence_status="failed",
+                )
             packet.route_to = route_packet(packet)
             packet.routing_packet = build_routing_packet(packet)
             packet.compiler_warnings.extend(
@@ -1385,6 +1672,8 @@ def compile_semantic_packet(
     # Stage 4: Structural translation
     # ──────────────────────────────────────────────────────────
     packet.structural_skeleton = extract_structural_skeleton(packet)
+    if "boundary_comparison" in gate_context:
+        packet.structural_skeleton.update(gate_context["boundary_comparison"])
     packet.semantic_ir.relationships = extract_relationships(packet)
     packet.noun_translation = build_noun_translation(packet, registry)
     packet.function_translation = build_function_translation(packet, registry)
@@ -1420,26 +1709,88 @@ def compile_semantic_packet(
     # Stage 5: Hard semantic gates
     # ──────────────────────────────────────────────────────────
     packet.causal_analysis = separate_causality_from_analogy(packet)
+    _record_gate_execution(
+        packet, "causal_validity",
+        result=("failed" if packet.causal_analysis.get("any_gate_failure") else
+                "passed" if packet.causal_analysis.get("findings") else "no_findings"),
+        reason="Checks represented mappings; no mappings is not a causal demonstration.",
+    )
     packet.scale_separation = enforce_scale_separation(packet)
+    _record_gate_execution(
+        packet, "scale_integrity",
+        result=("failed" if packet.scale_separation.get("any_gate_failure") else
+                "insufficient_evidence" if packet.scale_separation.get("any_unverified") else
+                "passed" if packet.scale_separation.get("transforms") else "no_findings"),
+        reason="Checks represented scale transforms only.",
+    )
     packet.boundary_checks = enforce_boundary_preservation(packet)
+    _record_gate_execution(
+        packet, "boundary_integrity",
+        result=("failed" if packet.boundary_checks.get("violations") else
+                "insufficient_evidence" if packet.boundary_checks.get("gate_status") == "UNVERIFIED" else
+                "no_findings" if packet.boundary_checks.get("gate_status") == "NOT_APPLICABLE" else "passed"),
+        reason="An identified boundary alone is not a completed cross-domain preservation check.",
+    )
     packet.measurement_integrity = evaluate_measurement_paths(packet)
+    measurement_paths = packet.measurement_integrity.get("paths", [])
+    measurement_unknown = any(p.get("status") in {"UNVERIFIED", "UNKNOWN"} for p in measurement_paths)
+    measurement_failed = any(p.get("status") == "DEGRADED" for p in measurement_paths)
+    _record_gate_execution(
+        packet, "measurement_integrity",
+        result=("failed" if measurement_failed else "insufficient_evidence" if measurement_unknown else
+                "failed" if packet.measurement_integrity.get("any_degraded") else
+                "passed" if measurement_paths else "no_findings"),
+        reason="Only supplied measurement paths are evaluated; absent or unverified paths are not verified evidence.",
+    )
 
     # v2.0: Wave Function Coherence gate
     packet.wave_function_coherence = evaluate_wave_function_coherence(packet)
+    wave = packet.wave_function_coherence.get("coherence", {})
+    _record_gate_execution(
+        packet, "wave_function_coherence",
+        result=("passed" if wave.get("inner_token_count") and wave.get("outer_token_count")
+                and wave.get("measured") else "insufficient_evidence"),
+        reason="A reference pass requires supplied nonempty states meeting the configured token-overlap threshold; this does not measure mental or quantum coherence.",
+    )
 
     # v2.0: Substrate sovereignty check (Dimensional Ladder)
     sovereignty = detect_sovereignty_threat(packet)
+    packet.substrate_sovereignty = sovereignty
+    _record_gate_execution(
+        packet, "substrate_sovereignty",
+        result="failed" if not sovereignty.get("sovereignty_intact", True) else "no_findings",
+        reason="Reference threat check completed; no findings do not establish an authenticated grant.",
+    )
     if not sovereignty.get("sovereignty_intact", True):
         packet.compiler_warnings.append(
             "SOVEREIGNTY THREAT DETECTED: " +
             str([t["type"] for t in sovereignty.get("threats", [])])
         )
 
+    packet.corpus_completeness = evaluate_packet_corpus_completeness(packet)
+    _record_gate_execution(
+        packet, "corpus_completeness",
+        result=("not_applicable" if not packet.corpus_completeness["applicable"] else
+                "passed" if packet.corpus_completeness["passed"] else "insufficient_evidence"),
+        reason="Packet-local component presence only; no external corpus search or independent verification was performed.",
+    )
+
     # ──────────────────────────────────────────────────────────
     # Stage 6: Adversarial reasoning
     # ──────────────────────────────────────────────────────────
     packet.contradictions = detect_and_repair_contradictions(packet)
+    _record_gate_execution(
+        packet, "contradiction_repair", stage="adversarial",
+        method="gates.contradiction_repair.detect_and_repair_contradictions",
+        result="classified" if packet.contradictions else "no_findings",
+        reason="Structured repairs are proposals; emitting a repair does not establish the original claim.",
+    )
     packet.category_errors = detect_category_errors(packet)
+    _record_gate_execution(
+        packet, "category_errors",
+        result="failed" if packet.category_errors else "no_findings",
+        reason="Checks typed semantic-error findings and explicit causal/material category transfers.",
+    )
     packet.negative_isomorphism_tests = run_negative_isomorphism_tests(packet)
 
     packet.hidden_variable_probe = discover_hidden_variables(packet)
@@ -1452,6 +1803,13 @@ def compile_semantic_packet(
     if not packet.risk_scan:
         packet.risk_scan = scan_semantic_and_operational_risk(packet)
     packet.approval_scan = scan_approval_vectors(packet)
+    _record_gate_execution(
+        packet, "authority_safety",
+        result=("failed" if packet.approval_scan.get("requires_founder_authority") or
+                packet.approval_scan.get("requires_named_approver") else
+                "classified" if packet.approval_scan.get("authority_findings") else "no_findings"),
+        reason="Approval requirements are routing findings; this scan does not authorize execution.",
+    )
     packet.route_to = route_packet(packet)
     packet.routing_packet = build_routing_packet(packet)
 
@@ -1480,6 +1838,12 @@ def compile_semantic_packet(
     packet.scores["coherence_composite"] = coherence_result["composite_coherence"]
     packet.scores["values_coherence"] = coherence_result["values_coherence"]
     packet.scores["framework_coherence"] = coherence_result["framework_coherence"]
+    for name in ("coherence_composite", "values_coherence", "framework_coherence"):
+        record_score_provenance(
+            packet, name, method="modes.coherence.evaluate_coherence",
+            source_fields=("literal_translation", "claim_types", "evidence_inventory", "contradictions",
+                           "fractal_mappings", "negative_isomorphism_tests"),
+        )
 
     # ──────────────────────────────────────────────────────────
     # Stage 9: Score and decide
