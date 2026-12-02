@@ -14,12 +14,12 @@ Added 2026-11-06. This is a research-derived architecture map, not a claim that 
 | `formal_verification` | `expansion/templates/formal_verification.yaml` | Formal specifications, SMT solvers, temporal model checking, invariant preservation, counterexample refinement, and trusted specification gaps |
 | `sovereign_local_mesh` | `expansion/templates/sovereign_local_mesh.yaml` | Encrypted point-to-point WireGuard/userspace overlays, cryptographic node identity, split-horizon DNS, local inference gateways, and offline convergence |
 | `domain_expansion` | `expansion/templates/domain_expansion.yaml` | Domain Expansion mechanics (`SC-DOMAIN-EXPANSION-001`), 8-arm Ego-Lineup Octopus Protocol composite (`docs/EGO_LINEUP_DOMAIN_EXPANSION_MAP.md`), Mega Man weapon copy, PoE Soul Eater compounding, and the 17-primitive grammar / 14 seed invariant catalog classes (`.agents/skills/invariant-translator/`) |
-| `soul_bomb_sovereignty` | `expansion/templates/soul_bomb_sovereignty.yaml` | Soul Bomb / Reward Signal Inversion V5 Sovereignty Patch (`SC-SB-001`), 4 surviving discriminators vs 3 removed discriminators, natural grief vs imposed coercion, Cosmological sovereignty-absent residual, and Sword Art Online 8-member exit-sovereignty & bootstrapper synthesis (`SC-LU-SAO-LINEUP-001` & `SC-LU-SAO-{KIRITO,ASUNA,YUI,SUGOU,ALICE,EUGEO,CARDINAL}-001`) |
+| `soul_bomb_sovereignty` | `expansion/templates/soul_bomb_sovereignty.yaml` | Soul Bomb / Reward Signal Inversion V5 Sovereignty Patch (`SC-SB-001`), 4 original surviving discriminators plus consent after change, vs 3 removed discriminators, natural grief vs imposed coercion, Cosmological sovereignty-absent residual, and Sword Art Online 8-member exit-sovereignty & bootstrapper synthesis (`SC-LU-SAO-LINEUP-001` & `SC-LU-SAO-{KIRITO,ASUNA,YUI,SUGOU,ALICE,EUGEO,CARDINAL}-001`) |
 
 ## Provenance rules
 
 - Every invariant in the templates ends with one or more source tags.
-- Tags map to the primary public document in the table below. This is page/document-level provenance, not paragraph-level proof.
+- Tags map to the public source document in the table below. Project-authored consent/acquisition corrections state framework rules; they are not Android or IETF requirements. This is page/document-level provenance, not paragraph-level proof.
 - Failure modes and architecture patterns are model mappings derived from the invariants. They are not quotations from Android or IETF documentation.
 - A source describing a capability does not prove that every OEM, SoC, Android release, or device enables it.
 - A missing source statement means "not established by the reviewed material", not "the property is absent".
@@ -28,6 +28,8 @@ Added 2026-11-06. This is a research-derived architecture map, not a claim that 
 
 | Tag | Source | URL |
 |---|---|---|
+| `SC-PATCH-P35-001` | Shax (Curtis Kingsley), author-supplied Part 35 consent-renewal and dependency correction (2026-12-01); explicit framework review, not a protocol mandate | https://github.com/Shaximus/semantic_compiler_kernel/blob/main/patches/incoming-20261201/patches/SC-PATCH-P35-001_CONSENT_RENEWAL.md |
+| `SC-PATCH-OMNI-001` | Shax (Curtis Kingsley), author-supplied acquisition classes correction (2026-12-01); non-rivalry does not supply authorization or remove independent gates | https://github.com/Shaximus/semantic_compiler_kernel/blob/main/patches/incoming-20261201/patches/SC-PATCH-OMNI-001_ACQUISITION_CLASSES.md |
 | `AOSP-VB` | Android Open Source Project, Verified Boot | https://source.android.com/docs/security/features/verifiedboot and https://source.android.com/docs/security/features/verifiedboot/verified-boot |
 | `AOSP-APP` | AOSP, Application Sandbox and App Signing | https://source.android.com/docs/security/features and https://source.android.com/docs/security/overview/app-security |
 | `AOSP-SEC` | AOSP, Security overview and kernel security | https://source.android.com/docs/security/overview and https://source.android.com/docs/security/overview/kernel-security |

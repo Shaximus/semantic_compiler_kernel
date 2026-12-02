@@ -36,6 +36,7 @@ relationships:
     to: pcef_traffic_enforcer
     type: pushes_delayed_quota_exhaustion_clamp
 invariants:
+  - "CONSENT_RENEWAL_LINK: A carrier-plan change and a subscriber's dependence require terms and consent review; local connectivity or continuing usage is not agreement, and this connector grants no permission to bypass a carrier limit. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
   - "A new IMSI provisioning event forces a quota state desync in the carrier core."
   - "The time between OCS threshold warning SMS messages reflects batch rating latency, not air-interface throughput."
   - "When an unmapped IMSI attaches, the carrier core defaults to open session admission before account linkage settles."

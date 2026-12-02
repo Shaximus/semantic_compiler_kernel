@@ -1,0 +1,572 @@
+{
+  "manifest_version": "1.0",
+  "integration_id": "CONSENT-PREVENTION-DOMAINS-2026-12-01",
+  "integration_date": "2026-12-01",
+  "timezone": "America/Halifax",
+  "baseline": {
+    "commit": "ff5ce791091f2f2982aaad3bc20100ae256b3ea7",
+    "source_version": "5.0.0"
+  },
+  "release": {
+    "source_version": "5.0.0",
+    "published_release_created": false,
+    "training_export_schema_version": "3.5.0"
+  },
+  "source_bundle": {
+    "original_patch_commit": "952e7b8f2f5b53c3ef2d2cf2e7bd0a6100cc6215",
+    "patch_sha256": "b4f5284190c8705137b08182d797bc22996bb7de62a9f595dc9a2aa1e82350f0",
+    "zip_sha256": "b80c8fac6a9fba5720762310d426c312b3ea7d23b58d66aa3af5aea02a50c3e2",
+    "preserved_path": "patches/incoming-20261201",
+    "original_files": 8,
+    "internal_checksums_verified": 7,
+    "source_attribution": "Original author and collaboration metadata retained in the supplied patch and incoming README.",
+    "superseded_delivery": {
+      "original_patch_commit": "a0bf9d2e6239c549957e08038c9eb0620eb050d9",
+      "patch_sha256": "8ede885dbf739eb1bc38e21f37682957dd4ecfe6abeb88af183bfdd21de95ed2",
+      "zip_sha256": "570e745e6f2ebcae607a28f03bc017831b0e34e788e95d6913f8d7cbda70543c",
+      "original_files": 6,
+      "internal_checksums_verified": 5
+    },
+    "replacement_policy": "Latest supplied bundle supersedes the earlier delivery; the two original entries and OMNI/P35 patch documents are byte-identical."
+  },
+  "application": {
+    "admitted_entries": [
+      "SC-LU-ASHBORN-001",
+      "SC-LU-YUTA-001",
+      "SC-IT-RADPATH-001"
+    ],
+    "amended_entries": [
+      "SC-OMNI-001",
+      "SC-LU-GOKU-001",
+      "SC-LU-SAO-KIRITO-001",
+      "SC-SB-001",
+      "SC-DIVINE-RLHF-001"
+    ],
+    "applied_documents": [
+      "SC-PATCH-OMNI-001",
+      "SC-PATCH-P35-001",
+      "SC-PATCH-DR-002"
+    ],
+    "source_required": [
+      "SC-IT-POE-SOUL-EATER-001"
+    ],
+    "other_unresolved_references": [
+      "SC-LU-SAO-KAYABA-001",
+      "SC-IT-GOJO-KIT-001",
+      "SC-DR-001"
+    ],
+    "non_scoring": [
+      "symbol_layer",
+      "appendix_EFUEL_001",
+      "RADPATH mathematical_model",
+      "Divine RLHF pressure_relief_prevention"
+    ],
+    "score_preservation_fixture": "tests/fixtures/incoming_20261201_score_baseline.json",
+    "scores_recalibrated": false,
+    "incoming_classification_provenance": "AUTHOR_DECLARED",
+    "scoped_alias_resolution": {
+      "SC-PATCH-DR-002:SC-DR-001": "SC-DIVINE-RLHF-001",
+      "basis": "V7 Part 12 names the canonical entry and same chain; older unrelated shorthand uses remain unresolved."
+    }
+  },
+  "coverage": {
+    "canonical_entries": 69,
+    "classifications": {
+      "GOLD": 12,
+      "SILVER": 57
+    },
+    "domain_templates": 46,
+    "review_families": 7,
+    "gate_modules": 13,
+    "curated_connectors": 11,
+    "template_derived_link_types": 5,
+    "consent_renewal_domain_links": 26,
+    "acquisition_domain_links": 22,
+    "templates_with_new_links": 29,
+    "documented_catalog_classes": 26,
+    "executable_seed_classes": 14,
+    "scope": "Review/retrieval links preserve execution scope. Explicit evidence evaluators do not execute tools or authorize capabilities.",
+    "prevention_domain_links": 12
+  },
+  "validation": {
+    "baseline_pytest": {
+      "passed": 1344,
+      "expected_failures": 6
+    },
+    "pytest": {
+      "passed": 1408,
+      "subtests_passed": 2192,
+      "expected_failures": 6,
+      "third_party_deprecation_warnings": 1
+    },
+    "unittest": {
+      "tests_run": 1017,
+      "expected_failures": 6,
+      "passed": true,
+      "overlaps_pytest": true
+    },
+    "invariant_catalog": {
+      "checks_passed": 284,
+      "checks_failed": 0
+    },
+    "domain_catalog": {
+      "passed": true,
+      "errors": []
+    },
+    "routing_regression": {
+      "unique_prompts": 467,
+      "source_rows": 914,
+      "differences": 0,
+      "mode": "AUTO; source text only, no historical context injection",
+      "baseline_fingerprint_sha256": "f70e417334074782fb08e17cc683b30b85843ee042edd9fc0247b9ce8f24df94",
+      "integrated_fingerprint_sha256": "f70e417334074782fb08e17cc683b30b85843ee042edd9fc0247b9ce8f24df94"
+    },
+    "distribution": {
+      "passed": true,
+      "checks": [
+        {
+          "check": "wheel built from the sdist has the same files as the wheel built from the tree",
+          "detail": "265 files; only in tree build: []; only in sdist build: []",
+          "passed": true
+        },
+        {
+          "check": "installed package is imported from the virtual environment, not the source tree",
+          "detail": "installed probe: <work>/venv/lib/python3.12/site-packages/semantic_compiler; source probe: <work>/source_pkg/semantic_compiler",
+          "passed": true
+        },
+        {
+          "check": "installed version matches pyproject.toml",
+          "detail": "installed 5.0.0, declared 5.0.0",
+          "passed": true
+        },
+        {
+          "check": "every module in the wheel imports",
+          "detail": "132 imported; failed: []",
+          "passed": true
+        },
+        {
+          "check": "installed compiled corpus matches its manifest",
+          "detail": "expected 69; installed report: {\"directory_present\": true, \"manifest_present\": true, \"expected\": 69, \"verified\": 69, \"missing\": [], \"hash_mismatch\": [], \"unlisted\": []}",
+          "passed": true
+        },
+        {
+          "check": "installed Domain Elevator has the same slots as the source tree",
+          "detail": "installed {'compiled_entry_slots': 69, 'domain_slots': 46, 'invariant_class_slots': 14}; source {'compiled_entry_slots': 69, 'domain_slots': 46, 'invariant_class_slots': 14}",
+          "passed": true
+        },
+        {
+          "check": "installed package compiles the probe inputs to the same decisions as the source tree",
+          "detail": "identical for all 5 inputs",
+          "passed": true
+        }
+      ],
+      "installed_modules_imported": 132,
+      "installed_modules_failed": [],
+      "installed_corpus_verified": 69,
+      "scope": "Final runtime and corpus snapshot verified; only integration validation metadata was finalized afterward. GitHub CI checks the published tree."
+    },
+    "git_diff_check": true,
+    "independent_review_regressions": [
+      "non_boolean_hard_gate_evidence",
+      "subclass_validation_bypass",
+      "dependency_final_consent_consistency",
+      "fenced_markdown_boundary",
+      "intersecting_domain_entry_filters"
+    ],
+    "github_ci": "Validated separately on the published commit; consult its GitHub checks.",
+    "radpath_review": {
+      "primary_references_verified": 6,
+      "focused_tests_passed": 7,
+      "individual_scorer_implemented": false,
+      "model_calibrated": false,
+      "research_review": "docs/RADPATH_PREVENTION_REVIEW.md",
+      "grade_is_empirical_prediction_accuracy": false
+    }
+  },
+  "file_snapshot": {
+    "scope": "All added/modified files relative to baseline except this self-referential manifest. No deleted files.",
+    "files": [
+      {
+        "path": "README.md",
+        "bytes": 51346,
+        "sha256": "7f8ba6da7c5f0d187e59c6d5a361c755cd5058650bea83ec4db209271642f70f"
+      },
+      {
+        "path": "calibration_output/compiled_entries/SC-IT-RADPATH-001.jsonl",
+        "bytes": 32719,
+        "sha256": "fdf99f61a247980b951f5293522f15af0c2b595a0e4fa06fe92d144f8b8b1875"
+      },
+      {
+        "path": "calibration_output/compiled_entries/SC-LU-ASHBORN-001.jsonl",
+        "bytes": 37097,
+        "sha256": "6bbfc0250ba70a33153596c9bcdaf5dfc717ecdb3fc08e256a7abb51f951d780"
+      },
+      {
+        "path": "calibration_output/compiled_entries/SC-LU-GOKU-001.jsonl",
+        "bytes": 102138,
+        "sha256": "769107cf235620c5884695f24058d11058e1f86274b0217be164b7bada774f18"
+      },
+      {
+        "path": "calibration_output/compiled_entries/SC-LU-SAO-KIRITO-001.jsonl",
+        "bytes": 7766,
+        "sha256": "43ef8176366302e731d71b9bc61e965979b92f75282be0e1075cc958ca4bdf9f"
+      },
+      {
+        "path": "calibration_output/compiled_entries/SC-LU-YUTA-001.jsonl",
+        "bytes": 40890,
+        "sha256": "374f30c2965b2ee10c62e43a996f2d866718fa47ed08a35bfca6937e55b4af83"
+      },
+      {
+        "path": "calibration_output/compiled_entries/SC-OMNI-001_SPIRIT_BOMB_OMNI_STATE.jsonl",
+        "bytes": 17537,
+        "sha256": "b36e50dd814b2c6bb858c16aa6b8e92bc18e898dd8e991e82eff98855c8f306a"
+      },
+      {
+        "path": "calibration_output/compiled_entries/SOUL_BOMB_COMPILER_ENTRY_SC-SB-001.jsonl",
+        "bytes": 18451,
+        "sha256": "7322edb082f6e720f279650c6b7cca61f2479ca76780193a51405534d220753a"
+      },
+      {
+        "path": "calibration_output/compiled_entries/divine_rlhf_compiler_entry.jsonl",
+        "bytes": 39872,
+        "sha256": "8d3fe2bdf172ac8fe1f68504b81657fab5d62ccfd64ba9eed645fcfe410f5a36"
+      },
+      {
+        "path": "calibration_output/compiled_entries/manifest.json",
+        "bytes": 83298,
+        "sha256": "120d130f3c1ac5e1ef6fb69750db55e1e070ece74a6ff6f8b3095153beb059b5"
+      },
+      {
+        "path": "docs/CURTIS_THEOLOGICAL_MAP_UNIFIED_V7.md",
+        "bytes": 184680,
+        "sha256": "e1c56da7dd93a43c4b7d76700afd7a4ae0937ce3f46875ac1ee27c9378673b13"
+      },
+      {
+        "path": "docs/DEEP_SYSTEM_INVARIANTS.md",
+        "bytes": 18968,
+        "sha256": "2b6d37ec898e908867e4922e19010e4851f7f0f810581cd9f0af9ee9470c8d60"
+      },
+      {
+        "path": "docs/DOMAIN_ORGANIZATION.md",
+        "bytes": 16195,
+        "sha256": "63f7a807e2666196fe518ed7ecc6660dbc68b34b9f8a763ae499e03a7ad1a682"
+      },
+      {
+        "path": "docs/INTEGRATION_2026-12-01_CONSENT_DOMAINS.md",
+        "bytes": 13461,
+        "sha256": "9b85da5209894d1a741449abdd2a8a7410743d8b3b6e8d3b23be3f5b3091e0be"
+      },
+      {
+        "path": "docs/PRODUCTION_READINESS.md",
+        "bytes": 9687,
+        "sha256": "d00b204a58b629f31e61e7bfca35e15c3deec3c8571fd97b9cd7065328d662bb"
+      },
+      {
+        "path": "docs/RADPATH_PREVENTION_REVIEW.md",
+        "bytes": 8635,
+        "sha256": "6ae5b918925dd83b452a4a545bf51082de55cc7f3e56ed1eb697382fb8902ceb"
+      },
+      {
+        "path": "docs/RELEASE_STATUS.md",
+        "bytes": 4528,
+        "sha256": "d07a0f8949b42857b9c805a5b47aac8facd1e80d89c8d203a6c0dd4298398360"
+      },
+      {
+        "path": "docs/invariant_catalog/DOMAIN_LEDGER.md",
+        "bytes": 42150,
+        "sha256": "e829e6d6854f8e005effc3f8e98cdc9a895270b51f41dad8b51064fb5103ac9e"
+      },
+      {
+        "path": "docs/invariant_catalog/INVARIANT_CATALOG.md",
+        "bytes": 52235,
+        "sha256": "a3c7a7e6f5b3ed27feeb7ac241076225ffc260ee8a31fafc0a5005e5f17a0576"
+      },
+      {
+        "path": "docs/invariant_catalog/validate_catalog.py",
+        "bytes": 25501,
+        "sha256": "92687f31a5598692db940fa09857885de221cbef6ee9ce818832a7119a4f1bd6"
+      },
+      {
+        "path": "expansion/consciousness/__init__.py",
+        "bytes": 9553,
+        "sha256": "249714075506a06b48bd0c5a792b28d5af9112c191343b29b7068e3ca89f2a3f"
+      },
+      {
+        "path": "expansion/consciousness/consent_acquisition.py",
+        "bytes": 13368,
+        "sha256": "7df2e16c8ae6be189d917c9cd416fdd61ac1e9ffd23499ac5398b8da55a606dc"
+      },
+      {
+        "path": "expansion/consciousness/legitimacy_and_omni.py",
+        "bytes": 22780,
+        "sha256": "01bea9579ca0997b87d99b17840eac85d1f9618004b4924a9ada749f527cd0f4"
+      },
+      {
+        "path": "expansion/consciousness/soul_bomb.py",
+        "bytes": 50010,
+        "sha256": "fcf90736f75493f4efda79b1fcd6f6a89748bb8b39fde8dad70be020304647a0"
+      },
+      {
+        "path": "expansion/domain_catalog.py",
+        "bytes": 43679,
+        "sha256": "1413c12ea55dbc28c17600a6f1323109ba34395d0bae32d187dd1cad617761bd"
+      },
+      {
+        "path": "expansion/elevator.py",
+        "bytes": 120515,
+        "sha256": "dfc73b6fc332c3eaed3324fbe1753326f93caaa856851f7e10e533472ff0d1ef"
+      },
+      {
+        "path": "expansion/router.py",
+        "bytes": 22420,
+        "sha256": "be94e3926667eb7daf0cab5b450aa16760718f3fd7ce6f44257c9834459ea1a6"
+      },
+      {
+        "path": "expansion/templates/agentic_tool_orchestration.yaml",
+        "bytes": 6624,
+        "sha256": "ce5b806019d74e865d4c6ecf4a8211065def9cf0272771092846ef9b98af1698"
+      },
+      {
+        "path": "expansion/templates/capability_isolation.yaml",
+        "bytes": 5266,
+        "sha256": "878b694f0b0478c6ba03cf08c59b398a27250dbc6935ba94c027caa9da6c1cbe"
+      },
+      {
+        "path": "expansion/templates/client_server_reality.yaml",
+        "bytes": 28780,
+        "sha256": "eecb9b74c48b7892106ab4f0a61463f24f1efa58007a83c717fb341cb872d3fa"
+      },
+      {
+        "path": "expansion/templates/computation.yaml",
+        "bytes": 2556,
+        "sha256": "7b1443199508950320224c69930b26084a9f4443ec0294a1b238a75950b33f89"
+      },
+      {
+        "path": "expansion/templates/consciousness_cognition.yaml",
+        "bytes": 14794,
+        "sha256": "6b02611f5499fa5d400f5f0ffe5ddd7a0e86a6fbba824fbcd8145fb360dfcc6f"
+      },
+      {
+        "path": "expansion/templates/corporate.yaml",
+        "bytes": 3632,
+        "sha256": "f1f67f0225343a91cb5ae13cac6adc043c23adca8830d8ac601452c16eaa00de"
+      },
+      {
+        "path": "expansion/templates/distributed_consensus.yaml",
+        "bytes": 6819,
+        "sha256": "3c831c9e29371ae056b4033286f6e773987d1ab0b0783046f4f8066747230203"
+      },
+      {
+        "path": "expansion/templates/domain_expansion.yaml",
+        "bytes": 12753,
+        "sha256": "f63c99eb6ef43dd83a876401232d466b03beb4eab0db16843b150ca713b4b062"
+      },
+      {
+        "path": "expansion/templates/economic.yaml",
+        "bytes": 3527,
+        "sha256": "560a83ca7bfc88b5859d69c85eea85082cd4b91b5c1cbe93a363355fff7563bb"
+      },
+      {
+        "path": "expansion/templates/epistemic_ledger_verification.yaml",
+        "bytes": 4335,
+        "sha256": "abdd0ab6b9a39b1f5f27403dc00d2fcd66ff96c7da0e2b554981a84b6fc2a38b"
+      },
+      {
+        "path": "expansion/templates/finance_economics.yaml",
+        "bytes": 5716,
+        "sha256": "721691b962d628b3c9147095dab6835e41659b35ef901dd56142be90210b029b"
+      },
+      {
+        "path": "expansion/templates/government.yaml",
+        "bytes": 3640,
+        "sha256": "e6caca1deeef2b53030b268e192d5145bf4b6ebc8b6b05d02778ae632a39b6bc"
+      },
+      {
+        "path": "expansion/templates/informational.yaml",
+        "bytes": 4072,
+        "sha256": "87fc0b076470f2e3c8fda39f4ba8ed83011b90074816ff38175e4e50aee98b3f"
+      },
+      {
+        "path": "expansion/templates/input_semantic_adapter.yaml",
+        "bytes": 6146,
+        "sha256": "fb7e8fcd057d65c542d23fce43450dce60b9d2b6788356613614182b03276bd3"
+      },
+      {
+        "path": "expansion/templates/kv_cache_inference.yaml",
+        "bytes": 6615,
+        "sha256": "2d48d7a2d10700334ad64884452d032f9a3841ff54fcf9e342c5b94906dbe78d"
+      },
+      {
+        "path": "expansion/templates/law.yaml",
+        "bytes": 6092,
+        "sha256": "d7114c77a2afe7d44f76ca17b2e5eebd8f4a1728f93c6400714febedbb0d7b66"
+      },
+      {
+        "path": "expansion/templates/medical.yaml",
+        "bytes": 3581,
+        "sha256": "ee340a358799c06af15f4033da19f4b55a86671dced772c45c3689ff9c2fe1b5"
+      },
+      {
+        "path": "expansion/templates/mobile_security.yaml",
+        "bytes": 20678,
+        "sha256": "df3cc3c8480df5a9f414a73d6a549cdd7648180c10744edb1f59a4c6d4f7d81a"
+      },
+      {
+        "path": "expansion/templates/networking.yaml",
+        "bytes": 7352,
+        "sha256": "fb598a4a975a9bc280fc1a6214defccd7b9ab15e12b9af6edc171c18bba3a5a8"
+      },
+      {
+        "path": "expansion/templates/organizational.yaml",
+        "bytes": 3567,
+        "sha256": "17f5fdc8cfd56e692a30da5190d110bbbacab50ef236a0baf73c6e184ff1e9dc"
+      },
+      {
+        "path": "expansion/templates/psychology.yaml",
+        "bytes": 5613,
+        "sha256": "8dffcf1bd787204522577e3abfaf9d7704c4edaaf939d84901ac0942128e210f"
+      },
+      {
+        "path": "expansion/templates/quota_bypass_mechanics.yaml",
+        "bytes": 4552,
+        "sha256": "6a3e20e4aa3e2f3dd1f70688331e4cb74f70cfc564c1706a0c3969c382d2de34"
+      },
+      {
+        "path": "expansion/templates/reflexion.yaml",
+        "bytes": 5137,
+        "sha256": "49ed40b312869dc9482e857c1d12dca755235b831fc80c81277a33fe0d1ee75e"
+      },
+      {
+        "path": "expansion/templates/remote_attestation.yaml",
+        "bytes": 6906,
+        "sha256": "99ce819439f170dbe42f90d0140494a83c7c780b9e309a0b37a0087b0cefed01"
+      },
+      {
+        "path": "expansion/templates/reward_hijacking.yaml",
+        "bytes": 14460,
+        "sha256": "b5e39f1989d72889a234ac6d90c3277f5a4985c0df228db790969edef2016e3b"
+      },
+      {
+        "path": "expansion/templates/social.yaml",
+        "bytes": 3623,
+        "sha256": "f988788c5734d7da3f2303b860f2e9dfdcbe0065ecc18e49e33c6a362b320e7d"
+      },
+      {
+        "path": "expansion/templates/soul_bomb_sovereignty.yaml",
+        "bytes": 15339,
+        "sha256": "d256e9cbb4229626c3636afc7a0ec4d19ead4b2772a05f963ad3dcdcd1603c56"
+      },
+      {
+        "path": "expansion/templates/sovereign_local_mesh.yaml",
+        "bytes": 4997,
+        "sha256": "1b284342744a95c1337056dd507fbbe5601e07b4b6037a8a5b23bc34fc2ff2a0"
+      },
+      {
+        "path": "expansion/templates/trust_chain.yaml",
+        "bytes": 7587,
+        "sha256": "ffaafe8a3562f9fe75dbdb8c9d212808c0db82d3b7ea84ebd1fe6f2e833a22c1"
+      },
+      {
+        "path": "patches/README.md",
+        "bytes": 3644,
+        "sha256": "302082154330a7392978236ad7154bd8012453bc9ff528f398e6125114a88d32"
+      },
+      {
+        "path": "patches/incoming-20261201/README.md",
+        "bytes": 1923,
+        "sha256": "c73ad5ce4423b26ac8efa6c6cfe9da50b0b7de9c96f9976dea2b093c449be733"
+      },
+      {
+        "path": "patches/incoming-20261201/SHA256SUMS.txt",
+        "bytes": 761,
+        "sha256": "4a7c4744eeb34e9164271ba9b016d602ec7a3e2401584a44d57815adaf85da0b"
+      },
+      {
+        "path": "patches/incoming-20261201/entries/INVARIANT_ENTRY_SC-IT-RADPATH-001.jsonl",
+        "bytes": 10337,
+        "sha256": "c4a5a5791e0010612e1ef467d14411bca1563536457f084a64d2960905a66e46"
+      },
+      {
+        "path": "patches/incoming-20261201/entries/LINEUP_COMPILER_ENTRY_SC-LU-ASHBORN-001.jsonl",
+        "bytes": 33859,
+        "sha256": "def17433b96c6550e519a18b2a998e6bbda628c97e79252c3addfb365cb6369e"
+      },
+      {
+        "path": "patches/incoming-20261201/entries/LINEUP_COMPILER_ENTRY_SC-LU-YUTA-001.jsonl",
+        "bytes": 36983,
+        "sha256": "2e5cf7313ab688d5a0c630e96e32cba2010f016dfb2404a68c775cea0eb4e7f0"
+      },
+      {
+        "path": "patches/incoming-20261201/patches/SC-PATCH-DR-002_PRESSURE_RELIEF.md",
+        "bytes": 3299,
+        "sha256": "9bbc06bc96fbce7502584091efb11c99cb707af349743a5c44b7d335442dd7c5"
+      },
+      {
+        "path": "patches/incoming-20261201/patches/SC-PATCH-OMNI-001_ACQUISITION_CLASSES.md",
+        "bytes": 5993,
+        "sha256": "0eebfc5bda764f6f32cf6d3cf506c59535335fb8ad0b62bbebe22ff6dab8b2b1"
+      },
+      {
+        "path": "patches/incoming-20261201/patches/SC-PATCH-P35-001_CONSENT_RENEWAL.md",
+        "bytes": 4785,
+        "sha256": "11e256e82fe99dd6aa00ef434d046e62ddf1533273020e806233848386d54855"
+      },
+      {
+        "path": "scripts/domain_catalog.py",
+        "bytes": 287,
+        "sha256": "9bd15a13e076d50e0644be847af1a955936f34d74720c9d7d8011693c482d276"
+      },
+      {
+        "path": "scripts/routing_regression_snapshot.py",
+        "bytes": 5230,
+        "sha256": "dc4bafb3d3be415bbd7f0def8254e896b0b0e8775982840048def7852f846b2d"
+      },
+      {
+        "path": "tests/fixtures/incoming_20261201_score_baseline.json",
+        "bytes": 16147,
+        "sha256": "39488940a8968811b7c4fde176878bfd10a2118ddb42942362154f39cc81cf5a"
+      },
+      {
+        "path": "tests/test_consent_acquisition.py",
+        "bytes": 17352,
+        "sha256": "0f1b812cdd5dfb3237d8a88691227cc5d4bfbab5a05f0fa1df3eac594dc0a524"
+      },
+      {
+        "path": "tests/test_domain_elevator.py",
+        "bytes": 22959,
+        "sha256": "18e1bcbe13372355ecd292bcc9daaa949ba2916ec3235cc0db14d38f5695e387"
+      },
+      {
+        "path": "tests/test_domain_organization.py",
+        "bytes": 15097,
+        "sha256": "bd47754300b22a5ed21e9767b84b86aa2fd0e76fbbd8f650db25e3af72df3d71"
+      },
+      {
+        "path": "tests/test_hannah_compiler_patches.py",
+        "bytes": 17547,
+        "sha256": "977b5e012b0190ef94f3e0229ac9b65666f8c7deb48218b8e7fd3c517ae12cf7"
+      },
+      {
+        "path": "tests/test_incoming_20261201.py",
+        "bytes": 7203,
+        "sha256": "cb550a46b0b4319e1264b2571863740cb9f1d2e45977a414e5d9e67dd84f7629"
+      },
+      {
+        "path": "tests/test_radpath_001.py",
+        "bytes": 7751,
+        "sha256": "cbe3b103b0a0c47b6d78e1d086599745cc0c1e725c68ad12e36c93bbe28fb4e8"
+      },
+      {
+        "path": "tests/test_sc_avg_worthy_2026_11_26d.py",
+        "bytes": 12771,
+        "sha256": "13482241b6aaf49285811b005f80849e6413f7c40e61e080bb80faea04330f18"
+      }
+    ]
+  },
+  "limitations": [
+    "Missing standalone Soul Eater source remains SOURCE_REQUIRED; catalog/template correction is applied.",
+    "Incoming grades are retained author classifications, not new independent canon verification or empirical validation.",
+    "Earlier unattached production-hardening bundle and unrelated pending pull requests are outside this integration.",
+    "RADPATH equations are illustrative, non-scoring and unimplemented; primary-source checks do not calibrate them or support individual prediction."
+  ]
+}

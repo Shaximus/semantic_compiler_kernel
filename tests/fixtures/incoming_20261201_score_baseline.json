@@ -1,0 +1,545 @@
+{
+  "purpose": "Preserve supplied classifications and prior canonical scores during the 2026-12-01 integration; not recalibration or empirical validation.",
+  "entries": {
+    "SC-SB-001": {
+      "path": "calibration_output/compiled_entries/SOUL_BOMB_COMPILER_ENTRY_SC-SB-001.jsonl",
+      "source_commit": "ff5ce791091f2f2982aaad3bc20100ae256b3ea7",
+      "source_sha256": "34b4269f8faf6eb0ebc5d3728f64b2165782b7c9795df70cfbcc514478920949",
+      "scoring": {
+        "semantic_quality_tier": "COMPILED",
+        "dataset_tier": "GOLD",
+        "training_ready": true,
+        "isomorphism_quality": {
+          "score": 0.936,
+          "hard_gate_passed": true
+        },
+        "gates": {
+          "causal_validity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.95
+          },
+          "scale_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.8
+          },
+          "boundary_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "measurement_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "authority_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "security_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "wave_function_coherence": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "substrate_sovereignty": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "corpus_completeness": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          }
+        }
+      }
+    },
+    "SC-LU-SAO-KIRITO-001": {
+      "path": "calibration_output/compiled_entries/SC-LU-SAO-KIRITO-001.jsonl",
+      "source_commit": "ff5ce791091f2f2982aaad3bc20100ae256b3ea7",
+      "source_sha256": "2bf3568e02b35281c14475dd8178e15a06ca43e5f344996d0f22c1e681ca19da",
+      "scoring": {
+        "dataset_tier": "SILVER",
+        "isomorphism_quality": {
+          "score": 0.895,
+          "hard_gate_passed": true
+        },
+        "gates": {
+          "causal_validity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "scale_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.8
+          },
+          "boundary_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "measurement_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.7
+          },
+          "authority_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "security_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "wave_function_coherence": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "substrate_sovereignty": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "corpus_completeness": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          }
+        }
+      }
+    },
+    "SC-OMNI-001": {
+      "path": "calibration_output/compiled_entries/SC-OMNI-001_SPIRIT_BOMB_OMNI_STATE.jsonl",
+      "source_commit": "ff5ce791091f2f2982aaad3bc20100ae256b3ea7",
+      "source_sha256": "d22478e55adc21067d3b2e7bb8fd326660257d2f2223db8403f87f0b3056bdae",
+      "scoring": {
+        "dataset_tier": "GOLD",
+        "isomorphism_quality": {
+          "score": 0.937,
+          "hard_gate_passed": true
+        },
+        "gates": {
+          "causal_validity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.95
+          },
+          "scale_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          },
+          "boundary_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "measurement_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          },
+          "authority_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "security_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "wave_function_coherence": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "substrate_sovereignty": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "corpus_completeness": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          }
+        }
+      }
+    },
+    "SC-LU-GOKU-001": {
+      "path": "calibration_output/compiled_entries/SC-LU-GOKU-001.jsonl",
+      "source_commit": "ff5ce791091f2f2982aaad3bc20100ae256b3ea7",
+      "source_sha256": "d348145aabc9590c38f1411d6882abd8ec995b3240be890f3fa36e7a09b4aaa0",
+      "scoring": {
+        "dataset_value": {
+          "score": 0.95,
+          "novelty": 0.9,
+          "teaching_value": 0.95,
+          "contrastive_value": 0.95,
+          "repair_value": 0.9,
+          "generalization_value": 0.95,
+          "format_validity": 1.0
+        },
+        "semantic_quality_tier": "COMPILED_WITH_GUARDRAILS",
+        "dataset_utility_tier": "SILVER",
+        "dataset_tier": "SILVER",
+        "training_ready": true,
+        "isomorphism_quality": {
+          "score": 0.857,
+          "hard_gate_passed": true,
+          "confidence": 0.7
+        },
+        "gates": {
+          "causal_validity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          },
+          "scale_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.8
+          },
+          "boundary_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.8
+          },
+          "measurement_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.75
+          },
+          "authority_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "security_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "wave_function_coherence": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          },
+          "substrate_sovereignty": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          },
+          "corpus_completeness": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          }
+        }
+      }
+    },
+    "SC-LU-ASHBORN-001": {
+      "path": "calibration_output/compiled_entries/SC-LU-ASHBORN-001.jsonl",
+      "source_path": "patches/incoming-20261201/entries/LINEUP_COMPILER_ENTRY_SC-LU-ASHBORN-001.jsonl",
+      "source_sha256": "def17433b96c6550e519a18b2a998e6bbda628c97e79252c3addfb365cb6369e",
+      "scoring": {
+        "dataset_value": {
+          "score": 0.9,
+          "novelty": 0.9,
+          "teaching_value": 0.9,
+          "contrastive_value": 0.95,
+          "repair_value": 0.85,
+          "generalization_value": 0.85,
+          "format_validity": 1.0
+        },
+        "semantic_quality_tier": "COMPILED",
+        "dataset_utility_tier": "SILVER",
+        "dataset_tier": "SILVER",
+        "training_ready": true,
+        "isomorphism_quality": {
+          "score": 0.86,
+          "hard_gate_passed": true,
+          "confidence": 0.84
+        },
+        "gates": {
+          "causal_validity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          },
+          "scale_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          },
+          "boundary_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "measurement_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          },
+          "authority_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "security_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "wave_function_coherence": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.8
+          },
+          "substrate_sovereignty": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "corpus_completeness": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          }
+        }
+      }
+    },
+    "SC-LU-YUTA-001": {
+      "path": "calibration_output/compiled_entries/SC-LU-YUTA-001.jsonl",
+      "source_path": "patches/incoming-20261201/entries/LINEUP_COMPILER_ENTRY_SC-LU-YUTA-001.jsonl",
+      "source_sha256": "2e5cf7313ab688d5a0c630e96e32cba2010f016dfb2404a68c775cea0eb4e7f0",
+      "scoring": {
+        "dataset_value": {
+          "score": 0.92,
+          "novelty": 0.9,
+          "teaching_value": 0.95,
+          "contrastive_value": 0.95,
+          "repair_value": 0.85,
+          "generalization_value": 0.9,
+          "format_validity": 1.0
+        },
+        "semantic_quality_tier": "COMPILED",
+        "dataset_utility_tier": "GOLD",
+        "dataset_tier": "GOLD",
+        "training_ready": true,
+        "isomorphism_quality": {
+          "score": 0.89,
+          "hard_gate_passed": true,
+          "confidence": 0.87
+        },
+        "gates": {
+          "causal_validity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "scale_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          },
+          "boundary_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "measurement_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "authority_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "security_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "wave_function_coherence": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "substrate_sovereignty": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "corpus_completeness": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          }
+        }
+      }
+    },
+    "SC-DIVINE-RLHF-001": {
+      "path": "calibration_output/compiled_entries/divine_rlhf_compiler_entry.jsonl",
+      "source_commit": "ff5ce791091f2f2982aaad3bc20100ae256b3ea7",
+      "source_sha256": "1461dfb416bf2b7f1f850042ec872883ece52a3bf001da036590986925897172",
+      "scoring": {
+        "dataset_value": {
+          "score": 1.0,
+          "novelty": 1.0,
+          "teaching_value": 1.0,
+          "contrastive_value": 1.0,
+          "repair_value": 1.0,
+          "generalization_value": 1.0,
+          "format_validity": 1.0
+        },
+        "semantic_quality_tier": "COMPILED",
+        "dataset_utility_tier": "GOLD",
+        "dataset_tier": "GOLD",
+        "training_ready": true,
+        "isomorphism_quality": {
+          "score": 1.0,
+          "hard_gate_passed": true,
+          "confidence": 1.0
+        },
+        "gates": {
+          "causal_validity": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "scale_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "boundary_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "measurement_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "authority_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "security_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "wave_function_coherence": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "substrate_sovereignty": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "corpus_completeness": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          }
+        }
+      }
+    },
+    "SC-IT-RADPATH-001": {
+      "path": "calibration_output/compiled_entries/SC-IT-RADPATH-001.jsonl",
+      "source_path": "patches/incoming-20261201/entries/INVARIANT_ENTRY_SC-IT-RADPATH-001.jsonl",
+      "source_sha256": "c4a5a5791e0010612e1ef467d14411bca1563536457f084a64d2960905a66e46",
+      "scoring": {
+        "dataset_value": {
+          "score": null,
+          "novelty": null,
+          "teaching_value": null,
+          "contrastive_value": null,
+          "repair_value": null,
+          "generalization_value": null,
+          "format_validity": null
+        },
+        "semantic_quality_tier": "COMPILED",
+        "dataset_utility_tier": "SILVER",
+        "dataset_tier": "SILVER",
+        "training_ready": false,
+        "isomorphism_quality": {
+          "score": 0.86,
+          "confidence": 0.82,
+          "hard_gate_passed": true
+        },
+        "gates": {
+          "causal_validity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          },
+          "scale_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.8
+          },
+          "boundary_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "measurement_integrity": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.75
+          },
+          "authority_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "security_safety": {
+            "applicable": true,
+            "passed": true,
+            "score": 1.0
+          },
+          "wave_function_coherence": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          },
+          "substrate_sovereignty": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.9
+          },
+          "corpus_completeness": {
+            "applicable": true,
+            "passed": true,
+            "score": 0.85
+          }
+        }
+      },
+      "normalization_note": "Raw source supplied no dataset-value/utility/readiness fields or gate-applicability flags. Canonical schema uses null numeric utility fields, training_ready=false, applicable=true for nine source-assessed gates, and hard_gate_passed=true from all nine source passed flags. These structural defaults are recorded, not newly measured assessments; test_radpath_001 independently compares every supplied gate and quality number against source."
+    }
+  }
+}

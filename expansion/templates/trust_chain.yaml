@@ -64,6 +64,8 @@ relationships:
     to: verifier
     type: bounds_claims_of
 invariants:
+  - "CONSENT_RENEWAL_LINK: Trust established for an original authority and scope does not automatically transfer to materially changed authorities or uses; renewed trust must have evidence independent of continued reliance on the old chain. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Public verification material can be copied without depletion; that does not permit copying private signing material or infer authorization from availability. Acquisition class and authority validation remain separate. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - "verification begins at an explicitly configured or hardware-protected trust anchor [AOSP-VB][AOSP-ATTEST][RFC4033][RFC6480]"
   - "each delegated link is authenticated before the relying party accepts the child object [AOSP-VB][RFC4033][RFC6480]"
   - "freshness is mechanism-specific: rollback indices, verifier challenges, and signature validity windows solve different replay and rollback problems [AOSP-VB][AOSP-ATTEST][RFC4033]"

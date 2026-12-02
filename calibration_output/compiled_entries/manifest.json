@@ -2,7 +2,7 @@
   "manifest_version": "1.0.0",
   "framework": "Systemic Isomorphic Invariants",
   "compiler_version": "5.0.0",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-01",
   "entries": [
     {
       "entry_id": "SC-DIVINE-RLHF-001",
@@ -17,8 +17,8 @@
       "confidence": 1.0,
       "gates_passed": "9/9",
       "record_count": 1,
-      "bytes": 40060,
-      "sha256": "1461dfb416bf2b7f1f850042ec872883ece52a3bf001da036590986925897172",
+      "bytes": 39872,
+      "sha256": "8d3fe2bdf172ac8fe1f68504b81657fab5d62ccfd64ba9eed645fcfe410f5a36",
       "cross_references": [
         "SC-CLAY-POTS-001",
         "SC-NEURO-SLEEPER-001"
@@ -131,13 +131,15 @@
       "confidence": 0.936,
       "gates_passed": "9/9",
       "record_count": 1,
-      "bytes": 17571,
-      "sha256": "34b4269f8faf6eb0ebc5d3728f64b2165782b7c9795df70cfbcc514478920949",
-      "notes": "V5 Sovereignty Patch: separates dependency/coercion from sovereignty/grief; 4 surviving discriminators (escalation, substrate, agency, exit), 3 removed discriminators (onset_speed, tolerance_vs_sensitization, withdrawal_direction), 4 scale transitions (AI, Human, Societal, Cosmological with absent sovereignty residual), 15 departments, 9 gates, 5 predictions (P1-P4 confirmed, P5 failed and replaced by CLM-SB-003).",
+      "bytes": 18451,
+      "sha256": "7322edb082f6e720f279650c6b7cca61f2479ca76780193a51405534d220753a",
+      "notes": "V5 Sovereignty Patch: separates dependency/coercion from sovereignty/grief; 4 original surviving discriminators (escalation, substrate, agency, exit), 3 removed discriminators (onset_speed, tolerance_vs_sensitization, withdrawal_direction), 4 scale transitions (AI, Human, Societal, Cosmological with absent sovereignty residual), 15 departments, 9 gates, 5 predictions (P1-P4 confirmed, P5 failed and replaced by CLM-SB-003). Integration 2026-12-01: SC-PATCH-P35-001 adds consent-after-change as an independent fifth discriminator; scores unchanged.",
       "cross_references": [
         "SC-DOMAIN-EXPANSION-001",
         "SC-IT-POE-SOUL-EATER-001",
-        "SC-IT-GOJO-KIT-001"
+        "SC-IT-GOJO-KIT-001",
+        "SC-CONSENT-001",
+        "SC-LU-SAO-KIRITO-001"
       ]
     },
     {
@@ -175,14 +177,15 @@
       "confidence": 0.895,
       "gates_passed": "9/9",
       "record_count": 1,
-      "bytes": 6254,
-      "sha256": "2bf3568e02b35281c14475dd8178e15a06ca43e5f344996d0f22c1e681ca19da",
-      "notes": "Exit behavior: OPENS. Carrier of the genuine signal into captured nodes; exposes Heathcliff via HP tell and frees ALO captives using Kayaba's surrendered admin ID.",
+      "bytes": 7766,
+      "sha256": "43ef8176366302e731d71b9bc61e965979b92f75282be0e1075cc958ca4bdf9f",
+      "notes": "Exit behavior: OPENS. Carrier of the genuine signal into captured nodes; exposes Heathcliff via HP tell and frees ALO captives using Kayaba's surrendered admin ID. Integration 2026-12-01: SC-PATCH-P35-001 adds CLM-SAO-KIRITO-03 (material-change renewal), dependency guard and non-scoring EFUEL stage-notation clarification; scores unchanged.",
       "cross_references": [
         "SC-SB-001",
         "SC-DOMAIN-EXPANSION-001",
         "SC-IT-GOJO-KIT-001",
-        "SC-LU-SAO-LINEUP-001"
+        "SC-CONSENT-001",
+        "SC-LU-YUTA-001"
       ]
     },
     {
@@ -381,15 +384,14 @@
       "confidence": 0.937,
       "gates_passed": "9/9",
       "record_count": 1,
-      "bytes": 16289,
-      "sha256": "d22478e55adc21067d3b2e7bb8fd326660257d2f2223db8403f87f0b3056bdae",
-      "notes": "Revision 2.0.0: core mechanism centered on reflection event + dose threshold + Attenuation Protocol (time, support, intent) anchored across biological (vaccination), computational (adversarial training perturbation budgets), and psychological (graded exposure + social support) scales; 11 TIG-graded claims, 15/15 departments, 4 predictions (P1-P4), 7-entry circuit position. Companion docs: docs/RELD_V3.md & docs/CURTIS_THEOLOGICAL_MAP_UNIFIED_V7.md.",
+      "bytes": 17537,
+      "sha256": "b36e50dd814b2c6bb858c16aa6b8e92bc18e898dd8e991e82eff98855c8f306a",
+      "notes": "Revision 2.0.0: core mechanism centered on reflection event + dose threshold + Attenuation Protocol (time, support, intent) anchored across biological (vaccination), computational (adversarial training perturbation budgets), and psychological (graded exposure + social support) scales; 11 TIG-graded claims, 15/15 departments, 4 predictions (P1-P4), 7-entry circuit position. Companion docs: docs/RELD_V3.md & docs/CURTIS_THEOLOGICAL_MAP_UNIFIED_V7.md. Integration 2026-12-01: SC-PATCH-OMNI-001 adds non-rivalrous class C, B-delivered/C-retained distinction and independent acquisition-method gates; scores unchanged.",
       "cross_references": [
         "SC-SB-001",
         "SC-HS-001",
         "SC-DOMAIN-EXPANSION-001",
-        "SC-CP-001",
-        "SC-CT-001"
+        "SC-LU-YUTA-001"
       ]
     },
     {
@@ -584,9 +586,9 @@
       "confidence": 0.857,
       "gates_passed": "9/9",
       "record_count": 1,
-      "bytes": 100892,
-      "sha256": "d348145aabc9590c38f1411d6882abd8ec995b3240be890f3fa36e7a09b4aaa0",
-      "notes": "Lineup entry (DB poster, t573u): Goku as the Oneness pole (Ultra Instinct); fusion with Vegeta is RUL-BINARY-001 rev 2's cooperation branch. Self-grade GOLD 0.92 revised; canon and physics corrections.",
+      "bytes": 102138,
+      "sha256": "769107cf235620c5884695f24058d11058e1f86274b0217be164b7bada774f18",
+      "notes": "Lineup entry (DB poster, t573u): Goku as the Oneness pole (Ultra Instinct); fusion with Vegeta is RUL-BINARY-001 rev 2's cooperation branch. Self-grade GOLD 0.92 revised; canon and physics corrections. Integration 2026-12-01: SC-PATCH-OMNI-001 records the 50-year Kamehameha source statement and classes B/C; scores unchanged.",
       "cross_references": [
         "SC-CP-001",
         "SC-DU-001",
@@ -1661,6 +1663,85 @@
       "cross_references": [
         "SC-TOL-001",
         "SC-SCC-001",
+        "SC-CONSENT-001"
+      ]
+    },
+    {
+      "entry_id": "SC-LU-ASHBORN-001",
+      "file": "SC-LU-ASHBORN-001.jsonl",
+      "title": "Ashborn: Succession, Coercive Training and the Exit Test",
+      "entry_type": "lineup_character_decode",
+      "version": "3.5.0",
+      "author": "Shax (Curtis Kingsley) — Reflexion Software",
+      "date": "2026-12-01",
+      "status": "COMPILED",
+      "classification": "SILVER",
+      "confidence": 0.86,
+      "gates_passed": "9/9",
+      "record_count": 1,
+      "bytes": 37097,
+      "sha256": "6bbfc0250ba70a33153596c9bcdaf5dfc717ecdb3fc08e256a7abb51f951d780",
+      "grade_provenance": "AUTHOR_DECLARED_PRESERVED_NOT_RECALIBRATED",
+      "notes": "SILVER 0.86 preserved as the author-declared source grade. Primary canon unverified; unresolved references explicit. Short input and explicit-only routing.",
+      "cross_references": [
+        "SC-CP-001",
+        "SC-CT-001",
+        "SC-TIG-001",
+        "SC-SB-001",
+        "SC-DOMAIN-EXPANSION-001",
+        "SC-LU-VEGETA-001",
+        "SC-LU-YUTA-001",
+        "SC-CONSENT-001"
+      ]
+    },
+    {
+      "entry_id": "SC-LU-YUTA-001",
+      "file": "SC-LU-YUTA-001.jsonl",
+      "title": "Yuta Okkotsu: Release, Licensed Copy and Ethical Fidelity",
+      "entry_type": "lineup_character_decode",
+      "version": "3.5.0",
+      "author": "Shax (Curtis Kingsley) — Reflexion Software",
+      "date": "2026-12-01",
+      "status": "COMPILED",
+      "classification": "GOLD",
+      "confidence": 0.89,
+      "gates_passed": "9/9",
+      "record_count": 1,
+      "bytes": 40890,
+      "sha256": "374f30c2965b2ee10c62e43a996f2d866718fa47ed08a35bfca6937e55b4af83",
+      "grade_provenance": "AUTHOR_DECLARED_PRESERVED_NOT_RECALIBRATED",
+      "notes": "GOLD 0.89 preserved as the author-declared source grade. Licensed copy retains separate forced/donated/unknown key acquisition. Symbol layer and EFUEL-001 remain frozen non-scoring annotations; explicit-only routing.",
+      "cross_references": [
+        "SC-SB-001",
+        "SC-OMNI-001",
+        "SC-LU-ASHBORN-001",
+        "SC-DOMAIN-EXPANSION-001",
+        "SC-CP-001",
+        "SC-DU-001",
+        "SC-CONSENT-001"
+      ]
+    },
+    {
+      "entry_id": "SC-IT-RADPATH-001",
+      "file": "SC-IT-RADPATH-001.jsonl",
+      "title": "RADPATH: Prevention, Support and Evidence Boundaries",
+      "entry_type": "prevention_design_reference",
+      "version": "3.5.0",
+      "author": "Shax (Curtis Kingsley) — Reflexion Software",
+      "date": "2026-12-01",
+      "status": "COMPILED",
+      "classification": "SILVER",
+      "confidence": 0.86,
+      "gates_passed": "9/9",
+      "record_count": 1,
+      "bytes": 32719,
+      "sha256": "fdf99f61a247980b951f5293522f15af0c2b595a0e4fa06fe92d144f8b8b1875",
+      "grade_provenance": "AUTHOR_DECLARED_PRESERVED_NOT_RECALIBRATED",
+      "notes": "SILVER 0.86 retained as the author-supplied compiler classification, not predictive accuracy. Canonical research claims qualified; mathematical appendix experimental/non-scoring and no person/group risk scorer. Source supplied no training readiness; canonical training_ready is false. Explicit-ID-only routing.",
+      "cross_references": [
+        "SC-DIVINE-RLHF-001",
+        "SC-SB-001",
+        "SC-TIG-001",
         "SC-CONSENT-001"
       ]
     }

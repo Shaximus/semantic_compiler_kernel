@@ -28,6 +28,8 @@ relationships:
     to: norms
     type: influences
 invariants:
+  - "ACQUISITION_CLASSES_LINK: Sharing knowledge differs from giving finite time or material resources; copied ideas retain their source while consent, boundaries and any harm in acquisition remain separately reviewable. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
+  - "CONSENT_RENEWAL_LINK: Continued membership or attachment after a material relationship change is not renewed consent; disclosure, freely obtained agreement and the original exit conditions remain distinct evidence requirements. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
   - trust must be repairable after violation
   - norms must allow legitimate dissent
   - >
@@ -45,6 +47,11 @@ invariants:
     avatar (L4). Paradigm shifts = server hotfixes. Cultural
     lag = cache mismatch. Conformity without questioning =
     NPC mode. Cross-ref: client_server_reality.yaml [DERIVED]
+  - >
+    PRESSURE_RELIEF_PREVENTION_LINK: Review access to community support, connection and peaceful grievance channels; do not label individuals or groups.
+    Entry: SC-IT-RADPATH-001. Descriptive prevention review only; no
+    individual risk scores, harm-risk calculator, or full physical isomorphism.
+    Cross-ref: reward_hijacking.yaml [SC-PATCH-DR-002]
 failure_modes:
   - name: polarization
     medical_map: autoimmune

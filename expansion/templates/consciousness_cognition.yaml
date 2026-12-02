@@ -126,6 +126,8 @@ relationships:
     type: emits
 
 invariants:
+  - "CONSENT_RENEWAL_LINK: Where the model represents an agent or human with agreed scope, changes to memory use, identity or withdrawal require a fresh consent review. Representing agency here does not establish subjective consciousness or confer real authority. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Within the declared representational model, copied memory or learned structure is distinct from rivalrous substrate resources; acquisition consent and source autonomy are independent. This analogy does not establish that an artificial system experiences love or consciousness. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   # SC-CP-001 (Clay and Pots). Worded without "clay" / "pots": those everyday
   # words pulled pottery prompts into this domain.
   - >

@@ -43,6 +43,7 @@ relationships:
     type: persists_outputs_to
 
 invariants:
+  - "CONSENT_RENEWAL_LINK: A node's original peer or data-sharing grant does not cover materially expanded relay, retention or delegated-access scope; persistent connectivity is not renewed authorization and a withdrawal path must remain reviewable. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
   - "Node identity keys and peer authorization ACLs remain distinct from transient underlay carrier IP addresses [WIRE-GUARD][ZERO-TRUST-NIST]"
   - "Userspace overlay proxies preserve host security posture without requiring kernel tun modifications or partition writes [TAILSCALE-MESH][XRAY-CORE]"
   - "Offline-first replicated state must converge deterministically across partitions without central coordinator locks [CRDT-SHAPIRO]"

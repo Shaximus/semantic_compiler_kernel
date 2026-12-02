@@ -29,6 +29,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from semantic_compiler.expansion.elevator import (
+    EXPLICIT_HOME_ONLY_ENTRY_HINTS,
     EXPLICIT_ONLY_ENTRY_HINTS,
     _STOPWORDS,
     _TOKEN_RE,
@@ -126,9 +127,10 @@ ENTRY_LIFT_TIE_RATIO = 1.02
 
 
 def _entry_lift_is_tied(entry_scores, top_entry, top_score, hints) -> bool:
-    top_hint = hints.get(top_entry)
+    top_hint = None if top_entry in EXPLICIT_HOME_ONLY_ENTRY_HINTS else hints.get(top_entry)
     for eid, sc in entry_scores.items():
-        if eid != top_entry and sc * ENTRY_LIFT_TIE_RATIO >= top_score and hints.get(eid) != top_hint:
+        other_hint = None if eid in EXPLICIT_HOME_ONLY_ENTRY_HINTS else hints.get(eid)
+        if eid != top_entry and sc * ENTRY_LIFT_TIE_RATIO >= top_score and other_hint != top_hint:
             return True
     return False
 
@@ -136,7 +138,7 @@ def _entry_lift_is_tied(entry_scores, top_entry, top_score, hints) -> bool:
 def _strip_explicit_only_ids(text: str) -> str:
     """Blank out explicit IDs of EXPLICIT_ONLY entries so their words do not score as content."""
     def _sub(m: "re.Match[str]") -> str:
-        return " " if m.group(0).upper() in EXPLICIT_ONLY_ENTRY_HINTS else m.group(0)
+        return " " if m.group(0).upper() in (EXPLICIT_ONLY_ENTRY_HINTS | EXPLICIT_HOME_ONLY_ENTRY_HINTS) else m.group(0)
     return _SC_ID_RE.sub(_sub, text)
 
 
@@ -359,7 +361,8 @@ class DomainRouter:
         }
         if lift_scores:
             top_entry, top_entry_score = max(lift_scores.items(), key=lambda kv: (kv[1], kv[0]))
-            hint = el._entry_to_domain_hint.get(top_entry)
+            hint = (None if top_entry in EXPLICIT_HOME_ONLY_ENTRY_HINTS
+                    else el._entry_to_domain_hint.get(top_entry))
             if (
                 hint
                 and top_entry_score >= 8.0

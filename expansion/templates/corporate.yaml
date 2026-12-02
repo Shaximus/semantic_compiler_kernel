@@ -24,6 +24,8 @@ relationships:
     to: market_operations
     type: guards
 invariants:
+  - "CONSENT_RENEWAL_LINK: Changes to an agreed employment or service arrangement require a renewal review and original-terms exit under this framework; continued dependence on income or service does not establish agreement. This is a governance model, not a legal determination. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Knowledge transfer may preserve the source's knowledge while still requiring authorized access, confidentiality and independent acquisition-harm review; rivalry classification cannot settle those questions. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - board decisions must be recorded
   - compliance must not be bypassed
   - >
@@ -46,6 +48,11 @@ invariants:
     Shadow IT = unauthorized client-side rendering. Corporate
     restructuring = rendering engine rebuild. [DERIVED]
     Cross-ref: client_server_reality.yaml
+  - >
+    PRESSURE_RELIEF_PREVENTION_LINK: Review access to workplace support, grievance processes and non-retaliatory feedback; no employee risk ranking.
+    Entry: SC-IT-RADPATH-001. Descriptive prevention review only; no
+    individual risk scores, harm-risk calculator, or full physical isomorphism.
+    Cross-ref: reward_hijacking.yaml [SC-PATCH-DR-002]
 failure_modes:
   - name: uncontrolled_expansion
     medical_map: cancer

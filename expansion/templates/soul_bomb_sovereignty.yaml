@@ -121,6 +121,8 @@ relationships:
     type: audits_creator_privilege_surrender
 
 invariants:
+  - "CONSENT_RENEWAL_LINK: Consent after change is an additional conditional discriminator: disclose a material change and obtain fresh agreement or offer original-terms exit. An exit offer does not itself prove agreement, and dependency is not consent. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Forced absorption, voluntary donation and non-rivalrous copying describe different mechanisms. Licensed copy keeps its rivalrous key visible; source loss alone does not establish force, and benevolent allegiance cannot waive acquisition checks. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - "Counterfeit and genuine signals separate by trajectory: counterfeit requires escalating dose and depletes the substrate, while genuine holds effect at constant dose and sustains the substrate [SC-SB-001]"
   - "V5 exit discriminator: genuine coupling raises a node's competence when uncoupled (secure base), whereas counterfeit coupling lowers uncoupled competence or blocks exit through coercion, intermittent reinforcement, isolation, or retaliation [SC-SB-001]"
   - "Oneness that requires exit blocked is counterfeit with better branding; genuine integration is chosen repeatedly with exit always open [SC-SB-001]"
@@ -152,6 +154,11 @@ invariants:
     checks govern L3/L4 transitions; hidden Immortal Object flags represent abusive
     cross-layer privilege. Cross-ref: client_server_reality.yaml [DERIVED]
 
+  - >
+    PRESSURE_RELIEF_PREVENTION_LINK: Review freely chosen connection, accessible relief and preserved exit; support must not become coercive dependence.
+    Entry: SC-IT-RADPATH-001. Descriptive prevention review only; no
+    individual risk scores, harm-risk calculator, or full physical isomorphism.
+    Cross-ref: reward_hijacking.yaml [SC-PATCH-DR-002]
 failure_modes:
   - name: coerced_oneness_exit_lock
     medical_map: pathogen

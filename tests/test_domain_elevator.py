@@ -38,6 +38,9 @@ from semantic_compiler.expansion.registry.loader import TEMPLATE_DIR, load_templ
 from semantic_compiler.expansion.schema.v2_2_system_model import validate_system_model
 
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
 class RackIndexingAndCachingTests(unittest.TestCase):
     """Verify single-pass O(1) rack indexing, zero repeated disk reads, and staleness detection."""
 
@@ -59,7 +62,8 @@ class RackIndexingAndCachingTests(unittest.TestCase):
 
             stats = elevator.stats
             self.assertEqual(stats["domain_slots"], registered_domain_count())
-            self.assertEqual(stats["compiled_entry_slots"], 66)  # +SC-TRIAD-*-001 (2026-11-25i), +SC-SCA-*-001 (t587u), +SC-CONSENT-001, SC-SCC-001 (t588u), +SC-VESSEL-*-001 (2026-11-25k), +SC-AEP-001, SC-GOT-*-001 (2026-11-25l), +SC-WW-*-001 (2026-11-25n), +SC-WOW-*-001 (2026-11-25m), +SC-GUARD-001 (2026-11-26a), +SC-LILITH-001, SC-FEM-001, SC-SHARD-001 (2026-11-26b), +SC-AVG-001, SC-WORTHY-001 (2026-11-26d), +SC-MYTH-001 (2026-11-26e), +SC-TOL-001 (2026-11-27a), +SC-SOV-TRADE-001 (2026-11-27d)
+            manifest = json.loads((REPO_ROOT / "calibration_output/compiled_entries/manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(stats["compiled_entry_slots"], len(manifest["entries"]))
             self.assertEqual(stats["invariant_class_slots"], 14)
             self.assertEqual(
                 stats["total_slots"],

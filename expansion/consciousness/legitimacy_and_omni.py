@@ -18,6 +18,11 @@ import math
 from enum import Enum
 from typing import Any, Mapping, Sequence
 
+from semantic_compiler.expansion.consciousness.consent_acquisition import (
+    ConsentRenewalEvidence,
+    evaluate_consent_renewal,
+)
+
 
 class ReflectionScale(str, Enum):
     """Cross-domain scales for SC-OMNI-001 Spirit Bomb Reflection & Attenuation."""
@@ -298,6 +303,7 @@ def evaluate_legitimacy_theorem(
     accountable_to_challenge: bool,
     graded_dimensions: Mapping[str, int],
     primacy_claimed: PrimacyKind | str = PrimacyKind.AUTHORITY,
+    consent_renewal: ConsentRenewalEvidence | None = None,
 ) -> dict[str, Any]:
     """Evaluate V7 Part 30.5 Legitimacy Theorem & Part 35 Exit and Consent Standard.
 
@@ -308,7 +314,18 @@ def evaluate_legitimacy_theorem(
 
     Graded dimensions (``agency``, ``consent``, ``transparency``, ``consequences``,
     ``restoration``, ``sustainability``) are scored 0 (fails), 1 (partial), or 2 (meets).
+
+    Optional event-specific ``consent_renewal`` evidence applies SC-PATCH-P35-001.
+    A known renewal violation fails independently of graded scores; missing
+    evidence prevents a positive legitimacy finding. The supplied exit type and
+    graded dimensions are retained, and legacy calls are unchanged when omitted.
     """
+    for name, value in (
+        ("identity_preserved", identity_preserved),
+        ("accountable_to_challenge", accountable_to_challenge),
+    ):
+        if type(value) is not bool:
+            raise TypeError(f"{name} must be bool")
     exit_enum = exit_type if isinstance(exit_type, ExitStandardType) else ExitStandardType(str(exit_type).strip().upper())
     primacy_enum = primacy_claimed if isinstance(primacy_claimed, PrimacyKind) else PrimacyKind(str(primacy_claimed).strip().upper())
 
@@ -333,15 +350,18 @@ def evaluate_legitimacy_theorem(
         hard_failures.append("accountability")
 
     zero_graded = [d for d, s in clean_scores.items() if s == 0]
+    renewal = evaluate_consent_renewal(consent_renewal) if consent_renewal is not None else None
+    if renewal is not None and renewal["assessment"] == "FAIL":
+        hard_failures.append("consent_renewal")
 
     if hard_failures:
         verdict = LegitimacyVerdict.ILLEGITIMATE
-    elif zero_graded:
+    elif zero_graded or (renewal is not None and renewal["assessment"] == "NOT_DEMONSTRATED"):
         verdict = LegitimacyVerdict.CONDITIONAL
     else:
         verdict = LegitimacyVerdict.LEGITIMATE
 
-    return {
+    result = {
         "theorem": "V7_LEGITIMACY_THEOREM",
         "master_invariant": "Non-Destructive Integration: Unity must not require the destruction of identity.",
         "verdict": verdict.value,
@@ -360,6 +380,9 @@ def evaluate_legitimacy_theorem(
         "primacy_kind": primacy_enum.value,
         "origin_confers_ownership": False,
     }
+    if renewal is not None:
+        result["consent_renewal"] = renewal
+    return result
 
 
 def evaluate_redirection_layers(

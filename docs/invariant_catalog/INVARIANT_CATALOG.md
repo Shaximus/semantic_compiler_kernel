@@ -1,14 +1,14 @@
 # INVARIANT CATALOG — Reflexion Semantic Compiler (v3.5.0)
 
 - **Maintained by:** Invariant Translator (`UNIVERSAL_DECOMPRESSION`)
-- **Updated:** 2026-11-25
-- **Total Catalog Classes:** **25** (`14` seed classes + `11` compiled irreducible extensions: Classes 15–19 from Domain Expansion/Ego & Pokemon passes; Classes 20–24 merged from Claude Catalog Extensions `#15`–`#19`; Class 25 `REFLECTION_INTEGRATION_THRESHOLD (OMNI_STATE)` from `SC-OMNI-001` v2.0.0)
+- **Updated:** 2026-12-01
+- **Total Catalog Classes:** **26** (`14` seed classes + `12` extensions: Classes 15–19 from Domain Expansion/Ego & Pokemon passes; Classes 20–24 merged from Claude Catalog Extensions `#15`–`#19`; Class 25 `REFLECTION_INTEGRATION_THRESHOLD (OMNI_STATE)` from `SC-OMNI-001` v2.0.0; Class 26 `NON_RIVALROUS_ACQUISITION` from author correction `SC-PATCH-OMNI-001`, definition-level and not an empirical gate award)
 - **Verified Local Compiled Entry Registry (Zero Dangling Local IDs):** `SC-DOMAIN-EXPANSION-001`, `SC-IT-DOMAIN-EXPANSION-EGO-001`, `SC-IT-POKEMON-001`, `SC-DIVINE-RLHF-001`, `SC-NEURO-SLEEPER-001`, `SC-TIG-001`, `SC-CT-001`, `SC-SB-001`, `SC-HS-001`, `SC-IT-OCTO-RNA-EDIT-001`, `SC-OMNI-001`, `SC-IT-BATCH-2026-11-23`
 - **Audited Upstream Session Cross-Links (queued for standalone JSONL drop):** `SC-IT-POE-SOUL-EATER-001`, `SC-IT-GOJO-KIT-001`
 
 ---
 
-## 1. Master Invariant Class Index (Classes 1–25)
+## 1. Master Invariant Class Index (Classes 1–26)
 
 ### Class 1: `STRESS-ACCUMULATION -> THRESHOLD -> INSTANT RELEASE` (`SEED`)
 - **Primitive Signature:** `POOL` (stored tension/stress) + `THRESHOLD` (rupture/alignment limit) + `TRIGGER` + `RELEASE` (instant dump + aftershock).
@@ -105,6 +105,7 @@
 - **Cross-Domain Instances & Entry Links:** Yuta Okkotsu + Rika Copy, Soul Eater Compounding, Reflexion Meta-Compiler (`SC-DOMAIN-EXPANSION-001`, `SC-IT-DOMAIN-EXPANSION-EGO-001`), PoE Soul Eater (`SC-IT-BATCH-2026-11-23`), polymath transfer learning, knowledge graphs.
 - **Falsifiable Counterplay / Weakness Prediction:** Without an explicit `WASTE_REMOVAL` / `Gate 0` pruning filter (`SC-TIG-001`), quadratic O(N^2) cross-linking degrades precision via false-positive metaphor hubness at large N.
 - **Prediction Status:** **`untested`** — `PRED-DEE-006` currently `untested` quantitatively beyond N=44 compiler templates.
+- **Scope clarification (SC-PATCH-OMNI-001):** Cross-link growth is an information-organization hypothesis, not evidence that learning consumes the source or inherits a Soul Eater buff timer. Potential pair count does not establish valid edges: every connector still needs relevant evidence, boundaries and residuals. Yuta's licensed-copy acquisition cost is assessed separately in `SC-LU-YUTA-001`; the illustrative compounding analogy does not waive that cost or establish consent.
 
 ### Class 17: `OPPOSING-FORCE ANNIHILATION / BOUNDARY CUT` (`NEW`)
 - **Primitive Signature:** `CHANNEL / TYPE` (targets hosting coordinate manifold or synthesizes opposing vectors) + `ESCAPE` (bypasses all traversal-based defenses without crossing distance).
@@ -129,6 +130,8 @@
 - **Cross-Domain Instances & Entry Links:** PoE pre-3.24 uncapped Soul Eater + Beyond (`SC-IT-POE-SOUL-EATER-001`), reward-hacking synthetic-loop model collapse / GPU OOM, manic/addiction physical collapse, monopoly market crash (2008), metastatic cancer host death, fork bomb / crypto-mining worm saturation, cosmological black-hole accretion (residual: entity merges with substrate).
 - **Falsifiable Counterplay / Weakness Prediction:** Counterplay must come from *outside* the domain as a hard external cap (PoE 3.24 45-soul cap, antitrust breakup, hospitalization, `kill -9`), never merely a rate adjustment.
 - **Prediction Status:** **`confirmed`** — Confirmed across PoE 3.24 cap necessity, 2008 market intervention, and clinical addiction intervention; cosmological quantum-substrate failure remains `partial`, and minimum regulatory defeat ratio remains `untested`.
+- **Acquisition boundary (SC-PATCH-OMNI-001):** This class requires consumption of a **rivalrous** resource: kills, souls, energy or market share. Soul Eater stack duration, decay and the 3.24 cap are game balance-layer regulators, not invariants of learning. Persistent learning is not a Soul Eater stack; a human SOUL → dopamine-hit analogy applies to reward chasing, not retained knowledge. Learner-side attention, recovery and memory costs remain real (V7 Part 36.4), but do not make information rivalrous to its source.
+- **Source status:** The standalone `SC-IT-POE-SOUL-EATER-001` JSONL is still **SOURCE_REQUIRED**. This catalog clarification is applied; the requested amendment to that absent original is deferred and no source entry or score has been synthesized.
 
 ### Class 21: `SINGLE-CHANNEL_ABSOLUTE_DEFENSE` (`NEW` — Claude Catalog `#16`, compiled 2026-11-23)
 - **Primitive Signature:** `CHANNEL / TYPE` (all protection concentrated in one total layer inside its own channel) + `IMMUNITY` (zero penetration along classified traversal) + `FAILURE MODE` (threat model collapses to unclassified channels, compute exhaustion, or adaptive attackers).
@@ -147,6 +150,7 @@
 - **Cross-Domain Instances & Entry Links:** Soul Bomb V5 Sovereignty Patch (`SC-SB-001`), SAO 8-member exit-sovereignty lineup (`SC-LU-SAO-LINEUP-001`, Kirito/Asuna/Yui/Sugou/Alice/Eugeo/Cardinal), addiction/trauma bonding vs secure attachment, engagement-maximizing AI vs capability-raising alignment, outrage economies vs trust networks, cosmological dissipation (residual: no consent/sovereignty at cosmic scale).
 - **Falsifiable Counterplay / Weakness Prediction:** Genuine coupling raises uncoupled competence and separation costs natural grief rather than retaliation; systems that block exit exhibit the counterfeit signature regardless of branding (`PRED-SB-001`–`004` confirmed; `PRED-SB-005` "withdrawal from love grows without limit" **failed** and replaced by grief != coercion).
 - **Prediction Status:** **`confirmed`** — 4/5 confirmed (`PRED-SB-001`–`004`), 1/5 failed & patched (`PRED-SB-005` -> `CLM-SB-003`).
+- **Consent renewal (SC-PATCH-P35-001):** After a material change, disclose it and obtain renewed agreement or offer exit on original terms. Merely requesting agreement is not renewal. Continued presence or dependence is not evidence of consent unless that inference remains supported with a free, safe exit. This author-added discriminator is not a new confirmed empirical prediction and changes no gate scores.
 
 ### Class 24: `RUNTIME_RECODING_OVER_FIXED_BASE` (`NEW` — Claude Catalog `#19`, compiled 2026-11-24)
 - **Primitive Signature:** `STORAGE` (fixed base code insulated from runtime writes) + `PROCESSOR` / `CONTROL LOOP` (fast, reversible, environment-driven recoding layer between code and output) + `TRADE / RESTRICTION` (frozen-base cost: base sequence/weights must stay conserved wherever the recoding layer attaches).
@@ -160,7 +164,24 @@
 - **Falsifiable Counterplay / Weakness Prediction:** Attack information reflected under protective framing builds capability (`P1`, confirmed), exceeding the dose threshold damages/shatters the vessel (`P2`, confirmed), time and support lower effective dose (`P3`, confirmed for time/support; intent `partial`), and forced absorption is unstable/reversible whereas voluntary donated integration persists (`P4`, confirmed in canon).
 - **Prediction Status:** **`confirmed`** — `P1`, `P2`, `P4` confirmed; `P3` confirmed for time & support / `partial` for intent.
 
+### Class 26: `NON_RIVALROUS_ACQUISITION` (`AUTHOR CORRECTION` — SC-PATCH-OMNI-001, 2026-12-01)
+- **Primitive Signature:** `INFORMATION_DENSITY` / `STORAGE` (structure or technique retained by a learner) + source capability preserved + learner-side `RENDERING_OVERHEAD` (attention, processing, recovery and storage).
+- **Definition:** Structure copied from a source leaves the source with that structure. The acquisition is non-rivalrous to the source; retained learning does not inherit a game buff timer. Persistence is a property of the retained representation, not a guarantee against forgetting, corruption or loss of the learner's storage.
+- **Cross-Domain Instances & Entry Links:** Goku learning Roshi's Kamehameha (`SC-LU-GOKU-001`); the proposed reflection imprint as B delivered → C retained (`SC-OMNI-001`, analogy explicitly retained); Mega Man's retained technique as class C content, with the acquisition event assessed separately; instructional knowledge transfer, model distillation and reusable organizational procedures as candidate mappings with their own evidence requirements.
+- **Acquisition classes:** A = forced rivalrous absorption; B = consensual rivalrous donation; C = non-rivalrous information copy. Ask what the source loses, then assess how the learner obtained it. A source loss alone cannot distinguish A from B, and lack of depletion cannot establish authorization.
+- **Independent gates:** "Genuine by construction" in the author patch means non-deprivation of the information copied. It does not automatically establish consent, privacy, authority, safety or legitimacy of the acquisition method. Judge the operation independently of the operator (V7 Part 23.6).
+- **Licensed-copy composition:** `SC-LU-YUTA-001` remains **licensed copy**: class C content held on a rivalrous key; key acquisition is A when forced, B when donated, unresolved when consent is unknown. Source recovery voids the canon condition. This is a composition annotation, not an additional numbered class or an automatic ethical pass.
+- **Separation from other classes:** Class 4 EXTRACTIVE_COUPLING and Class 20 SUBSTRATE_TRANSCENDENCE_FAILURE require a resource the source loses. Learner-side substrate cost remains governed by Part 36.4 even when the source retains everything. Class 16's cross-link hypothesis does not make retained learning a timed, rivalrous stack.
+- **Discriminating check:** Record source capability before and after copying, the acquisition method and permission, and learner-side cost separately. A non-depleting transfer can still fail an independent consent or boundary check.
+- **Validation status:** **`definition-level; empirical cross-domain predictions untested`**. Added by author correction; no imported or existing gate score, tier or prediction result changes.
+
+### Prevention-study connection (non-scoring)
+
+`SC-IT-RADPATH-001` and `SC-PATCH-DR-002` add a prevention-oriented review alongside the pressure/relief and reward-system analogies in this catalog. Its SILVER 0.86 is a preserved author classification. The symbolic pressure and multiplicative expressions remain uncalibrated; they are not universal laws, individual risk scores or new empirical gate evidence. Supportive connection and legitimate channels are reviewed as contextual design questions. See `docs/RADPATH_PREVENTION_REVIEW.md` for primary research, leakage variability and mathematical limitations. The scoped DR patch is applied to `SC-DIVINE-RLHF-001`; no new executable invariant class is declared.
+
 ### Gate Corrections
+
+- **2026-12-01 integration:** `SC-LU-ASHBORN-001` (author-declared SILVER 0.86) and `SC-LU-YUTA-001` (author-declared GOLD 0.89) are promoted from the immutable incoming bundle. Their secondary-source caveats remain; imported grades are preserved rather than independently reawarded. Yuta's `symbol_layer` and frozen `appendix_EFUEL_001` live under `v2_extensions` and cannot supply scoring evidence. `SC-PATCH-OMNI-001` and `SC-PATCH-P35-001` are applied to available originals; the missing Soul Eater original remains SOURCE_REQUIRED.
 
 - **SC-PATCH-DU-001 (2026-11-25), attached to The Duality (`SC-DU-001`):** **Gate correction (SC-PATCH-DU-001):** The `identity_claim_allowed: false` gate was replaced by `substrate_confusion_check: true` across all entries. Identity is a pot's perspective — positional awareness of where one sits in the structure. The gate now blocks substrate confusion (claiming to BE another substrate's material) while permitting positional claims (occupying a structural position the framework describes as reachable by anyone).
   - *Placement note:* the patch addresses this note to "class #20 (The Duality)". In this catalog, Class 20 is `SUBSTRATE_TRANSCENDENCE_FAILURE` and The Duality has no class yet, so the note sits here, keyed to `SC-DU-001`, until the author assigns its class.

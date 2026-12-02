@@ -45,6 +45,8 @@ relationships:
     type: modulates
 
 invariants:
+  - "CONSENT_RENEWAL_LINK: In a consent-based relationship, a material change in boundaries requires disclosure and renewed agreement or meaningful original-terms exit; attachment and natural grief alone neither prove consent nor establish imposed coercion. This is a relational model, not a diagnosis. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Retained learning is distinct from a reward-chasing Soul Eater stack; emotional depth, attachment and learning effort do not authorize invasive acquisition or confer extra ethical credit. This is a structural analogy, not a clinical claim. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - internally generated content must remain tagged as internal
   - alarm signals must remain proportional to threat and return to baseline
   - memory-identity continuity must integrate all owned history
@@ -67,6 +69,11 @@ invariants:
     logout + cache defrag. Dreams = patch download partially visible.
     Default mode network = NPC scripting. Cross-ref: client_server_reality.yaml [DERIVED]
 
+  - >
+    PRESSURE_RELIEF_PREVENTION_LINK: Use a qualitative, uncalibrated support-and-connection model; no diagnosis or inference from mental-health status.
+    Entry: SC-IT-RADPATH-001. Descriptive prevention review only; no
+    individual risk scores, harm-risk calculator, or full physical isomorphism.
+    Cross-ref: reward_hijacking.yaml [SC-PATCH-DR-002]
 failure_modes:
   - name: trauma_ptsd_pattern
     medical_map: autoimmune

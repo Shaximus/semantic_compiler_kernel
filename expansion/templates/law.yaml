@@ -44,6 +44,7 @@ relationships:
     type: guards
 
 invariants:
+  - "CONSENT_RENEWAL_LINK: For review of a consent-based arrangement, separate original terms, disclosed amendments, actual agreement and meaningful exit. The framework's consent-renewal check is not a substitute for jurisdiction-specific legal analysis. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
   - like cases must be treated alike
   - no one may judge their own case
   - power must trace to a valid rule of recognition
@@ -70,6 +71,11 @@ invariants:
     server-side referent. Lex specialis = targeted cache override.
     Cross-ref: client_server_reality.yaml [DERIVED]
 
+  - >
+    PRESSURE_RELIEF_PREVENTION_LINK: Review access to complaint, remedy and challenge procedures; no legal culpability or individual-risk inference.
+    Entry: SC-IT-RADPATH-001. Descriptive prevention review only; no
+    individual risk scores, harm-risk calculator, or full physical isomorphism.
+    Cross-ref: reward_hijacking.yaml [SC-PATCH-DR-002]
 failure_modes:
   - name: regulatory_capture
     medical_map: autoimmune

@@ -28,6 +28,8 @@ relationships:
     to: memory_of_changes
     type: records
 invariants:
+  - "CONSENT_RENEWAL_LINK: An agent's self-review must check whether revised plans remain within the principal's authorized scope; continued task engagement is not evidence that a materially changed risk or data-use plan was accepted. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Learning from a reviewed outcome can persist beyond the reward signal that motivated it; copying the lesson still preserves provenance and independent authorization checks, and does not inherit a game-balance timer. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - the self-model must be updateable by observation
   - adjustment must not destroy the capacity to observe
   - >
@@ -52,6 +54,11 @@ invariants:
     cache refresh protocol. Ego defense = cache refusing
     server-side update. Metacognition = L3 attempting to
     model L2. Cross-ref: client_server_reality.yaml [DERIVED]
+  - >
+    PRESSURE_RELIEF_PREVENTION_LINK: Review feedback closure and routes for unresolved system errors; computational residuals are not human violent intent.
+    Entry: SC-IT-RADPATH-001. Descriptive prevention review only; no
+    individual risk scores, harm-risk calculator, or full physical isomorphism.
+    Cross-ref: reward_hijacking.yaml [SC-PATCH-DR-002]
 failure_modes:
   - name: recursive_distortion
     medical_map: autoimmune

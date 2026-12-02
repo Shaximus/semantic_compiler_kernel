@@ -69,6 +69,7 @@ relationships:
     to: end_host
     type: answers
 invariants:
+  - "CONSENT_RENEWAL_LINK: Changes to a user's service terms, traffic use or withdrawal conditions require a separate consent review; live connections and continuing packets are not evidence of user agreement. This is service governance, not a consent property of packets. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
   - "functions that depend on endpoint knowledge belong at the endpoints where practical [RFC1958]"
   - "state held inside the network core should be minimized and manually configured state kept small [RFC1958]"
   - "the Internet is decentralized and transmission failures at some statistical rate are expected [RFC1958]"

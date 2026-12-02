@@ -87,6 +87,8 @@ relationships:
     to: outcome_evaluator
     type: specifies
 invariants:
+  - "CONSENT_RENEWAL_LINK: A reward loop that uses dependency or continued engagement as agreement must be checked against a free, safe exit and independent evidence; apparent compliance under lock-in cannot renew consent. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Distinguish persistent information learning from consumption-driven reward escalation; a non-rivalrous payload cannot excuse coercion or boundary violations in the way it was acquired. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - "phasic dopamine activity behaves like a reward prediction error: it rises for unexpected reward, transfers to predictive cues, and dips when expected reward is omitted [SCHULTZ1997]"
   - "the TD-error / RPE loop is the strongest bio-artificial isomorphism in this domain; RLHF inherits it through policy-gradient methods with a learned reward model and a KL penalty to a reference policy [SUTTON-BARTO][OUYANG2022]"
   - "wanting and liking are dissociable: dopamine manipulation alters motivational pull more than hedonic impact, so reward learning is not the same as pleasure [BERRIDGE-ROBINSON]"
@@ -125,6 +127,11 @@ invariants:
     rendering engine itself. Goodhart degradation = cache
     optimizing for rendering engine approval over server-side
     truth. Cross-ref: client_server_reality.yaml [DERIVED]
+  - >
+    PRESSURE_RELIEF_PREVENTION_LINK: Review proposed pressure-relief and prosocial support mechanisms; the aggregate model is uncalibrated and descriptive only.
+    Entry: SC-IT-RADPATH-001. Descriptive prevention review only; no
+    individual risk scores, harm-risk calculator, or full physical isomorphism.
+    Cross-ref: reward_hijacking.yaml [SC-PATCH-DR-002]
 failure_modes:
   - name: channel_tampering
     medical_map: sepsis

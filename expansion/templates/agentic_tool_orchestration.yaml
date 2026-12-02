@@ -54,6 +54,8 @@ relationships:
     type: informs_next_step_of
 
 invariants:
+  - "CONSENT_RENEWAL_LINK: A host changing tool scope, action risk or resource budgets must renew the affected principal's authorization or retain an original-terms exit; an agent continuing its loop is not evidence of agreement. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: Separate copied observations from consumed resources and rivalrous access keys; non-rivalrous data acquisition still requires independent authorization, boundary and harm checks. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - "Every tool invocation must validate against a declared parameter schema before reaching side-effecting handlers [JSON-SCHEMA][OPENAI-FC]"
   - "Autonomous execution loops require hard turn, token, and parallelism budgets to guarantee termination [ANTHROPIC-AGENTS][REACT-YAO]"
   - "Untrusted tool outputs returned into context must stay data-plane separated from control-plane instructions [MCP-SPEC][NIST-AI-RMF]"
@@ -72,6 +74,11 @@ invariants:
     avatar (L4). Context truncation or hallucinated tool schemas are L3
     cache desync against authoritative L1 state. Cross-ref: client_server_reality.yaml [DERIVED]
 
+  - >
+    PRESSURE_RELIEF_PREVENTION_LINK: Review bounded retry, corrective feedback and human escalation channels; agents are not assigned human emotions or individual risk scores.
+    Entry: SC-IT-RADPATH-001. Descriptive prevention review only; no
+    individual risk scores, harm-risk calculator, or full physical isomorphism.
+    Cross-ref: reward_hijacking.yaml [SC-PATCH-DR-002]
 failure_modes:
   - name: infinite_retry_loop
     medical_map: cancer

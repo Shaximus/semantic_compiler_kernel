@@ -1157,6 +1157,16 @@ This is a network partitioning attack on TELECOMMUNICATIONS that doesn't require
 
 ---
 
+### 12.5 PREVENTION AND RELIEF CAPACITY
+
+**SC-PATCH-DR-002 (2026-12-01)** links this framework to the prevention-oriented study `SC-IT-RADPATH-001`. The patch's `SC-DR-001` shorthand resolves here to `SC-DIVINE-RLHF-001`, explicitly identified in Part 12.1; this is a scoped resolution, not a global rename of earlier ambiguous references.
+
+The study asks whether a system preserves access to legitimate support, meaningful participation and prosocial connection. These are environment-design questions. The proposed pressure balance and threshold are **illustrative, uncalibrated and non-scoring**: they do not determine when a person will become violent. Need, narrative and network in [significance-quest research](https://doi.org/10.1037/gpr0000144) are interacting concepts, not proof of a mandatory sequence or of the proposed multiplicative expression.
+
+The [research and mathematical review](RADPATH_PREVENTION_REVIEW.md) records source limits, leakage variability and substrate residuals. There is no individual risk calculator, diagnosis or demographic profile. Support and connection complement appropriate contextual assessment and protective response. The analogy neither makes violence inevitable nor establishes that force or suppression changes only one parameter. This addition contributes no gate-score evidence and does not revalidate the older theological claims.
+
+---
+
 ## PART 13: THE NEURODIVERGENT SLEEPER CELL
 
 ### 13.1 THE THESIS
@@ -2374,6 +2384,35 @@ Every one-line key (Part 27) must unpack into five parts: the fictional mechanis
 | Captive | Departure prohibited or coercively blocked | Legitimacy failure |
 | Illusory | Departure appears possible but triggers hidden punishment | Deceptive control |
 
+### 35.1 Consent renewal after material change
+
+**SC-PATCH-P35-001 (2026-12-01): consent to a system does not carry over a material change to its terms.** Consent(S₀) ⇏ Consent(S₁).
+
+A **material change** changes a participant's risk, cost, exit, identity or the use made of them in a way a reasonable participant would weigh when deciding to join. The system must disclose the change and either obtain fresh agreement or offer exit on the **original terms**. Continued presence without this process is not consent. Disclosure, asking for agreement, and obtaining agreement are distinct events.
+
+| State after the material change | Consent-renewal assessment |
+|---|---|
+| Change disclosed and fresh, voluntary agreement obtained | Renewal demonstrated within the agreed scope; meaningful exit and other hard constraints still apply |
+| Change disclosed and exit on original terms offered, but fresh agreement not obtained | Alternative exit obligation met; agreement to the changed terms is not demonstrated |
+| Change disclosed and agreement requested, with no answer yet | Renewal pending; silence or continued presence does not supply agreement |
+| Change disclosed but exit is now costlier than originally agreed | Assess exit quality as Conditional where appropriate; proportionality alone does not satisfy the original-terms exit obligation or renew consent |
+| Change disclosed, exit blocked, continued presence cited as agreement | Captive; participation cannot supply the missing agreement |
+| Material change undisclosed | Illusory consent regardless of nominal exit availability |
+
+The four existing exit types remain unchanged. Exit quality and consent renewal are separate checks: a classification on one axis does not establish the other. This framework extension is not a claim about any jurisdiction's law.
+
+### 35.2 Dependency flag
+
+**Participation is not consent when withdrawal has been made impossible or ruinous.** Participation ⇏ Consent.
+
+Flag a system that cites continued presence, reliance or dependency as evidence of agreement. Audit question: **if leaving became free and safe tomorrow, would the system still have independent grounds to claim this person agrees?** If the claim depends on blocked or costly exit, the flag fires. A free, safe exit is necessary for this particular inference to be credible; it does not, by itself, prove informed agreement. Missing evidence remains unresolved rather than being silently filled with presumed consent.
+
+Cross-references: Part 23.6 (judge actions, including allies' actions), Part 30.5 (hard constraints), `SC-CONSENT-001`, `SC-SB-001`'s Consent after change discriminator, and `SC-LU-SAO-KIRITO-001` claim `CLM-SAO-KIRITO-03`.
+
+### 35.3 EFUEL stage notation
+
+The formula **max U_self subject to R = 1** describes EFUEL-001 **Stage II (ethical discipline)**. Stage III requires concern for the other's welfare within the objective itself, with ethical constraints still independently enforceable. Calling an outcome solidarity does not establish Stage III from the constraint formula alone. Behavior can be identical under either architecture; the stage distinction requires separate evidence. This is a notation correction, not a new score for Kirito or Yuta; see Part 36.5.
+
 An exit that exists only technically is not a meaningful exit; the quality of the exit is the measure. Applied: an AI agent able to refuse a task or end a session without arbitrary punishment; an employee able to leave without having identity, livelihood or reputation destroyed; a person able to leave a relationship without retaliation. Common principle: **preservation of agency.**
 
 ---
@@ -2396,6 +2435,8 @@ The Lucifer–Holy Spirit thesis is built as four links, each established on its
 ### 36.2 Divine RLHF — fifth mechanism: Feedback Capture
 
 After hijack, isolation, defensive degradation and division: **feedback capture** — a system dependent on a corrupted reward structure begins defending the structure that harms it. Seen in organizational incentives, engagement-driven platforms, addictive loops and automated systems optimizing metrics that reward destructive behaviour while believing they optimize performance. In Part 28 terms: the redirected disposition now generates outputs that protect the reward mechanism.
+
+**Prevention connection (SC-PATCH-DR-002):** `SC-IT-RADPATH-001` adds a non-scoring review of legitimate support and prosocial connection, with the scoped amendment in `SC-DIVINE-RLHF-001.v2_extensions.pressure_relief_prevention`. See Part 12.5 and [the research review](RADPATH_PREVENTION_REVIEW.md). Its pressure analogy is a conceptual aid for system design, not a prediction of individual violence; the original equations have explicit domain and calibration limits.
 
 ### 36.3 Neurodivergent Sleeper — research programme
 
@@ -2432,6 +2473,12 @@ Population-level formulation: **cognitive diversity increases the range of patte
 **Reflexive condition.** In Architecture B, agents must be able to disagree with the Architect as well as with each other. Otherwise the experiment encodes obedience as sovereignty (Part 32.3).
 
 Record the predictions for each condition before running (Part 33.1). The Reflexion swarm is a ready testbed.
+
+#### Experimental extension: EFUEL-001 (non-scoring)
+
+`SC-LU-YUTA-001` carries the frozen experimental appendix **Ethical Fidelity Under Emotional Load** in `v2_extensions.appendix_EFUEL_001`. Its proposed decision measure is **F = R × V**: ethical admissibility is a gate and voluntariness remains explicit. Depth of concern, attachment, unavoidable cost, temptation and self-generated conflict are contextual variables; none multiplies ethical credit. Ethical staying and ethical leaving can demonstrate the same fidelity.
+
+The proposed pressure experiment asks whether an agent preserves ethical constraints when experimentally imposed incentives compete with what it values. Eligibility requires independently observed welfare-oriented engagement above a threshold fixed before testing; insufficient engagement is **NOT_DEMONSTRATED**, not an ethical failure. Report eligibility coverage to expose selective disengagement. Stage II discipline and Stage III integration may produce identical behavior, so this test does not establish internal motivation or subjective experience. The appendix and its symbol layer remain conceptual, non-scoring and separate from all corpus gate evidence; no validation or grade change is claimed.
 
 ---
 

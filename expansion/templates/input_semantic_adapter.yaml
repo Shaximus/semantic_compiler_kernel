@@ -54,6 +54,8 @@ relationships:
     type: signals_gate_status_to
 
 invariants:
+  - "CONSENT_RENEWAL_LINK: An adapter must preserve the scope and provenance of a consent statement; normalization must not transform presence, silence or an older authorization into permission for materially changed use. Explicit reference evaluator: evaluate_consent_renewal; requires supplied evidence, not automatic pipeline enforcement. [SC-PATCH-P35-001][DERIVED]"
+  - "ACQUISITION_CLASSES_LINK: A copied or normalized representation retains its provenance and access scope; non-rivalrous transformation must not erase a rivalrous acquisition key or replace an unresolved authorization finding with a pass. Explicit reference evaluator: evaluate_acquisition; mechanism classification does not bypass independent gates. [SC-PATCH-OMNI-001][DERIVED]"
   - "Every physical input action has an isomorphic representation in the abstract semantic intent space [CANONICAL-INPUT]"
   - "USB HID keyboard scancodes on Usage Page 0x07 cannot generate Consumer Control events without explicit descriptor support [HID-SPEC]"
   - "Device setup wizards enforcing Bluetooth handshakes ignore generic wired keystrokes unless explicitly bridged at the protocol layer [OOBE-GATE]"
