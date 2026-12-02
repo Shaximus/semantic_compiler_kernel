@@ -26,6 +26,7 @@ from typing import Any, Optional, Sequence
 
 from semantic_compiler.api import SUMMARY_SCHEMA, compile_json
 from semantic_compiler.core.types import CompilerMode
+from semantic_compiler.license_check import LicenseDenied, check_license, require_license
 
 SERVER_NAME = "semantic-compiler"
 MAX_INPUT_ENV = "SC_MCP_MAX_INPUT_CHARS"
@@ -64,6 +65,7 @@ def compile_summary(text: str, mode: str = "AUTO", include_raw_input: bool = Fal
     """
     if not isinstance(text, str):
         raise ValueError("text must be a string")
+    require_license()
     limit = _max_input_chars()
     if len(text) > limit:
         raise ValueError(f"text is {len(text)} characters; the limit is {limit} (set {MAX_INPUT_ENV} to change it)")
@@ -81,6 +83,7 @@ def server_info() -> dict[str, Any]:
         "modes": [m.name for m in CompilerMode],
         "max_input_chars": _max_input_chars(),
         "calibrated_scores": False,
+        "license": check_license().as_dict(),
     }
 
 
@@ -104,7 +107,7 @@ def build_server() -> Any:
         def wrapper(*args: Any, **kwargs: Any) -> Any:
             try:
                 return fn(*args, **kwargs)
-            except ValueError as exc:
+            except (ValueError, LicenseDenied) as exc:
                 raise ToolError(str(exc)) from None
 
         return wrapper

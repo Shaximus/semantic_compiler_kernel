@@ -108,6 +108,22 @@ semantic-compiler-mcp --transport streamable-http --port 8000
 
 This listens on `127.0.0.1` only, with no authentication. Binding another address prints a warning: put your own authenticating proxy in front of it. If you run a modified version as a network service for other people, AGPL-3.0 section 13 requires you to offer them the source.
 
+## Licence check (off by default)
+
+By default the server needs no licence key and makes no network request. If you were issued an AI Privacy Shield licence key and want the server to check it, set:
+
+```bash
+export SC_MCP_REQUIRE_LICENSE=1
+export SC_MCP_LICENSE_KEY=XXXXX-XXXXX-XXXXX-XXXXX
+```
+
+(in Claude Desktop or Cursor, put them in the server's `"env"` block). With the check on, `compile_summary` is refused unless Reflexion's licence endpoint (`https://license.reflexionsoftware.com/verify-license`, override with `SC_MCP_LICENSE_URL`) accepts the key. `server_info` always answers and reports the licence state, never the key.
+
+- The key and a random per-install id are sent to that endpoint. The endpoint counts the id against the licence's 3-device limit.
+- A good result is cached for 24 hours in `~/.cache/semantic-compiler-mcp/license_state.json` (override the directory with `SC_MCP_LICENSE_STATE_DIR`). Only a hash of the key is stored.
+- If the endpoint is unreachable, returns 429 or a 5xx, the last good check is honoured for 7 days (`SC_MCP_LICENSE_GRACE_DAYS`), unless the licence's own expiry has passed. A definitive rejection (invalid, expired, device limit) is refused straight away.
+- This is an honour-system check on AGPL-licensed software. It is not copy protection.
+
 ## Troubleshooting
 
 - `The MCP server needs the 'mcp' package`: you installed without the extra. Use `[mcp]` as shown above.
