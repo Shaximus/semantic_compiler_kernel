@@ -1,0 +1,41 @@
+{
+  "status": "REVIEW_ONLY_NOT_ADMITTED",
+  "compiler_baseline": "ca3b1de101b48596918f02e63e773379ea764a55",
+  "validation": {
+    "jsonl_records": 2,
+    "top_level_field_order_matches_pinned_template": true,
+    "department_count_per_record": 15,
+    "gate_names_per_record": 9,
+    "gate_scores": "UNASSESSED",
+    "source_record_roundtrip": true,
+    "source_matrix_roundtrip": true,
+    "relationship_entity_references_resolve": true,
+    "training_export_disabled": true,
+    "runtime_validation": "NOT_RUN",
+    "github_mutation": "NONE",
+    "canon_change": "NONE",
+    "original_source_hashes_verified": true,
+    "previous_review_output_hashes_verified": true,
+    "original_gate_and_grade_fields_unchanged": true,
+    "acceptance_fixture_count": 23,
+    "new_acceptance_fixtures": "SAL-17..SAL-23; SPEC_ONLY_NOT_RUN",
+    "persistent_project_upload": "NONE"
+  },
+  "source_hashes": {
+    "INVARIANT_ENTRY_SC-IT-SENTIENCE-001.jsonl": "15837e93416798d87bd4bf65fda2048795b41fd88e78e0221dbb9628245d6315",
+    "DOMAIN_DECODE_SENTIENCE.md": "532f238cc67a364590a810530556445b64d287c348a1f5977f60704a8617007f",
+    "RX_DESIGN_CANON_V1-SHENRON.md": "be4085e67b59c6a1f76f17e0f3389d511451fbeb1095ee5c6a3d6b48bc3c006c",
+    "grok_image_1791927837935.jpg": "3bc530563e8b210ad5a0d6acb996ad3255e388b3d84e01a6c2cf1c10afe1b006",
+    "grok_image_1791927836105.jpg": "a22ae1dc0176de3455c9848aa3f9c0dca2a5c19e3e82475f52ac10c6008e847d"
+  },
+  "review_outputs": {
+    "RX_SENTIENCE_SALIENCE_DESIGN_ADDENDUM.md": "d4d51d98380accb60fa7005b3f805b1269979e73ae6cecd391f4c860a7222f5c",
+    "SC_SENTIENCE_VALENCE_REVIEW_DRAFT.jsonl": "a4add50e4545824071051d6c10967866127b158dffebe11792f4247fce82d30f",
+    "RX_SENTIENCE_SALIENCE_REVIEW_NOTES.md": "99a15b70d61fd3689e2b97b213340110c7d02173c4b647a4b22a66c19617598a"
+  },
+  "review_revision": 2,
+  "previous_review_outputs": {
+    "SC_SENTIENCE_VALENCE_REVIEW_DRAFT.jsonl": "a64842525bfeacf5b773abf31d4add73dba1bfd8294763c0a9061c7cbb233198",
+    "RX_SENTIENCE_SALIENCE_DESIGN_ADDENDUM.md": "1c18e6b7e76328cb7d0fdad08b9488186a024d28d90514e98b8c96976853f05d"
+  }
+}
