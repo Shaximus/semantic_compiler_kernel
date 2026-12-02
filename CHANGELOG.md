@@ -4,6 +4,10 @@ All notable changes to `semantic_compiler_kernel`. Releases before this file was
 
 ## [Unreleased]
 
+- December 1 integration (#111, #112): 69 canonical entries (12 GOLD, 57 SILVER), consent-renewal and acquisition reference evaluators, scoped RADPATH prevention material, domain review index, and preserved Rx Sentience & Salience v2 review artifacts.
+- Add the explicit Rx salience engineering reference and 23 named synthetic fixture tests plus adversarial checks. Separate resource eligibility from utility, novelty from independent safety monitoring, and ordinary action proposals from separately authorized recovery. Reference coverage is not a game-runtime pass or evidence of sentience. No training, grade, corpus, router, schema, source-version or frozen-canon promotion.
+- Refresh the repository status, review navigation, and recommended About descriptions. Retain historical release records and exact source provenance.
+
 ## [5.0.0] — 2026-12-01
 
 Source integration of PR #108 with main through merged PR #110 (d9bac31). All earlier main changes are retained. This version record does not publish a GitHub Release or registry package.

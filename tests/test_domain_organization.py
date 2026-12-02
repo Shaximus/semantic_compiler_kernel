@@ -94,6 +94,17 @@ class DomainOrganizationTests(unittest.TestCase):
         self.assertEqual(result["selected_domains"], 1)
         self.assertIn("no individual risk scoring", review["summary"])
 
+    def test_rx_salience_reference_is_review_only(self):
+        report = query_catalog(domain="consciousness_cognition", connector="rx_salience_reference", part="30.5")
+        self.assertEqual(report["selected_domains"], 1)
+        self.assertEqual(len(report["connectors"]), 1)
+        connector = report["connectors"][0]
+        self.assertEqual(connector["kind"], "explicit_reference")
+        self.assertEqual(len(connector["applicability"]), 10)
+        self.assertTrue(any(s["selector"] == "candidate_check" for s in connector["sources"]))
+        self.assertNotIn("SC-IT-SENTIENCE-001", {e["entry_id"] for e in build_catalog()["entries"]})
+        self.assertNotIn("SC-IT-VALENCE-001", {e["entry_id"] for e in build_catalog()["entries"]})
+
     def test_radpath_routes_only_by_explicit_id(self):
         from semantic_compiler.expansion.elevator import (
             DomainElevator, EXPLICIT_ONLY_ENTRY_HINTS, _REVIEW_CONNECTOR_PREFIXES,
