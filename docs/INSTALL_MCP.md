@@ -7,7 +7,7 @@ Install the core library with Python 3.10+ and Git:
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install 'semantic-compiler-kernel @ git+https://github.com/Shaximus/semantic_compiler_kernel'
+python -m pip install 'semantic-compiler-kernel @ git+https://github.com/Shaximus/semantic_compiler_kernel@fca58ba6a4e40090bb786efe59f0039ddf7c7030'
 semantic-compiler --text 'PagedAttention uses a block table.'
 ```
 
@@ -46,16 +46,18 @@ Python 3.10 or newer and Git for the source installation below. The server needs
 With [uv](https://docs.astral.sh/uv/) (no manual install, nothing left in your global Python):
 
 ```bash
-uvx --from 'semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel' semantic-compiler-mcp
+uvx --from 'semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel@fca58ba6a4e40090bb786efe59f0039ddf7c7030' semantic-compiler-mcp
 ```
 
 With pip, in a virtual environment:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install 'semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel'
+python -m pip install 'semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel@fca58ba6a4e40090bb786efe59f0039ddf7c7030'
 semantic-compiler-mcp --help
 ```
+
+The `[mcp]` extra is required for `semantic-compiler-mcp`.
 
 From a checkout:
 
@@ -88,7 +90,7 @@ Edit `claude_desktop_config.json` (Settings → Developer → Edit Config), then
       "command": "uvx",
       "args": [
         "--from",
-        "semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel",
+        "semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel@fca58ba6a4e40090bb786efe59f0039ddf7c7030",
         "semantic-compiler-mcp"
       ]
     }
@@ -107,7 +109,7 @@ Add the same block to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` 
       "command": "uvx",
       "args": [
         "--from",
-        "semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel",
+        "semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel@fca58ba6a4e40090bb786efe59f0039ddf7c7030",
         "semantic-compiler-mcp"
       ]
     }
@@ -120,7 +122,7 @@ Add the same block to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` 
 Use **Chat: Open Customizations → MCP Servers → Add Server** and choose a command (stdio). Enter `uvx` with these arguments:
 
 ```text
---from "semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel" semantic-compiler-mcp
+--from "semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel@fca58ba6a4e40090bb786efe59f0039ddf7c7030" semantic-compiler-mcp
 ```
 
 For the editor-managed `.vscode/mcp.json` format:
@@ -133,7 +135,7 @@ For the editor-managed `.vscode/mcp.json` format:
       "command": "uvx",
       "args": [
         "--from",
-        "semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel",
+        "semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel@fca58ba6a4e40090bb786efe59f0039ddf7c7030",
         "semantic-compiler-mcp"
       ]
     }
@@ -148,7 +150,7 @@ These are MCP connections to an installed local process. They are not a standalo
 ### Any other MCP client (stdio)
 
 Command: `uvx`
-Arguments: `--from "semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel" semantic-compiler-mcp`
+Arguments: `--from "semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel@fca58ba6a4e40090bb786efe59f0039ddf7c7030" semantic-compiler-mcp`
 
 If you installed with pip into a virtual environment, use the absolute path to that environment's `semantic-compiler-mcp` as the command and no arguments.
 

@@ -257,13 +257,13 @@ Full provenance and the structure-versus-parameters guardrail: [`docs/POE_CHAOS_
 Compile text from a terminal with the core CLI:
 
 ```bash
-uvx --from 'semantic-compiler-kernel @ git+https://github.com/Shaximus/semantic_compiler_kernel' semantic-compiler --text 'PagedAttention uses a block table.'
+uvx --from 'semantic-compiler-kernel @ git+https://github.com/Shaximus/semantic_compiler_kernel@fca58ba6a4e40090bb786efe59f0039ddf7c7030' semantic-compiler --text 'PagedAttention uses a block table.'
 ```
 
 Connect a desktop MCP client to the local server:
 
 ```bash
-uvx --from 'semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel' semantic-compiler-mcp
+uvx --from 'semantic-compiler-kernel[mcp] @ git+https://github.com/Shaximus/semantic_compiler_kernel@fca58ba6a4e40090bb786efe59f0039ddf7c7030' semantic-compiler-mcp
 ```
 
 This starts the local MCP server, exposing `compile_summary` and `server_info`. See [Install the MCP server](docs/INSTALL_MCP.md) for a pip installation, a protocol smoke check, and Claude Desktop, Cursor and VS Code configuration. The package is installed from this repository; it is not published to PyPI. Pin a reviewed commit using `@<commit-sha>` in the git URL.
