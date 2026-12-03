@@ -16,7 +16,7 @@ Reflexion converts natural language into typed semantic representations, identif
 
 ## Current version and availability
 
-As of December 3, 2026:
+**This checkout:** V5.1.0. Version and inventory checkpoint: December 3, 2026.
 
 | Surface | Version or inventory |
 |---|---|
@@ -24,8 +24,8 @@ As of December 3, 2026:
 | Latest published GitHub Release with downloadable artifacts | [v3.8.0](https://github.com/Shaximus/semantic_compiler_kernel/releases/tag/v3.8.0), November 25, 2026 |
 | Training-sample schema | [3.5.0](schemas/logos_semantic_training_sample_v3_5_0.schema.json) |
 | Compact API | `summary_v1` |
-| Domain template inventory | 48 (47 concrete domains + generic fallback) |
-| Canonical corpus | 69 entries (12 GOLD, 57 SILVER; existing compiler classifications) |
+| Domain template inventory | 48 YAML domain templates (47 concrete domains + generic fallback) |
+| Canonical corpus | 69 entries (12 GOLD + 57 SILVER); existing compiler classifications |
 | Reviewed December 2 candidate bundle | 0.2.2rc1; 18 proposed, ungraded entries outside canonical admission |
 
 Install from the reviewed Git source to use **5.1.0**. The older release tag is not the current source version. The package is not published to PyPI, and this source integration does not itself publish a new GitHub Release. See [release status](docs/RELEASE_STATUS.md), [package metadata](pyproject.toml), [kernel version](core/packet.py), and the [V5.1 integration record](docs/INTEGRATION_2026-12-02_V5_1_0.md).
