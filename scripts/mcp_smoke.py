@@ -8,8 +8,8 @@ Usage:
     python scripts/mcp_smoke.py [--protocol 2024-11-05] [-- CMD ARG...]
 
 Without CMD it runs ``<this python> -m semantic_compiler.mcp_server``. Exit status 0 only if
-the handshake succeeds, both tools are listed, the call returns a ``summary_v1`` record and
-that record carries no ``raw_input``.
+the handshake succeeds, all three tools are listed, ``compile_summary`` returns a ``summary_v1``
+record without ``raw_input``, and ``assess_system`` returns an ``organ_assessment_v1`` record.
 """
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ def main() -> int:
         send({"jsonrpc": "2.0", "method": "notifications/initialized"})
         send({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         names = sorted(t["name"] for t in receive()["result"]["tools"])
-        assert names == ["compile_summary", "server_info"], names
+        assert names == ["assess_system", "compile_summary", "server_info"], names
         send({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
               "params": {"name": "compile_summary", "arguments": {"text": SAMPLE}}})
         result = receive()["result"]
@@ -59,7 +59,12 @@ def main() -> int:
         summary = result["structuredContent"]
         assert summary["schema"] == "summary_v1", summary.get("schema")
         assert "raw_input" not in summary and "forward_text" not in summary
-        print(f"OK: initialize, tools/list {names}, tools/call decision={summary['decision']}")
+        send({"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+              "params": {"name": "assess_system", "arguments": {"text": "An LLM agent that calls tools. There is no sandbox."}}})
+        organ = receive()["result"]
+        assert not organ.get("isError"), organ
+        assert organ["structuredContent"]["schema"] == "organ_assessment_v1"
+        print(f"OK: initialize, tools/list {names}, tools/call decision={summary['decision']}, assess_system ok")
         return 0
     finally:
         proc.stdin.close()

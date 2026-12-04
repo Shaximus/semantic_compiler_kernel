@@ -113,6 +113,43 @@ class ImportAndPackagingTests(unittest.TestCase):
         self.assertIn("semantic-compiler-kernel[mcp]", written)
 
 
+class AssessSystemTests(unittest.TestCase):
+    TEXT = "An LLM agent that calls tools. There is no sandbox and no rate limits."
+
+    def test_returns_organ_assessment_v1_and_finds_the_stated_gaps(self) -> None:
+        from semantic_compiler.mcp_server import assess_system
+
+        result = assess_system(self.TEXT)
+        self.assertEqual(result["schema"], "organ_assessment_v1")
+        self.assertFalse(result["calibrated"])
+        organs = {o["organ_id"]: o["status"] for o in result["assessments"][0]["organs"]}
+        self.assertEqual(organs["tool_sandbox"], "ABSENT_CONFIRMED")
+        self.assertEqual(organs["budget_supervisor"], "ABSENT_CONFIRMED")
+
+    def test_input_limit_is_shared_with_compile_summary(self) -> None:
+        from semantic_compiler.mcp_server import MAX_INPUT_ENV, assess_system
+
+        with mock.patch.dict(os.environ, {MAX_INPUT_ENV: "10"}):
+            with self.assertRaises(ValueError):
+                assess_system("x" * 11)
+
+    def test_bad_inputs_raise_value_error(self) -> None:
+        from semantic_compiler.mcp_server import assess_system
+
+        with self.assertRaises(ValueError):
+            assess_system(123)  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            assess_system(self.TEXT, family="nope")
+
+    def test_result_does_not_echo_more_than_short_excerpts(self) -> None:
+        from semantic_compiler.mcp_server import assess_system
+
+        long_text = self.TEXT + " " + ("filler sentence about nothing. " * 400)
+        blob = repr(assess_system(long_text))
+        self.assertLess(len(blob), 40_000)
+        self.assertNotIn("filler sentence about nothing. filler sentence about nothing.", blob)
+
+
 @unittest.skipUnless(HAVE_MCP, "mcp package not installed")
 class ProtocolTests(unittest.TestCase):
     def test_in_memory_round_trip(self) -> None:
@@ -126,9 +163,23 @@ class ProtocolTests(unittest.TestCase):
                 return sorted(t.name for t in tools.tools), result.structured_content
 
         names, summary = asyncio.run(run())
-        self.assertEqual(names, ["compile_summary", "server_info"])
+        self.assertEqual(names, ["assess_system", "compile_summary", "server_info"])
         self.assertEqual(summary["schema"], "summary_v1")
         self.assertNotIn("raw_input", summary)
+
+    def test_assess_system_over_protocol_and_bad_family_is_a_tool_error(self) -> None:
+        from mcp import Client
+        from semantic_compiler.mcp_server import build_server
+
+        async def run() -> tuple[dict, bool]:
+            async with Client(build_server()) as client:
+                good = await client.call_tool("assess_system", {"text": AssessSystemTests.TEXT})
+                bad = await client.call_tool("assess_system", {"text": "x", "family": "nope"})
+                return good.structured_content, bool(bad.is_error)
+
+        good, bad_is_error = asyncio.run(run())
+        self.assertEqual(good["schema"], "organ_assessment_v1")
+        self.assertTrue(bad_is_error)
 
     def test_bad_mode_is_a_tool_error_not_a_crash(self) -> None:
         from mcp import Client

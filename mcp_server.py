@@ -26,6 +26,7 @@ from typing import Any, Optional, Sequence
 
 from semantic_compiler.api import SUMMARY_SCHEMA, compile_json
 from semantic_compiler.core.types import CompilerMode
+from semantic_compiler.expansion.organs import FAMILIES, assess_system as _assess_system
 
 SERVER_NAME = "semantic-compiler"
 MAX_INPUT_ENV = "SC_MCP_MAX_INPUT_CHARS"
@@ -35,12 +36,21 @@ _INSTRUCTIONS = (
     "Compiles text with the Reflexion Semantic Compiler and returns a compact "
     "summary_v1 record (decision, scores with provenance, unknowns, contradictions, "
     "next questions). Raw input is not echoed unless include_raw_input is true. "
-    "Scores are not calibrated."
+    "Scores are not calibrated. assess_system reads a description of a system and reports which "
+    "functional components (organs) it has, lacks or contradicts, from lexical evidence only: a "
+    "silent text is unobserved, not proof of absence."
 )
 _COMPILE_DESCRIPTION = (
     "Compile text with the Semantic Compiler and return a compact summary_v1 record. "
     "mode is AUTO (default) or a compiler mode name listed by server_info. The raw input "
     "is omitted from the result unless include_raw_input is true."
+)
+_ASSESS_DESCRIPTION = (
+    "Assess a described system for missing and contradictory organs (sandbox, permission gate, budget "
+    "supervisor, audit log, rollback, KV eviction, admission control, ...) against a reference catalog, "
+    "with ontology pathology risks and treatments. family is AUTO or one of: "
+    + ", ".join(sorted(FAMILIES))
+    + ". Lexical evidence only; MISSING means unobserved, ABSENT_CONFIRMED means the text says so."
 )
 _INFO_DESCRIPTION = "Kernel version, summary schema, valid modes and input limit. Contains no input text or secrets."
 
@@ -70,6 +80,16 @@ def compile_summary(text: str, mode: str = "AUTO", include_raw_input: bool = Fal
     return compile_json(text, mode=mode, include_raw_input=include_raw_input)
 
 
+def assess_system(text: str, family: str = "AUTO") -> dict[str, Any]:
+    """Assess a described system for missing and contradictory organs (organ_assessment_v1)."""
+    if not isinstance(text, str):
+        raise ValueError("text must be a string")
+    limit = _max_input_chars()
+    if len(text) > limit:
+        raise ValueError(f"text is {len(text)} characters; the limit is {limit} (set {MAX_INPUT_ENV} to change it)")
+    return _assess_system(text, family=family)
+
+
 def server_info() -> dict[str, Any]:
     """Static server facts. Contains no input text and no secrets."""
     import semantic_compiler
@@ -81,6 +101,7 @@ def server_info() -> dict[str, Any]:
         "modes": [m.name for m in CompilerMode],
         "max_input_chars": _max_input_chars(),
         "calibrated_scores": False,
+        "organ_families": sorted(FAMILIES),
     }
 
 
@@ -113,6 +134,7 @@ def build_server() -> Any:
     server = MCPServer(SERVER_NAME, instructions=_INSTRUCTIONS, version=semantic_compiler.__version__)
     read_only = {"readOnlyHint": True, "idempotentHint": True, "openWorldHint": False}
     server.tool(description=_COMPILE_DESCRIPTION, annotations=read_only)(user_errors(compile_summary))
+    server.tool(description=_ASSESS_DESCRIPTION, annotations=read_only)(user_errors(assess_system))
     server.tool(description=_INFO_DESCRIPTION, annotations=read_only)(user_errors(server_info))
     return server
 
