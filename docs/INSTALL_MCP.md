@@ -24,7 +24,7 @@ No MCP SDK or API key is needed for the core CLI. `--mode AUTO` is the default. 
 
 `semantic-compiler-mcp` runs the Semantic Compiler locally and exposes it to MCP clients over stdio. The compiler performs no network call while compiling. Your MCP host receives the result and may send it to its model provider under that host's settings; a local server does not make the whole client workflow offline.
 
-This is the open-source local server (AGPL-3.0-or-later, see [LICENSE](../LICENSE)). Commercial use is permitted subject to the license; a separate [commercial licence](../COMMERCIAL_LICENSE.md) is available for integrations requiring alternative permissions. No AI Privacy Shield key, hosted Compiler account or repository invitation is required to install it.
+This is the open-source local server (AGPL-3.0, see [LICENSE](../LICENSE)). Commercial use is permitted subject to the license; a separate [commercial licence](../COMMERCIAL_LICENSE.md) is available for integrations requiring alternative permissions. No AI Privacy Shield key, hosted Compiler account or repository invitation is required to install it.
 
 ## Tools
 
