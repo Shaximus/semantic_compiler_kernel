@@ -13,6 +13,10 @@ returns a full ``SemanticPacket``. This module adds:
 holds methods and dependency lineage; neither format claims calibrated scores.
 The six characterization fixtures target 3 KiB with the origin groups included.
 
+The TIG structural weights appear in ``testimony_integrity`` whenever testimony
+is present or a weight departs from the classification default; the full
+classification — weights included — is always on ``packet.testimony_integrity_gate``.
+
 This module is not imported by ``semantic_compiler.__init__``, so
 ``import semantic_compiler`` is unchanged.
 """
@@ -91,16 +95,33 @@ def _compact_candidates(items: list[Any] | None) -> list[dict[str, Any]]:
     return compact
 
 
+_TIG_WEIGHT_KEYS = (
+    "structural_weight",
+    "eligible_for_structural_gates",
+    "can_establish_pattern_alone",
+    "open_contradiction",
+)
+
+
 def _compact_testimony(gate: dict[str, Any] | None) -> Optional[dict[str, Any]]:
     if not gate:
         return None
-    return {
+    row: dict[str, Any] = {
         "is_testimony": gate.get("is_testimony"),
         "consistency": gate.get("consistency"),
         "isomorphism": gate.get("isomorphism"),
         "corroboration": gate.get("corroboration"),
         "composite_classification": gate.get("composite_classification"),
     }
+    # TIG structural weights classify how testimony-derived evidence should be
+    # weighted (advisory for hosts; the structural gates do not apply them).
+    # They are included whenever testimony is present or any weight departs
+    # from the classification default, so default-classified inputs keep the
+    # compact facade inside its 3 KiB characterization budget.
+    if gate.get("is_testimony") or any(gate.get(key) for key in _TIG_WEIGHT_KEYS):
+        for key in _TIG_WEIGHT_KEYS:
+            row[key] = gate.get(key)
+    return row
 
 
 def _risk_flags(scan: dict[str, Any] | None) -> dict[str, Any]:

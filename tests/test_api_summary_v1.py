@@ -300,6 +300,37 @@ def test_summary_v1_everyday_no_target_decision_and_reasons(text: str) -> None:
     assert text not in json.dumps(summary, default=str)
 
 
+def test_summary_v1_surfaces_tig_weights_when_they_carry_information() -> None:
+    # Testimony input: all four TIG weight fields surface (coherence audit K-5).
+    testimony_text = (
+        "In my experience, reward signal hijacking isolates nodes and disables "
+        "distributed feedback loops; corroborated by timestamped GitHub analytics logs."
+    )
+    tig = compile_json(testimony_text)["testimony_integrity"]
+    assert tig["is_testimony"] is True
+    assert tig["structural_weight"] == 1.0
+    assert tig["eligible_for_structural_gates"] is True
+    assert tig["can_establish_pattern_alone"] is True
+    assert tig["open_contradiction"] is False
+
+    # Non-testimony input with a structural pattern carries a non-default
+    # weight and must surface it too.
+    structural_text = (
+        "The router architecture is scale-invariant: every domain runs the same "
+        "invariant feedback loop over the substrate."
+    )
+    tig = compile_json(structural_text)["testimony_integrity"]
+    assert tig["is_testimony"] is False
+    assert tig["structural_weight"] == 0.4
+    assert tig["eligible_for_structural_gates"] is True
+
+    # Default-classified input keeps the compact default shape (no weight
+    # keys); the exact-shape test pins this for the stable everyday prompt.
+    tig = compile_json("The GPU is the weapon; support gems consume VRAM.")["testimony_integrity"]
+    assert "structural_weight" not in tig
+    assert "open_contradiction" not in tig
+
+
 def test_summary_v1_no_target_exact_shape_for_stable_everyday_prompt() -> None:
     from semantic_compiler.core.packet import COMPILER_VERSION
     from semantic_compiler.core.pipeline import PASS_THROUGH_REASON, PASS_THROUGH_ROUTE
