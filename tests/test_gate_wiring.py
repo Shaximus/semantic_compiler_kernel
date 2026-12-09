@@ -99,7 +99,7 @@ class GateExecutionTests(unittest.TestCase):
         self.assertEqual(packet.gate_execution["security_safety"]["execution"], "executed")
         for name in ("causal_validity", "scale_integrity", "authority_safety", "wave_function_coherence"):
             self.assertEqual(packet.gate_execution[name]["execution"], "skipped", name)
-        for name in ("substrate_confusion", "binary_resolution"):
+        for name in ("substrate_confusion", "binary_resolution", "self_report_integrity"):
             self.assertEqual(packet.gate_execution[name]["execution"], "reference_only", name)
 
     def test_empty_input_runs_no_content_gate(self):

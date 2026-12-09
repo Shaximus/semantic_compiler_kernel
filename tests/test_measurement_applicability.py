@@ -84,3 +84,33 @@ def test_reported_observation_on_a_routed_packet_still_requires_path_evidence():
     assert packet.scores["measurement_integrity"] < 0.4
     assert packet.scores["hard_gates_passed"] == 0.0
     assert packet.dataset_row["quality"]["training_ready"] is False
+
+
+def test_self_report_contradiction_checker_is_public_and_reference_only():
+    # Coherence audit K-9: the output_over_self_report law's checker was an
+    # orphan (zero references, no export, no trace entry). It is now exported
+    # from the gates package and cataloged reference_only in every trace;
+    # ordinary compilation still never invokes it (packets carry no
+    # self-report/observation pair).
+    from semantic_compiler.gates import check_self_report_contradiction
+
+    contradicted = check_self_report_contradiction(
+        {"gpu_utilization_percent": 5, "service": "healthy"},
+        [{"contradicts_claim": "gpu_utilization_percent", "observed_value": 60, "source": "fan_telemetry"}],
+    )
+    assert contradicted["gate_passed"] is False
+    assert contradicted["self_report_reliable"] is False
+    assert contradicted["contradictions"][0]["ruling"] == "EXTERNAL_OBSERVATION_PREVAILS"
+    assert contradicted["contradictions"][0]["law"] == "output_over_self_report"
+
+    consistent = check_self_report_contradiction(
+        {"gpu_utilization_percent": 5},
+        [{"contradicts_claim": "gpu_utilization_percent", "observed_value": 5, "source": "fan_telemetry"}],
+    )
+    assert consistent["gate_passed"] is True
+    assert consistent["contradictions"] == []
+
+    packet = compile_semantic_packet("The GPU reports 5 percent utilization.")
+    entry = packet.gate_execution["self_report_integrity"]
+    assert entry["execution"] == "reference_only"
+    assert entry["method"] == "gates.measurement.check_self_report_contradiction"

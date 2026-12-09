@@ -91,6 +91,7 @@ _GATE_METHODS = {
     "contradiction_repair": ("pre_routing", "gates.contradiction_repair.classify_semantic_error"),
     "substrate_confusion": ("reference", "gates.substrate_confusion.evaluate_substrate_confusion"),
     "binary_resolution": ("reference", "gates.binary_resolution.resolve_to_binary"),
+    "self_report_integrity": ("reference", "gates.measurement.check_self_report_contradiction"),
     "category_errors": ("adversarial", "core.pipeline.detect_category_errors"),
 }
 

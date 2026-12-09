@@ -101,6 +101,12 @@ def check_self_report_contradiction(
     This is the nvidia-smi vs fan-speed problem.
     This is the GPU-reports-5%-but-fan-at-60% problem.
     This is the agent-says-complete-but-no-artifact-exists problem.
+
+    Host-facing reference check (coherence audit K-9): ordinary compilation
+    never invokes it — compiled packets carry no self-report/observation
+    pair — so it is cataloged as reference_only in the execution trace.
+    Deployments that track self-reported status and external observation
+    separately call it directly.
     """
     contradictions = []
 
