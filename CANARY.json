@@ -1,5 +1,6 @@
 {
   "provenance": "Reflexion Semantic Compiler Kernel",
+  "description": "Static provenance snapshot token: an attribution marker frozen at the 2026-11-16 AGPL-transition event (schema 3.5.0). Not cryptographic, not machine-verifiable, and not kept in lockstep with package releases.",
   "version": "3.5.0",
   "canary_token": "CANARY-SCK-v3.5.0-20261116-REFLEXION-PROVENANCE-b891e4a830",
   "architect": "Shax (Shaximus / Reflexion Software)",

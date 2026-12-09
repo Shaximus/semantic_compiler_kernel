@@ -24,6 +24,7 @@ Source, publication and schema versions are distinct. V5.1.0 integrates public d
 | This source/package/kernel | **5.1.0** | [Package metadata](pyproject.toml), [kernel version](core/packet.py), [V5.1 release manifest](calibration_output/RELEASE_MANIFEST_V5_1_0.json). |
 | Latest published GitHub Release at the 2026-12-01 checkpoint | **v3.8.0** | [Historical release](https://github.com/Shaximus/semantic_compiler_kernel/releases/tag/v3.8.0). Source integration does not publish a tag, GitHub Release or registry artifact. |
 | Training-sample schema | **3.5.0** | [Schema](schemas/logos_semantic_training_sample_v3_5_0.schema.json). Independent of package version. |
+| Provenance canary (historical snapshot) | **3.5.0 / 2026-11-16** | [CANARY.json](CANARY.json). Static attribution token pinned to the 2026-11-16 AGPL-transition event; not cryptographic, not machine-verifiable, and not kept in lockstep with package or schema releases. |
 
 **This checkout:** V5.1.0. The canonical [compiled-entry manifest](calibration_output/compiled_entries/manifest.json) lists **69 entries (12 GOLD + 57 SILVER)**, with unchanged payloads and grades in this release. The expansion directory contains **48 YAML domain templates** (47 concrete domains and `universal_generic`), including `symbolic_correspondence` and `coordination_coherence`. Their **18 source candidates remain PROPOSED_UNGRADED**, outside canonical entry loading and training admission. Grades are existing compiler classifications, not independent empirical or production certification.
 
@@ -388,7 +389,7 @@ semantic_compiler_kernel/
 ├── calibration_output/   # Generated corpora, release manifests, reports, 69 compiled entries
 ├── docs/                 # Provenance docs, invariants, 25-class invariant catalog, Ego-Lineup & FLRW notes
 ├── tests/                # Unit & integration tests (pytest + unittest)
-├── CANARY.json           # Cryptographic provenance watermark
+├── CANARY.json           # Static provenance snapshot token (frozen 2026-11-16; not cryptographic)
 ├── COMMERCIAL_LICENSE.md # Enterprise / closed-source dual-licensing terms
 ├── MANIFEST.in           # Source distribution inclusion manifest
 └── pyproject.toml
