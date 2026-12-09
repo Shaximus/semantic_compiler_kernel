@@ -31,7 +31,16 @@ class PackagingConfigTests(unittest.TestCase):
         found = {"semantic_compiler"}
         for init in REPO.rglob("__init__.py"):
             relative = init.parent.relative_to(REPO)
-            if not relative.parts or relative.parts[0] in {"tests", "scripts", "build"}:
+            if not relative.parts:
+                continue
+            # Keep the walk repository-dependent: the documented setup creates
+            # an in-repo .venv (README installation section), and packaging
+            # outputs land in build/ and dist/. Hidden directories are never
+            # importable package components. Without these skips the gate
+            # fails on the documented setup itself (coherence audit K-11).
+            if relative.parts[0] in {"tests", "scripts", "build", "dist"} or any(
+                part.startswith(".") for part in relative.parts
+            ):
                 continue
             found.add("semantic_compiler." + ".".join(relative.parts))
         self.assertEqual(found - listed, set(), "package directories missing from pyproject")
