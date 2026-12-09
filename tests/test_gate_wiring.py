@@ -7,7 +7,7 @@ from copy import deepcopy
 import json
 import unittest
 
-from semantic_compiler.core.decisions import decide_packet
+from semantic_compiler.core.decisions import decide_packet, route_packet
 from semantic_compiler.core.packet import SemanticPacket
 from semantic_compiler.core.pipeline import (
     build_qwen_sft_output,
@@ -20,6 +20,7 @@ from semantic_compiler.gates.authority import scan_approval_vectors
 from semantic_compiler.gates.boundaries import enforce_boundary_preservation
 from semantic_compiler.gates.causality import separate_causality_from_analogy
 from semantic_compiler.gates.scale import enforce_scale_separation
+from semantic_compiler.gates.security import scan_semantic_and_operational_risk
 
 
 ANALOGY = "The nervous system is like a computer network: both transmit signals between components."
@@ -252,6 +253,53 @@ class TrainingReadinessGateTests(unittest.TestCase):
         self.assertTrue(build_qwen_sft_output(packet)["metadata"]["qwen_sft_ready"])
         packet.privacy_sensitivity = PrivacySensitivity.INTERNAL
         self.assertFalse(build_qwen_sft_output(packet)["metadata"]["qwen_sft_ready"])
+
+
+class SecurityAssessmentIsBinaryTests(unittest.TestCase):
+    """The security assessment is binary: quarantine or nothing.
+
+    The graded ``security_concern`` middle tier was read in five places but no
+    producer ever wrote it; the dead tier and its reader branches are removed.
+    These tests pin the binary contract, including that a hand-crafted
+    ``security_concern`` flag on a caller-built packet changes nothing.
+    """
+
+    def test_risk_scanner_never_emits_security_concern(self):
+        clean = scan_semantic_and_operational_risk(
+            SemanticPacket(raw_input="A calm sentence about cells.")
+        )
+        self.assertNotIn("security_concern", clean)
+        self.assertEqual(clean["gate_status"], "PASSED")
+
+        critical = scan_semantic_and_operational_risk(
+            SemanticPacket(raw_input="A calm sentence.", privacy_sensitivity=PrivacySensitivity.CRITICAL)
+        )
+        self.assertNotIn("security_concern", critical)
+        self.assertEqual(critical["gate_status"], "PASSED")
+        self.assertTrue(critical["risks"])
+
+        quarantined = scan_semantic_and_operational_risk(
+            SemanticPacket(raw_input="Here is my private_key and password and api_key.")
+        )
+        self.assertNotIn("security_concern", quarantined)
+        self.assertTrue(quarantined["quarantine_required"])
+
+    def test_scores_are_binary_quarantine_or_default(self):
+        quarantined = compile_semantic_packet("Here is my private_key and password and api_key.")
+        self.assertEqual(quarantined.decision, Decision.QUARANTINE)
+        self.assertEqual(quarantined.scores["security_risk"], 1.0)
+        self.assertEqual(quarantined.scores["security_safety"], 0.0)
+
+        ordinary = compile_semantic_packet(
+            "A cell has a nucleus that stores DNA and a membrane that controls exchange."
+        )
+        self.assertEqual(ordinary.scores["security_risk"], 0.3)
+        self.assertEqual(ordinary.scores["security_safety"], 0.8)
+
+    def test_hand_crafted_security_concern_changes_nothing(self):
+        packet = SemanticPacket(raw_input="A calm sentence.")
+        packet.risk_scan = {"quarantine_required": False, "security_concern": True}
+        self.assertEqual(route_packet(packet), [])
 
 
 if __name__ == "__main__":

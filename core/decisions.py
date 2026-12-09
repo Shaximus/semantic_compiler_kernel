@@ -178,7 +178,6 @@ def _has_unresolved_contradictions(packet: Any) -> bool:
 
 # Citation: v1.0 Spec Section 20 — Routing
 ROUTING_TABLE: dict[str, list[str]] = {
-    "unknown_binary": ["Aegis", "Argus"],
     "suspicious_artifact": ["Aegis", "Argus"],
     "approval_dispute": ["Arbiter", "Curtis"],
     "authority_dispute": ["Arbiter", "Curtis"],
@@ -219,8 +218,6 @@ def route_packet(packet: Any) -> list[str]:
     rs = packet.risk_scan
     if rs.get("quarantine_required"):
         routes.extend(ROUTING_TABLE.get("suspicious_artifact", []))
-    if rs.get("security_concern"):
-        routes.extend(ROUTING_TABLE.get("unknown_binary", []))
 
     # Check approval scan routing
     aps = packet.approval_scan

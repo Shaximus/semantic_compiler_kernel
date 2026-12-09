@@ -964,8 +964,6 @@ def generate_executive_translation(packet: SemanticPacket) -> str:
     risk_scan = packet.risk_scan
     if risk_scan.get("quarantine_required"):
         risk_items.append("QUARANTINE_REQUIRED")
-    if risk_scan.get("security_concern"):
-        risk_items.append("SECURITY_CONCERN")
     if risk_items:
         lines.append(f"Key risks: {', '.join(risk_items)}.")
     else:
