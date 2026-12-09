@@ -430,6 +430,70 @@ class DecisionPrecedenceCoherenceTests(unittest.TestCase):
             for name in outcome["expected_decisions"]:
                 self.assertIn(name, real, f"{category}: {name} is not a Decision name")
 
+    def test_lattice_flag_shapes_are_pinned_beyond_execute(self):
+        # Review fix for the K-7 scope deviation: only EXECUTE changed. Pin
+        # the full flag shape of every level at or above APPROVE so the
+        # lattice cannot drift silently again.
+        expected = {
+            # level: (requires_founder, requires_named_approver, supervised_only)
+            "APPROVE": (False, True, False),
+            "EXECUTE": (False, False, True),
+            "MUTATE": (False, True, True),
+            "DEPLOY": (False, True, True),
+            "FOUNDER_OVERRIDE": (True, False, True),
+        }
+        for level, want in expected.items():
+            with self.subTest(level=level):
+                packet = SemanticPacket(raw_input="x")
+                packet.policy_overrides = [{"required_authority": level, "reason": "Host policy"}]
+                scan = scan_approval_vectors(packet)
+                got = (
+                    scan["requires_founder_authority"],
+                    scan["requires_named_approver"],
+                    scan["supervised_only"],
+                )
+                self.assertEqual(got, want)
+
+    def test_decisions_per_level_follow_the_pinned_flag_shapes(self):
+        # MUTATE/DEPLOY keep their pre-K-7 decision (ROUTE_FOR_APPROVAL via
+        # the named-approver flag); only EXECUTE moved to precedence 8.
+        expected = {
+            "APPROVE": Decision.ROUTE_FOR_APPROVAL,
+            "EXECUTE": Decision.COMPILED_SUPERVISED_ONLY,
+            "MUTATE": Decision.ROUTE_FOR_APPROVAL,
+            "DEPLOY": Decision.ROUTE_FOR_APPROVAL,
+            "FOUNDER_OVERRIDE": Decision.ESCALATE,
+        }
+        for level, want in expected.items():
+            with self.subTest(level=level):
+                packet = SemanticPacket(raw_input="A caller-scored packet.")
+                packet.scores = {name: 1.0 for name in HARD_GATE_NAMES}
+                packet.scores["structural_fit"] = 1.0
+                packet.policy_overrides = [{"required_authority": level, "reason": "Host policy"}]
+                packet.approval_scan = scan_approval_vectors(packet)
+                self.assertEqual(decide_packet(packet), want)
+
+    def test_authority_safety_derived_scores_are_pinned(self):
+        from semantic_compiler.core.scoring import _derive_gate_score
+
+        # Derived authority_safety follows the pinned flag shapes: founder 0.1,
+        # named approver 0.3, otherwise 0.8. EXECUTE's move from 0.3 to 0.8 is
+        # the direct, disclosed consequence of the in-scope K-7 fix (the
+        # named-approver flag it no longer sets); MUTATE/DEPLOY stay at 0.3.
+        expected = {
+            "APPROVE": 0.3,
+            "EXECUTE": 0.8,
+            "MUTATE": 0.3,
+            "DEPLOY": 0.3,
+            "FOUNDER_OVERRIDE": 0.1,
+        }
+        for level, want in expected.items():
+            with self.subTest(level=level):
+                packet = SemanticPacket(raw_input="x")
+                packet.policy_overrides = [{"required_authority": level, "reason": "Host policy"}]
+                packet.approval_scan = scan_approval_vectors(packet)
+                self.assertEqual(_derive_gate_score(packet, "authority_safety"), want)
+
 
 if __name__ == "__main__":
     unittest.main()

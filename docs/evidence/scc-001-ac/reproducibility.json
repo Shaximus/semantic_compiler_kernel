@@ -6,7 +6,7 @@
     "docs/evidence/sc-mafuba-001/manifests/resource.yaml": "6c6a9bdcb240d794ad5bd251902786a5b9578bc064df17aa873898c40da23624",
     "docs/evidence/sc-mafuba-001/manifests/sink.yaml": "93b69255e502211f7fd7076b9c494b1a0cefc9a8dcf3e10031eacddc1c15c6cd",
     "docs/evidence/source-2026-11-26c/SCC-001-AC_original.md": "d834c16162df19dcde2a106322d002ce53eb6cfc9eeca9646774dd48e31e0737",
-    "gates/authority.py": "d983c3068c6a9a8c72f99d4b2d11379d92e7267152b69f2d8b28ae31e6ad4991",
+    "gates/authority.py": "5d3f782f2b405c6341427c88472e64baa3fb27f0c437e1cb3d9e43f1b69f4d90",
     "tests/reference/sc_mafuba_001/supervisor.py": "8d0afc7ae3f95b263a133d455c892b724e4b8e2216822f76dce079d5628bd35c",
     "tests/reference/scc_001/model.py": "348973f8f50c402fd716dc1c2f8e92e7247b9016f6783901507a6448773f1b0c",
     "tests/reference/scc_001/rules.py": "fc1ed64e02a026ccb43c7da4f1483a337d5446ba915772647ca711cd043e9f63",
@@ -29,8 +29,8 @@
   "file_hash_refresh": {
     "date": "2026-12-09",
     "changed_file": "gates/authority.py",
-    "previous_sha256": "9bd9d749f4e26f2db974a8ef403df43806ca85b2db4a17929401fd5d46ca9d96",
-    "reason": "Coherence-audit K-7 shadowing fix: EXECUTE-level approval requirements now set supervised_only without also requiring a named approver, so COMPILED_SUPERVISED_ONLY is reachable; the principal-verification transfer contract is unchanged.",
+    "previous_sha256": "d983c3068c6a9a8c72f99d4b2d11379d92e7267152b69f2d8b28ae31e6ad4991",
+    "reason": "K-7 scope correction after task review: the EXECUTE-only supervision scoping now excludes EXECUTE from the named-approver condition while the independent >= EXECUTE supervised_only band is preserved byte-identical, so MUTATE/DEPLOY/FOUNDER_OVERRIDE flag semantics are exactly their pre-K-7 values; the principal-verification transfer contract is unchanged.",
     "test_run_evidence": "test_outcomes and test_run_sha256 remain historical evidence from the earlier recorded run. This file-hash refresh does not regenerate or claim a new full anti-capture test-run hash."
   }
 }
