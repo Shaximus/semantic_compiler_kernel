@@ -391,7 +391,16 @@ def detect_category_errors(packet: SemanticPacket) -> list[dict[str, Any]]:
     Detect category errors (type mismatches treated as valid mappings).
 
     Example: "Magnetism explains the Moon's orbit because opposites attract."
-    → SYMBOLIC_TO_PHYSICAL_CATEGORY_ERROR
+    → PHYSICAL_CATEGORY_ERROR, emitted by the semantic-error and contradiction
+    gates and consumed here as a typed finding.
+
+    Mapping-typed classes (SYMBOLIC_TO_PHYSICAL_CATEGORY_ERROR,
+    EMOTIONAL_TO_PHYSICAL_CATEGORY_ERROR) arise only from caller-constructed
+    mappings declaring CAUSAL_MAPPING/MATERIAL_IDENTITY with typed
+    source_type/target_type endpoints: the compiler's own fractal stage always
+    declares STRUCTURAL_ANALOGY, and compile_semantic_packet replaces
+    packet.fractal_mappings with that output. This function is public, so
+    hosts can evaluate hand-assembled packets through it.
     """
     errors = []
     # The semantic-error and contradiction gates already emit typed findings.

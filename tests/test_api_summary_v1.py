@@ -10,6 +10,8 @@ import pytest
 
 from semantic_compiler import compile_semantic_packet
 from semantic_compiler.api import SUMMARY_SCHEMA, compile_json, summary_v1
+from semantic_compiler.core.packet import SemanticPacket
+from semantic_compiler.core.pipeline import detect_category_errors
 from semantic_compiler.expansion.registry.loader import (
     TEMPLATE_DIR,
     _MEM_CACHE,
@@ -184,18 +186,20 @@ def test_summary_v1_keeps_category_error_and_omits_mapping() -> None:
     summary = summary_v1(packet)
     assert any(item["error"] == "PHYSICAL_CATEGORY_ERROR" for item in summary["category_errors"])
     assert all("mapping" not in item for item in summary["category_errors"])
-    # Separately exercise the typed-mapping serialization contract.
-    record = {
-        "mapping": {
-            "source": "opposites attract",
-            "target": "Moon's orbit",
-            "source_type": "symbolic",
-            "target_type": "physical",
-        },
-        "error": "SYMBOLIC_TO_PHYSICAL_CATEGORY_ERROR",
-        "detail": "Symbolic/metaphorical property applied as physical law.",
-    }
-    packet.category_errors = [record]
+    # Separately exercise the typed-mapping serialization contract through the
+    # real detector: a caller-declared causal mapping with typed endpoints is
+    # what detect_category_errors turns into a mapping-typed category error.
+    mapping_packet = SemanticPacket(raw_input="Opposites attract as a causal law.")
+    mapping_packet.fractal_mappings = [{
+        "source": "opposites attract",
+        "target": "Moon's orbit",
+        "source_type": "symbolic",
+        "target_type": "physical",
+        "mapping_class": "CAUSAL_MAPPING",
+        "declared_class": "CAUSAL_MAPPING",
+    }]
+    packet.category_errors = detect_category_errors(mapping_packet)
+    assert [item["error"] for item in packet.category_errors] == ["SYMBOLIC_TO_PHYSICAL_CATEGORY_ERROR"]
     summary = summary_v1(packet)
     assert summary["category_errors"] == [
         {
