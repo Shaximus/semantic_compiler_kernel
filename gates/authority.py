@@ -217,10 +217,14 @@ def scan_approval_vectors(packet: Any) -> dict[str, Any]:
 
         if auth_level >= AuthorityType.FOUNDER_OVERRIDE:
             requires_founder = True
+        elif auth_level >= AuthorityType.EXECUTE:
+            # EXECUTE-level requirements are supervision requirements, not
+            # named-approval requirements. Setting both flags made precedence
+            # 3 (ROUTE_FOR_APPROVAL) shadow precedence 8
+            # (COMPILED_SUPERVISED_ONLY) on every EXECUTE override.
+            supervised_only = True
         elif auth_level >= AuthorityType.APPROVE:
             requires_named_approver = True
-        if auth_level >= AuthorityType.EXECUTE:
-            supervised_only = True
 
         authority_findings.append({
             "override": override,

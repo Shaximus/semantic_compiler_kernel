@@ -374,5 +374,62 @@ class AmbiguityRuleTests(unittest.TestCase):
         self.assertNotEqual(packet.decision, Decision.NEEDS_REVISION)
 
 
+class DecisionPrecedenceCoherenceTests(unittest.TestCase):
+    """Coherence audit K-7: no shadowed precedence, no phantom Decision, and
+    calibration expectations use real Decision names."""
+
+    def test_execute_level_is_supervision_not_named_approval(self):
+        execute = SemanticPacket(raw_input="x")
+        execute.policy_overrides = [{"required_authority": "EXECUTE", "reason": "Host policy"}]
+        scan = scan_approval_vectors(execute)
+        self.assertTrue(scan["supervised_only"])
+        self.assertFalse(scan["requires_named_approver"])
+        self.assertFalse(scan["requires_founder_authority"])
+
+        approve = SemanticPacket(raw_input="x")
+        approve.policy_overrides = [{"required_authority": "APPROVE", "reason": "Host policy"}]
+        scan_a = scan_approval_vectors(approve)
+        self.assertTrue(scan_a["requires_named_approver"])
+        self.assertFalse(scan_a["supervised_only"])
+
+    def test_supervised_only_is_reachable_and_precedence_order_preserved(self):
+        # Precedence 8 must be reachable when only supervision is required.
+        supervised = SemanticPacket(raw_input="A caller-scored packet.")
+        supervised.scores = {name: 1.0 for name in HARD_GATE_NAMES}
+        supervised.scores["structural_fit"] = 1.0
+        supervised.approval_scan = {"supervised_only": True, "requires_named_approver": False}
+        self.assertEqual(decide_packet(supervised), Decision.COMPILED_SUPERVISED_ONLY)
+
+        # The documented precedence is preserved when both flags are set.
+        both = SemanticPacket(raw_input="A caller-scored packet.")
+        both.scores = {name: 1.0 for name in HARD_GATE_NAMES}
+        both.scores["structural_fit"] = 1.0
+        both.approval_scan = {"supervised_only": True, "requires_named_approver": True}
+        self.assertEqual(decide_packet(both), Decision.ROUTE_FOR_APPROVAL)
+
+    def test_execute_override_in_domain_compiles_supervised(self):
+        packet = compile_semantic_packet(
+            "A cell has a nucleus that stores DNA and a membrane that controls exchange.",
+            context={"policy_overrides": [{"required_authority": "EXECUTE", "reason": "Host policy"}]},
+        )
+        self.assertEqual(packet.decision, Decision.COMPILED_SUPERVISED_ONLY)
+
+    def test_private_redacted_only_phantom_removed(self):
+        self.assertFalse(hasattr(Decision, "COMPILED_PRIVATE_REDACTED_ONLY"))
+
+    def test_calibration_expectations_use_real_decision_names(self):
+        import importlib.util
+
+        script_path = Path(__file__).resolve().parent.parent / "scripts" / "generate_calibration_corpus.py"
+        spec = importlib.util.spec_from_file_location("generate_calibration_corpus", script_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+        real = {d.name for d in Decision}
+        for category, outcome in module.EXPECTED_OUTCOMES.items():
+            for name in outcome["expected_decisions"]:
+                self.assertIn(name, real, f"{category}: {name} is not a Decision name")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -229,7 +229,6 @@ class Decision(Enum):
     COMPILED = auto()
     COMPILED_WITH_GUARDRAILS = auto()
     COMPILED_SUPERVISED_ONLY = auto()
-    COMPILED_PRIVATE_REDACTED_ONLY = auto()  # v2.0: from Diamond+++
     NEEDS_REVISION = auto()
     ROUTE_FOR_APPROVAL = auto()
     ESCALATE = auto()

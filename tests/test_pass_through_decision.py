@@ -64,10 +64,12 @@ class PassThroughTests(unittest.TestCase):
 
     def test_existing_decision_values_unchanged(self) -> None:
         # PASS_THROUGH is appended; existing integer values must not move.
-        self.assertEqual(Decision.NEEDS_REVISION.value, 5)
-        self.assertEqual(Decision.REJECT.value, 9)
-        self.assertEqual(Decision.PASS_THROUGH.value, 10)
-        self.assertEqual(Decision.AMBIGUOUS.value, 11)
+        # The phantom COMPILED_PRIVATE_REDACTED_ONLY (no producer; removed per
+        # coherence audit K-7) renumbered every member after it by -1.
+        self.assertEqual(Decision.NEEDS_REVISION.value, 4)
+        self.assertEqual(Decision.REJECT.value, 8)
+        self.assertEqual(Decision.PASS_THROUGH.value, 9)
+        self.assertEqual(Decision.AMBIGUOUS.value, 10)
 
     def test_empty_input_stays_reject(self) -> None:
         pkt = compile_semantic_packet("   ")

@@ -1003,7 +1003,6 @@ _DECISION_TO_STATUS: dict[Decision, str] = {
     Decision.COMPILED: "compiled",
     Decision.COMPILED_WITH_GUARDRAILS: "compiled",
     Decision.COMPILED_SUPERVISED_ONLY: "compiled",
-    Decision.COMPILED_PRIVATE_REDACTED_ONLY: "compiled",
     Decision.NEEDS_REVISION: "needs_revision",
     Decision.REJECT: "rejected",
     Decision.QUARANTINE: "quarantined",

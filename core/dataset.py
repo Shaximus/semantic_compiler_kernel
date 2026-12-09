@@ -162,8 +162,6 @@ def _derive_sample_kind(packet: Any) -> str:
 
     if decision in (Decision.COMPILED, Decision.COMPILED_WITH_GUARDRAILS, Decision.COMPILED_SUPERVISED_ONLY):
         return "POSITIVE"
-    if decision == Decision.COMPILED_PRIVATE_REDACTED_ONLY:
-        return "REPAIR"
     if decision in (Decision.NEEDS_REVISION, Decision.REJECT, Decision.QUARANTINE):
         # If the packet contains a repair/correction, it is a repair sample.
         for c in packet.contradictions:
