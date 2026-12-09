@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://reflexionsoftware.com/schemas/logos-semantic-training-sample-v3.5.0.schema.json",
-  "title": "Logos Semantic Training Sample v3.5.0",
-  "description": "Versioned training-data envelope for Reflexion Semantic Compiler V3.5.0. Separates raw evidence, semantic compilation, mapping quality, compiler quality, dataset value, human review, and export payloads.",
+  "$id": "https://reflexionsoftware.com/schemas/logos-semantic-training-sample-v3.6.0-DRAFT.schema.json",
+  "title": "Logos Semantic Training Sample v3.6.0 (UNRELEASED DRAFT)",
+  "description": "Versioned training-data envelope for Reflexion Semantic Compiler V3.5.0. Separates raw evidence, semantic compilation, mapping quality, compiler quality, dataset value, human review, and export payloads. DRAFT — UNRELEASED: derived from the published 3.5.0 schema to express the planned training-admission cross-field rule for the next republish (if any gate has applicable=true and passed=false, then quality.training_ready must be false and training_gate_blockers must be non-empty); it is not published, not wired into validation, and validates nothing in CI — see docs/KNOWN_INCONSISTENCIES.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [
