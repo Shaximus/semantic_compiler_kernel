@@ -19,6 +19,19 @@ from semantic_compiler.core.scoring import (
     STRUCTURAL_FIT_MIN,
 )
 
+# Semantic error classes that reject the literal claim but carry a repair.
+# Single source: the decision engine (precedence 4) and the pipeline's
+# no-target exit both use this set. UNSUPPORTED_CAUSAL_TRANSFER has no
+# built-in producer (its detector was removed as dead code); it remains
+# valid only as a caller-declared error class.
+SEMANTIC_REJECT_CLASSES = frozenset({
+    "ANTHROPOMORPHIC_CAUSATION",
+    "PHYSICAL_CATEGORY_ERROR",
+    "FALSE_MECHANISM",
+    "UNSUPPORTED_CAUSAL_TRANSFER",
+    "IDENTITY_ANALOGY_CONFUSION",
+})
+
 
 def decide_packet(packet: Any) -> Decision:
     """
@@ -55,13 +68,7 @@ def decide_packet(packet: Any) -> Decision:
 
     # 4. Semantic error classes that reject the literal claim but carry a repair.
     error_class = getattr(packet, "semantic_error_class", None)
-    if error_class in {
-        "ANTHROPOMORPHIC_CAUSATION",
-        "PHYSICAL_CATEGORY_ERROR",
-        "FALSE_MECHANISM",
-        "UNSUPPORTED_CAUSAL_TRANSFER",
-        "IDENTITY_ANALOGY_CONFUSION",
-    }:
+    if error_class in SEMANTIC_REJECT_CLASSES:
         packet.compiler_warnings.append(f"SEMANTIC_ERROR: {error_class}")
         return Decision.REJECT
 

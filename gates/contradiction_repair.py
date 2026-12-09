@@ -275,18 +275,6 @@ def _detect_identity_analogy_confusion(text: str, claim_id: str = "claim-0") -> 
     )
 
 
-def _detect_unsupported_causal_transfer(text: str, claim_id: str = "claim-0") -> dict[str, Any] | None:
-    """Detect unsupported causal transfer, e.g. 'the company's mood is depressed, so revenue will fall'."""
-    if not _has_literal_causal_trigger(text):
-        return None
-    # Already covered by anthropomorphic causation; this catches other unsupported transfers.
-    if _contains_any(text, _ANTHROPOMORPHIC_FEELING_WORDS):
-        return None
-    if _contains_any(text, _FALSE_MECHANISM_WORDS | _PSEUDOSCIENCE_WORDS):
-        return None
-    return None
-
-
 def _detect_anthropomorphic_intention(text: str, claim_id: str = "claim-0") -> dict[str, Any] | None:
     """
     Detect intentional/mental verbs attributed to clearly non-mental systems.

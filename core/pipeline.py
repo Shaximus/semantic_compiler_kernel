@@ -39,7 +39,7 @@ from semantic_compiler.core.scoring import (
     record_score_provenance,
     score_packet,
 )
-from semantic_compiler.core.decisions import decide_packet, route_packet
+from semantic_compiler.core.decisions import SEMANTIC_REJECT_CLASSES, decide_packet, route_packet
 from semantic_compiler.core.audit import build_audit_record
 from semantic_compiler.core.dataset import build_dataset_row
 
@@ -1373,14 +1373,6 @@ ROUTED_DOMAIN_WARNING_PREFIX = "ROUTED_DOMAIN:"
 # confidence goes ahead of the table targets. Routing confidence, not fit.
 WEAK_FRAMES_ROUTER_CONFIDENCE = 0.8
 
-_NO_TARGET_REJECT_CLASSES = frozenset({
-    "ANTHROPOMORPHIC_CAUSATION",
-    "PHYSICAL_CATEGORY_ERROR",
-    "FALSE_MECHANISM",
-    "UNSUPPORTED_CAUSAL_TRANSFER",
-    "IDENTITY_ANALOGY_CONFUSION",
-})
-
 
 def _discover_targets(packet: SemanticPacket, text: str, explicit_mode: bool = False) -> Any:
     """Router-first target discovery; the 8-frame table is a high-precision fast path.
@@ -1607,7 +1599,7 @@ def compile_semantic_packet(
         and routing.outcome == ROUTING_AMBIGUOUS
         and not packet.target_systems
         and not packet.risk_scan.get("quarantine_required")
-        and packet.semantic_error_class not in _NO_TARGET_REJECT_CLASSES
+        and packet.semantic_error_class not in SEMANTIC_REJECT_CLASSES
     ):
         names = [c["domain"] for c in packet.routing_candidates[:2]]
         packet.decision = Decision.AMBIGUOUS
@@ -1646,7 +1638,7 @@ def compile_semantic_packet(
         # v2.1.3: A semantic error can reject the input even when no target
         # frame resolves. Route hard reject classes to REJECT; otherwise keep
         # the legacy NEEDS_REVISION behavior.
-        if packet.semantic_error_class in _NO_TARGET_REJECT_CLASSES:
+        if packet.semantic_error_class in SEMANTIC_REJECT_CLASSES:
             packet.decision = Decision.REJECT
             packet.status = "rejected"
             packet.compiler_warnings.append(

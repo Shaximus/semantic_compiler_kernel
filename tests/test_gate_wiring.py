@@ -6,6 +6,7 @@ Separate component tests cover typed mappings that callers can evaluate directly
 from copy import deepcopy
 import json
 import unittest
+from pathlib import Path
 
 from semantic_compiler.core.decisions import decide_packet, route_packet
 from semantic_compiler.core.packet import SemanticPacket
@@ -300,6 +301,44 @@ class SecurityAssessmentIsBinaryTests(unittest.TestCase):
         packet = SemanticPacket(raw_input="A calm sentence.")
         packet.risk_scan = {"quarantine_required": False, "security_concern": True}
         self.assertEqual(route_packet(packet), [])
+
+
+class RejectClassVocabularyTests(unittest.TestCase):
+    """The hard-reject class vocabulary is single-sourced (coherence audit K-3)."""
+
+    def test_unsupported_causal_transfer_detector_removed(self):
+        from semantic_compiler.gates import contradiction_repair
+
+        self.assertFalse(hasattr(contradiction_repair, "_detect_unsupported_causal_transfer"))
+
+    def test_all_consumers_share_the_canonical_set(self):
+        import importlib.util
+
+        import semantic_compiler.core.pipeline as pipeline
+        from semantic_compiler.core.decisions import SEMANTIC_REJECT_CLASSES
+
+        script_path = Path(__file__).resolve().parent.parent / "scripts" / "deduplicate_and_audit_v2_1_3.py"
+        spec = importlib.util.spec_from_file_location("deduplicate_and_audit_v2_1_3", script_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+        self.assertIs(pipeline.SEMANTIC_REJECT_CLASSES, SEMANTIC_REJECT_CLASSES)
+        self.assertIs(module.SEMANTIC_REJECT_CLASSES, SEMANTIC_REJECT_CLASSES)
+        self.assertEqual(
+            set(SEMANTIC_REJECT_CLASSES),
+            {
+                "ANTHROPOMORPHIC_CAUSATION",
+                "PHYSICAL_CATEGORY_ERROR",
+                "FALSE_MECHANISM",
+                "UNSUPPORTED_CAUSAL_TRANSFER",
+                "IDENTITY_ANALOGY_CONFUSION",
+            },
+        )
+
+    def test_caller_declared_unsupported_causal_transfer_still_rejects(self):
+        packet = SemanticPacket(raw_input="The company's mood is depressed, so revenue will fall.")
+        packet.semantic_error_class = "UNSUPPORTED_CAUSAL_TRANSFER"
+        self.assertEqual(decide_packet(packet), Decision.REJECT)
 
 
 if __name__ == "__main__":
