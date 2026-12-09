@@ -371,7 +371,7 @@ semantic_compiler_kernel/
 ├── extraction/           # Skeleton, relationships, claims, evidence, frames
 ├── sov_trade/            # SC-SOV-TRADE-001 bilateral authentication exchange (reference)
 ├── gates/                # Hard logical gates & repair logic
-├── registry/             # Terms, constants, departments, buildcraft ontology (V3.5.0)
+├── registry/             # Buildcraft ontology (live); other modules are frozen V3.5.0 reference snapshots
 ├── translation/          # Fractal translation + structural resolver
 ├── modes/                # Operating modes (coherence, reality orientation, defense pathology)
 ├── expansion/            # Domain decompression, Domain Elevator, gem_decode/forge, corpus, advisor
