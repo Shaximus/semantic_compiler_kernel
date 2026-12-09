@@ -190,7 +190,14 @@ complete coverage and nonempty audit identifiers; those identifiers remain
 caller-declared and are not independent proof that a search happened.
 
 An applicable failed or incomplete gate blocks positive row and mapping training
-readiness. Missing relationships, confirmed missing functions, privacy and schema
+readiness. The exporter records the exact blocker names when an applicable
+gate has `passed: false` or `passed: null`, and clears row and mapping readiness
+and the row's isomorphism hard-gate result. The unreleased
+[3.6.0 draft](../schemas/logos_semantic_training_sample_v3_6_0_DRAFT.schema.json)
+tests this same contract, including exact blocker membership and blocked
+embedded SFT metadata. The published/default 3.5.0 schema is unchanged; see
+[historical corpus and schema gaps](KNOWN_INCONSISTENCIES.md).
+Missing relationships, confirmed missing functions, privacy and schema
 checks also retain their roles. Negative/revision records can still be preserved
 as review artifacts without being promoted to clean positive training targets.
 

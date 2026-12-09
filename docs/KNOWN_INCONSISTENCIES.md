@@ -64,43 +64,49 @@ Related disclosed context (not invariant violations): a further 50 frozen rows
 (3 in the calibration corpus, 47 in the release-candidate corpus) carry a failed
 applicable gate with `training_ready: false` — consistent with the invariant's
 conclusion, but they lack the `training_gate_blockers` field that the live
-exporter always writes. 21 of the 50 carry `passed: false` explicitly, so the
-drafted rule below fires on them and would require the field; the remaining 29
-carry `passed: null` and fire only the live exporter's stricter predicate
-(section 2).
+exporter always writes. 21 of the 50 carry `passed: false` explicitly; the remaining 29 carry
+`passed: null`. The aligned successor draft rejects both cases without the
+correct blocker field (section 4).
 
 **CI pin:** `tests/test_corpus_integrity.py::FrozenCorpusAdmissionCensusTests`
 pins this census — the exact 34 sample ids, the per-corpus counts, and the
 invariant that the set does not grow. Any new violating row fails the suite; a
 republish that clears the census forces a deliberate test update.
 
-## 4. Planned schema cross-field rule (draft only — not published, not wired)
+## 4. Aligned successor schema (draft only — not published or default)
 
 `schemas/logos_semantic_training_sample_v3_6_0_DRAFT.schema.json` is an
-**unreleased DRAFT** schema (3.6.0-shaped, derived from the published 3.5.0)
-expressing the planned cross-field rule:
+**unreleased DRAFT** successor derived from published 3.5.0. The merge audit
+closes the earlier draft/exporter desynchronization:
 
-> If any gate record has `applicable: true` and `passed: false`, then
-> `quality.training_ready` must be `false` and
-> `semantic_compilation.v2_extensions.training_gate_blockers` must be present
-> and non-empty.
+- A gate is a blocker exactly when `applicable: true` and `passed` is
+  `false` or `null` (the live predicate is `passed is not True`).
+- Every row must include `semantic_compilation.v2_extensions.training_gate_blockers`.
+  Membership must exactly match the nine exported gate records; passing or
+  inapplicable gates, unknown names, and duplicates are rejected. An empty
+  list is correct only when no gate blocks admission.
+- Any blocker forces `quality.training_ready` and
+  `quality.isomorphism_quality.hard_gate_passed` to false, as well as every
+  mapping's `training_ready`. When embedded SFT metadata is present as an
+  object, it must carry `qwen_sft_ready: false` and `review_status: "draft"`.
+- The reverse does not hold: no blocker does not guarantee readiness, because
+  privacy, mapping quality and other admission requirements still apply.
 
-The draft is not referenced by `core/dataset.py` or any validator (schema
-loading is by exact filename), is not part of any release, and validates
-nothing in CI. Two deliberate deltas from the live code are recorded here for
-the republish decision: the draft expresses the briefed `passed: false` form,
-while the live exporter blocks on the stricter `passed is not true` (covering
-`null`); and the draft requires `training_gate_blockers` to be non-empty
-whenever a failed applicable gate exists, matching the live exporter's
-always-write behavior.
+`tests/test_score_gate_exports.py::DraftAdmissionSchemaTests` explicitly
+loads and checks the full draft with real exported rows and mutations covering
+every gate, false/null, missing and spurious blocker names, multiple blockers,
+hard-gate state, mapping readiness and SFT metadata. This is schema contract
+testing, not live schema selection: the default exporter and validator still
+use published 3.5.0; the draft retains a distinct schema ID.
 
-## 5. Flagged for Curtis (the real fix)
+## 5. Remaining release operation
 
-The honest complete fix is a **schema version bump (3.6.0) plus a corpus
-republish**: adopt the cross-field rule in a published schema (decide the
-`passed: false` vs `passed is not true` predicate), regenerate the affected
-corpora under the current exporter (which already enforces the rule and writes
-`training_gate_blockers`), and issue a new freeze manifest with fresh hashes.
-That is a release/republish decision with freeze implications and is **not**
-made by this disclosure. Until then: live exports comply, the 34 frozen rows
-are disclosed here, and CI pins the census so it cannot grow silently.
+The aligned draft fixes the prospective schema contract. Historical 3.5.0
+validation and the frozen 645-row census remain unchanged. To retire the
+historical inconsistency, promote a versioned 3.6.0 schema and exporter,
+regenerate the affected corpora with a new freeze manifest and fresh hashes,
+and independently verify admission and artifact integrity. Separately
+recompute the 41 stale canonical-manifest confidence values without changing
+the original entry payloads or grades. Preserve prior release artifacts and
+their historical hashes. These release operations are not performed by this
+merge; until then the 34 inconsistent rows remain disclosed and pinned.

@@ -417,6 +417,22 @@ class DecisionPrecedenceCoherenceTests(unittest.TestCase):
     def test_private_redacted_only_phantom_removed(self):
         self.assertFalse(hasattr(Decision, "COMPILED_PRIVATE_REDACTED_ONLY"))
 
+    def test_existing_public_decision_values_are_stable(self):
+        self.assertEqual({d.name: d.value for d in Decision}, {
+            "COMPILED": 1,
+            "COMPILED_WITH_GUARDRAILS": 2,
+            "COMPILED_SUPERVISED_ONLY": 3,
+            "NEEDS_REVISION": 5,
+            "ROUTE_FOR_APPROVAL": 6,
+            "ESCALATE": 7,
+            "QUARANTINE": 8,
+            "REJECT": 9,
+            "PASS_THROUGH": 10,
+            "AMBIGUOUS": 11,
+        })
+        with self.assertRaises(ValueError):
+            Decision(4)
+
     def test_calibration_expectations_use_real_decision_names(self):
         import importlib.util
 
