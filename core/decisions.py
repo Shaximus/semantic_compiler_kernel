@@ -51,6 +51,12 @@ def decide_packet(packet: Any) -> Decision:
       6. COMPILED_WITH_GUARDRAILS — analogy-only mapping or rhetorical personification
       7. COMPILED_SUPERVISED_ONLY — supervised execution required
       8. COMPILED — full compilation success
+
+    Note on precedence 5 (high ambiguity): through compile_semantic_packet the
+    ambiguity dimension stays at its unassessed default (0.3, provenance
+    unassessed_default), below AMBIGUITY_FAIL_THRESHOLD, so the rule is silent
+    for compiled inputs by design. It fires when a caller supplies an assessed
+    ambiguity at or above the threshold (decide_packet is public).
     """
     scores = packet.scores
 
@@ -87,7 +93,12 @@ def decide_packet(packet: Any) -> Decision:
         ])
         return Decision.NEEDS_REVISION
 
-    # 5b. High ambiguity
+    # 5b. High ambiguity — assessed ambiguity only. Through
+    # compile_semantic_packet the ambiguity dimension stays at its unassessed
+    # default (0.3, provenance unassessed_default), below
+    # AMBIGUITY_FAIL_THRESHOLD by design, so this rule is silent for compiled
+    # inputs. It fires when a caller supplies an assessed ambiguity (or a
+    # future scorer derives one) at or above the threshold.
     if scores.get("ambiguity", 0.0) >= AMBIGUITY_FAIL_THRESHOLD:
         return Decision.NEEDS_REVISION
 

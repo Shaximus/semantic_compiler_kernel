@@ -341,5 +341,38 @@ class RejectClassVocabularyTests(unittest.TestCase):
         self.assertEqual(decide_packet(packet), Decision.REJECT)
 
 
+class AmbiguityRuleTests(unittest.TestCase):
+    """Precedence 5b fires on assessed ambiguity only; the unassessed default
+    (0.3) sits below AMBIGUITY_FAIL_THRESHOLD (0.60) by design (coherence
+    audit K-6). These tests pin both paths and the default/threshold
+    coherence: raising either side would flip a decision here."""
+
+    def _packet(self, ambiguity: float) -> SemanticPacket:
+        packet = SemanticPacket(raw_input="A caller-scored packet.")
+        packet.scores = {name: 1.0 for name in HARD_GATE_NAMES}
+        packet.scores["structural_fit"] = 1.0
+        packet.scores["ambiguity"] = ambiguity
+        return packet
+
+    def test_assessed_high_ambiguity_forces_revision(self):
+        self.assertEqual(decide_packet(self._packet(0.9)), Decision.NEEDS_REVISION)
+
+    def test_low_ambiguity_does_not_trigger_the_rule(self):
+        self.assertEqual(decide_packet(self._packet(0.1)), Decision.COMPILED)
+
+    def test_compiled_inputs_keep_the_unassessed_default_and_stay_silent(self):
+        from semantic_compiler.core.scoring import AMBIGUITY_FAIL_THRESHOLD
+
+        packet = compile_semantic_packet(
+            "A cell has a nucleus that stores DNA and a membrane that controls exchange."
+        )
+        self.assertEqual(packet.scores["ambiguity"], 0.3)
+        self.assertLess(0.3, AMBIGUITY_FAIL_THRESHOLD)
+        self.assertEqual(
+            packet.score_provenance["ambiguity"]["origin"], "unassessed_default"
+        )
+        self.assertNotEqual(packet.decision, Decision.NEEDS_REVISION)
+
+
 if __name__ == "__main__":
     unittest.main()
