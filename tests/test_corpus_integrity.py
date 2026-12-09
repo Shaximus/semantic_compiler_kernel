@@ -15,6 +15,8 @@ from semantic_compiler.expansion import elevator as elevator_module
 from semantic_compiler.expansion.corpus_integrity import (
     STRICT_CORPUS_ENV,
     CorpusIntegrityError,
+    recompute_entry_confidence,
+    recompute_manifest_confidences,
     verify_compiled_corpus,
 )
 from semantic_compiler.expansion.elevator import DEFAULT_COMPILED_ENTRIES_DIR, DomainElevator
@@ -118,6 +120,72 @@ class CorpusIntegrityTests(unittest.TestCase):
             warnings.simplefilter("always")
             DomainElevator(compiled_entries_dir=nowhere, auto_refresh=False).stats
         self.assertFalse([w for w in caught if "compiled-entry corpus" in str(w.message)])
+
+
+class ManifestConfidenceCoherenceTests(unittest.TestCase):
+    """Manifest confidence must be recomputable from entry scores (K-12).
+
+    The frozen manifest (2026-12-02) carries 41 stale confidence values that
+    contradict the entry files and the manifest's own notes. Republishing a
+    synced manifest is a release decision, so these tests pin the recompute
+    rule against the real corpus, prove applying the tool converges to zero
+    residual divergence without mutating anything, and pin the known-stale
+    count — any new drift fails the suite.
+    """
+
+    ENTRIES_DIR = Path(__file__).resolve().parent.parent / "calibration_output" / "compiled_entries"
+    KNOWN_STALE_COUNT = 41
+
+    def _reference_rule(self, entry: dict) -> tuple[float, str]:
+        """Independently extracted source score: iq score, else declared confidence."""
+        path = self.ENTRIES_DIR / entry["file"]
+        fallback = None
+        with path.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                rec = json.loads(line)
+                quality = rec.get("isomorphism_quality")
+                if isinstance(quality, dict):
+                    score = quality.get("score")
+                    if isinstance(score, (int, float)) and not isinstance(score, bool):
+                        return float(score), "isomorphism_quality"
+                if fallback is None:
+                    conf = rec.get("confidence")
+                    if isinstance(conf, (int, float)) and not isinstance(conf, bool):
+                        fallback = float(conf)
+        return fallback, "declared_confidence"
+
+    def test_recompute_rule_equals_entry_scores_for_every_entry(self):
+        manifest = json.loads((self.ENTRIES_DIR / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(manifest["entries"]), 69)
+        branches = {"isomorphism_quality": 0, "declared_confidence": 0}
+        for entry in manifest["entries"]:
+            expected, branch = self._reference_rule(entry)
+            self.assertIsNotNone(expected, entry["entry_id"])
+            branches[branch] += 1
+            self.assertEqual(
+                recompute_entry_confidence(self.ENTRIES_DIR / entry["file"]),
+                expected,
+                entry["entry_id"],
+            )
+        # The two pre-gate modules (SC-TIG-001, SC-CT-001) resolve through the
+        # declared-confidence fallback; every other entry through its score.
+        self.assertEqual(branches, {"isomorphism_quality": 67, "declared_confidence": 2})
+
+    def test_frozen_manifest_stale_count_is_pinned_and_tool_converges(self):
+        raw = (self.ENTRIES_DIR / "manifest.json").read_text(encoding="utf-8")
+        manifest = json.loads(raw)
+        result = recompute_manifest_confidences(manifest, self.ENTRIES_DIR)
+        self.assertEqual(result["unscored"], [])
+        self.assertEqual(len(result["divergences"]), self.KNOWN_STALE_COUNT)
+        # The tool never mutates its input or writes the manifest.
+        self.assertEqual(json.dumps(manifest, sort_keys=True), json.dumps(json.loads(raw), sort_keys=True))
+        # The synced manifest has zero residual divergence.
+        again = recompute_manifest_confidences(result["manifest"], self.ENTRIES_DIR)
+        self.assertEqual(again["divergences"], [])
+        self.assertEqual(again["unscored"], [])
 
 
 if __name__ == "__main__":
