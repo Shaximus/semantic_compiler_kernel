@@ -315,13 +315,18 @@ def resolve_mode(
 
 
 def build_noun_translation(packet: SemanticPacket, registry: Any = None) -> list[dict[str, Any]]:
-    """Build noun translation layer from structural skeleton."""
+    """Build noun translation layer from structural skeleton.
+
+    The ``registry`` parameter is accepted for API compatibility and is
+    currently unused by every build_*_translation function: the translation
+    layer is a deterministic placeholder with no registry validation step.
+    """
     skeleton = packet.structural_skeleton
     translations = []
     for actor in skeleton.get("actors", []):
         translations.append({
             "source_noun": actor,
-            "target_noun": actor,  # placeholder — LLM proposes, registry validates
+            "target_noun": actor,  # placeholder — deterministic identity translation
             "confidence": 0.5,
         })
     return translations

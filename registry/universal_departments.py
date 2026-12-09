@@ -7,6 +7,14 @@ the universal functional departments and their cross-domain manifestations.
 When a function appears absent, the compiler classifies it as:
 MISSING, HIDDEN, OUTSOURCED, DUPLICATED, CAPTURED, UNDERPOWERED, MISASSIGNED.
 
+Status (coherence audit K-8): frozen V3.5.0 reference snapshot. No production
+module imports this package's non-buildcraft members. The compiler's single
+source for fractal translations is translation.fractal.UNIVERSAL_ISOMORPHISM
+(a different scale vocabulary and content). UNIVERSAL_ISOMORPHISM_TABLE and
+diagnose_missing_organs below are reference material only; wiring them into
+runtime code is a deliberate change that must come with its own tests (the
+reference-only status is guarded by tests/test_buildcraft_isomorphism.py).
+
 Citation: v1.0 Spec Section 14 — Functional Department Invariance
 Citation: v2.0 — Universal Fractal Isomorphism Table
 """

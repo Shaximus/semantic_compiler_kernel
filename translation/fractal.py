@@ -38,6 +38,12 @@ from semantic_compiler.core.types import (
 #
 # This is not metaphor. This is structural necessity.
 # A system that lacks any of these departments is incomplete.
+#
+# Canonical live table (coherence audit K-8): the compiler's translation
+# layer reads this table and nothing else. The V3.5.0 reference variant in
+# registry/universal_departments.py (UNIVERSAL_ISOMORPHISM_TABLE) is a
+# frozen snapshot with a different scale vocabulary and content; it has no
+# production importers and must not be confused with this source.
 # ═══════════════════════════════════════════════════════════════════
 
 UNIVERSAL_ISOMORPHISM: dict[FunctionalDepartment, dict[str, str]] = {
