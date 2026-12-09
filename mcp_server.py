@@ -4,6 +4,12 @@ Exposes the compact ``summary_v1`` API (``semantic_compiler.api.compile_json``) 
 MCP tools. Raw input, normalized input and ``forward_text`` are omitted from results
 unless the caller passes ``include_raw_input=true``.
 
+All three tools are annotated ``readOnlyHint: true``. The compile path's only disk
+write is the template sidecar cache, which lives in a private per-user directory
+under the system temp directory (or ``SEMANTIC_COMPILER_CACHE_DIR``) and is never
+written under the repository or install tree; ``assess_system`` and ``server_info``
+do no I/O.
+
 Run:
     semantic-compiler-mcp                       # stdio (Claude Desktop, Cursor, ...)
     semantic-compiler-mcp --transport streamable-http --port 8000   # 127.0.0.1 only
