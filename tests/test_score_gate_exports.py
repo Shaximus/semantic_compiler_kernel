@@ -84,6 +84,40 @@ class AssessmentExportTests(unittest.TestCase):
         self.assertFalse(packet.measurement_integrity["any_degraded"])
         self.assertEqual(detect_sovereignty_threat(packet)["threats"], [])
 
+    def test_sovereignty_threat_fails_the_gate_and_blocks_training_ready(self):
+        # Coherence audit K-10 / T4-F1: the firing path of the wired
+        # substrate_sovereignty gate had zero verification. A declared-modified
+        # measurement path must fail the gate, warn, and block training
+        # readiness through the live export path.
+        packet = compile_semantic_packet(POSITIVE, context={**APPROVED, "measurement_path_modified": True})
+        sovereignty = packet.substrate_sovereignty
+        self.assertEqual(sovereignty["gate_status"], "THREAT_DETECTED")
+        self.assertFalse(sovereignty["sovereignty_intact"])
+        self.assertEqual([t["type"] for t in sovereignty["threats"]], ["MEASUREMENT_PATH_MODIFIED"])
+        self.assertEqual(packet.gate_execution["substrate_sovereignty"]["result"], "failed")
+        self.assertIn(
+            "SOVEREIGNTY THREAT DETECTED: ['MEASUREMENT_PATH_MODIFIED']",
+            packet.compiler_warnings,
+        )
+        gate = packet.dataset_row["semantic_compilation"]["gates"]["substrate_sovereignty"]
+        self.assertTrue(gate["applicable"])
+        self.assertFalse(gate["passed"])
+        self.assertFalse(packet.dataset_row["quality"]["training_ready"])
+        self.assertIn(
+            "substrate_sovereignty",
+            packet.dataset_row["semantic_compilation"]["v2_extensions"]["training_gate_blockers"],
+        )
+
+    def test_j_space_penetration_threat_detected_from_observer_flag(self):
+        # The wave-function observer's sovereignty flag is the second threat
+        # source (gates/wave_function.py propagates it); it had no coverage.
+        packet = SemanticPacket()
+        packet.wave_function_coherence = {"observer": {"sovereignty_threat": True}}
+        result = detect_sovereignty_threat(packet)
+        self.assertEqual([t["type"] for t in result["threats"]], ["J_SPACE_PENETRATION"])
+        self.assertFalse(result["sovereignty_intact"])
+        self.assertEqual(result["gate_status"], "THREAT_DETECTED")
+
     def test_extractor_integrity_key_is_consumed_without_false_alias_pass(self):
         self.assertEqual(evaluate_measurement_path({"measurement_path_integrity": "modified"})["status"], "DEGRADED")
         conflicting = {"measurement_path_integrity": "modified", "integrity": "verified"}
