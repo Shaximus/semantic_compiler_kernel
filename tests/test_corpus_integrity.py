@@ -188,5 +188,104 @@ class ManifestConfidenceCoherenceTests(unittest.TestCase):
         self.assertEqual(again["unscored"], [])
 
 
+class FrozenCorpusAdmissionCensusTests(unittest.TestCase):
+    """Frozen corpora carry 34 pre-rule rows that violate the live admission invariant (audit D-4).
+
+    The shipped invariant ("failed or incomplete applicable checks block
+    positive training readiness", README) is enforced only in the live exporter
+    (core/dataset.py); the published schemas carry no cross-field rule, and
+    hash-frozen corpus rows predate the rule (v2.1.3 corpora from the initial
+    commit; numerology corpus 567c4d1, 2026-11-23; rule 648481f, 2026-12-02)
+    while carrying training_ready: true with a failed substrate_sovereignty
+    gate. The frozen payloads cannot be rewritten without a republish decision
+    (disclosed in docs/KNOWN_INCONSISTENCIES.md), so these tests pin the
+    known-inconsistent census — the exact 34 sample ids and per-corpus counts —
+    and the invariant that the set does not grow. Any new violating row fails
+    the suite; a republish that clears the census drops the pin to empty and
+    forces a deliberate test update.
+    """
+
+    CORPORA_DIR = Path(__file__).resolve().parent.parent / "calibration_output"
+    EXPECTED_COUNTS = {
+        "calibration_corpus_v2_1_3.jsonl": 1,
+        "release_candidate_corpus_v2_1_3.jsonl": 32,
+        "numerology_astrology_corpus_v3_5_0.jsonl": 1,
+    }
+    KNOWN_BLOCKING_GATE = "substrate_sovereignty"
+    KNOWN_VIOLATION_IDS = frozenset({
+        "LOGOS:SAMPLE:c387121e-7f0c-4f",
+        "LOGOS:SAMPLE:9012fba3-6f4e-4d",
+        "LOGOS:SAMPLE:66521b38-6dbd-49",
+        "LOGOS:SAMPLE:3ba8ceed-98b7-48",
+        "LOGOS:SAMPLE:1b7d47df-d87d-4b",
+        "LOGOS:SAMPLE:9b4b5331-05b9-4e",
+        "LOGOS:SAMPLE:e4cb35a6-8f78-4b",
+        "LOGOS:SAMPLE:1c241d84-b787-41",
+        "LOGOS:SAMPLE:5c7ecafc-9032-43",
+        "LOGOS:SAMPLE:b90daf80-4140-40",
+        "LOGOS:SAMPLE:e8ea2b13-a076-40",
+        "LOGOS:SAMPLE:820d763b-c258-42",
+        "LOGOS:SAMPLE:5a6ee1db-f921-4b",
+        "LOGOS:SAMPLE:b87cd2ed-8a8e-4d",
+        "LOGOS:SAMPLE:6084e22f-446e-42",
+        "LOGOS:SAMPLE:be969b62-a91d-43",
+        "LOGOS:SAMPLE:03d9c08b-5de6-4a",
+        "LOGOS:SAMPLE:61301716-ae05-4a",
+        "LOGOS:SAMPLE:c27f01df-0588-4b",
+        "LOGOS:SAMPLE:1a37d684-c595-40",
+        "LOGOS:SAMPLE:e0c8f3e6-7112-40",
+        "LOGOS:SAMPLE:ec1c5787-0661-49",
+        "LOGOS:SAMPLE:f3d470b1-1a4f-45",
+        "LOGOS:SAMPLE:f0272e94-29a7-4e",
+        "LOGOS:SAMPLE:5e27ca51-3461-42",
+        "LOGOS:SAMPLE:6c8f7d7a-3e85-40",
+        "LOGOS:SAMPLE:2e853a5a-db6a-42",
+        "LOGOS:SAMPLE:9ef5bf30-8649-4d",
+        "LOGOS:SAMPLE:ca92368c-13eb-47",
+        "LOGOS:SAMPLE:5ba88425-59d8-4c",
+        "LOGOS:SAMPLE:5067b295-927c-43",
+        "LOGOS:SAMPLE:5067485c-03c4-44",
+        "LOGOS:SAMPLE:627c1b40-3df8-44",
+        "LOGOS:SAMPLE:acd337f1-fc2c-48",
+    })
+
+    def _violations(self, name: str) -> dict:
+        """Rows with training_ready true and at least one failed applicable gate.
+
+        Predicate mirrors the live exporter (core/dataset.py): applicable and
+        passed is not True. All 34 pinned rows carry passed: false.
+        """
+        found = {}
+        with (self.CORPORA_DIR / name).open("r", encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                row = json.loads(line)
+                gates = row.get("semantic_compilation", {}).get("gates", {})
+                failed = sorted(
+                    gate for gate, record in gates.items()
+                    if isinstance(record, dict)
+                    and record.get("applicable") is True
+                    and record.get("passed") is not True
+                )
+                if row.get("quality", {}).get("training_ready") is True and failed:
+                    found[row["sample_id"]] = failed
+        return found
+
+    def test_known_inconsistent_census_is_pinned_and_does_not_grow(self):
+        combined = {}
+        for name, expected in self.EXPECTED_COUNTS.items():
+            violations = self._violations(name)
+            self.assertEqual(len(violations), expected, f"{name}: census drifted")
+            for sample_id, failed in violations.items():
+                self.assertEqual(failed, [self.KNOWN_BLOCKING_GATE], (name, sample_id))
+                self.assertNotIn(sample_id, combined, f"{sample_id} appears in two corpora")
+                combined[sample_id] = name
+        self.assertEqual(set(combined), self.KNOWN_VIOLATION_IDS)
+        self.assertEqual(len(self.KNOWN_VIOLATION_IDS), sum(self.EXPECTED_COUNTS.values()))
+        self.assertEqual(sum(self.EXPECTED_COUNTS.values()), 34)
+
+
 if __name__ == "__main__":
     unittest.main()
