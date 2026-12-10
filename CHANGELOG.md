@@ -2,6 +2,16 @@
 
 All notable changes to `semantic_compiler_kernel`. Releases before this file was started are listed in `calibration_output/RELEASE_MANIFEST_V*.json` and the README.
 
+## [Unreleased] — 2026-12-09 coherence audit and successor-schema parity
+
+- PR #124: resolve and pin 17 confirmed Important audit findings spanning kernel behavior, gate wiring, API/MCP contracts, packaging, corpus integrity and documentation. The EXECUTE policy requirement now routes to supervised compilation rather than named approval (derived authority-safety indicator 0.3 to 0.8); this does not grant execution authority. Other named-approval and founder levels retain their prior flag semantics.
+- Preserve the numeric values of all surviving public Decision enum members; reserve the retired private-redacted value 4 rather than silently renumbering downstream consumers.
+- Align the unreleased 3.6.0 draft with the live exporter's failed/incomplete applicable gate predicate. Require the exact blocker set, negative row/mapping readiness and hard-gate state, and negative embedded SFT readiness with draft review status when metadata is present. Explicit CI tests cover all nine gates, false/null, multiple blockers, spurious names and real exported rows. Published/default schema 3.5.0 and frozen payloads/hashes remain unchanged. See [known inconsistencies](docs/KNOWN_INCONSISTENCIES.md).
+- The draft does not publish or promote a schema, regenerate historical datasets, regrade entries or grant any authority; corpus/manifest republication remains a separately versioned release operation.
+
+
+- Payment-rail scope correction: the 4.0.0 "Unchanged" note below ("Payment-rail copy remains 'V3.8.0+' (those SKUs include later releases)") was superseded on 2026-12-02 by commit `1a9802c` (merged via `fca58ba`, PR #117), which relabeled the three Stripe checkout links — Founder's Edition US$249, Annual US$99.99, Monthly US$9.99 — to **AI Privacy Shield only**, reusing the same link IDs, and disclaimed bundled compiler / Edge Brain access. Current scope of those links: AI Privacy Shield only; they do not sell compiler-release access, "V3.8.0+" packages, repository invitations or key email delivery. The historical 4.0.0 line is preserved with an in-place marker; this entry records the relabel so the stale claim cannot be read as current.
+
 ## [5.1.0] — 2026-12-02
 
 Source-minimized integration of the December 2 candidate work and domain expansion.
@@ -273,7 +283,7 @@ This release does not award new GOLD. Newly compiled lineup, mirror, and Path of
 - PR #75: rc1 review reference-helper fixes (F1–F4, F6, F10) and the findings record. F5 was later recorded provisionally as STRICT in rc2 (PR #77).
 
 ### Unchanged
-- Logos schema `V3.5.0`, CANARY provenance token (`CANARY-SCK-v3.5.0-...`), and the `compiler_version` `4.0.0` line from PR #74. Payment-rail copy remains "V3.8.0+" (those SKUs include later releases). `SC-MAFUBA-001` is not GOLD. No GOLD promotions in PRs #75–#78; `SC-DU-001`, `SC-ICC-001`, `SC-GOV-001`, and `SC-MAFUBA-001` scores and statuses are unchanged.
+- Logos schema `V3.5.0`, CANARY provenance token (`CANARY-SCK-v3.5.0-...`), and the `compiler_version` `4.0.0` line from PR #74. Payment-rail copy remains "V3.8.0+" (those SKUs include later releases) [superseded 2026-12-02 by `1a9802c` — the links now sell AI Privacy Shield only; see the 2026-12-09 correction entry above]. `SC-MAFUBA-001` is not GOLD. No GOLD promotions in PRs #75–#78; `SC-DU-001`, `SC-ICC-001`, `SC-GOV-001`, and `SC-MAFUBA-001` scores and statuses are unchanged.
 
 ### Detailed notes since V3.8.0
 

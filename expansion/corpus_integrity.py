@@ -15,6 +15,7 @@ reads of the directory, so directory permissions still matter.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -107,6 +108,77 @@ def verify_compiled_corpus(directory: Path | str) -> dict[str, Any]:
     report["unlisted"] = [name for name in on_disk if name not in listed]
     report["ok"] = bool(listed) and not any(report[key] for key in _PROBLEM_KEYS)
     return report
+
+
+def recompute_entry_confidence(entry_path: Path | str) -> float | None:
+    """The entry file's source-of-truth confidence for manifest sync.
+
+    Build-time rule (coherence audit K-12): the entry's
+    ``isomorphism_quality.score``; when the entry file carries none (the
+    pre-gate modules SC-TIG-001 and SC-CT-001), the first declared numeric
+    ``confidence`` in the file. Returns None when the file yields neither.
+    """
+    path = Path(entry_path)
+    fallback: float | None = None
+    with path.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                record = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(record, dict):
+                continue
+            quality = record.get("isomorphism_quality")
+            if isinstance(quality, dict):
+                score = quality.get("score")
+                if isinstance(score, (int, float)) and not isinstance(score, bool):
+                    return float(score)
+            if fallback is None:
+                confidence = record.get("confidence")
+                if isinstance(confidence, (int, float)) and not isinstance(confidence, bool):
+                    fallback = float(confidence)
+    return fallback
+
+
+def recompute_manifest_confidences(
+    manifest: dict[str, Any], entries_dir: Path | str
+) -> dict[str, Any]:
+    """Recompute every listed entry's ``confidence`` from its entry file.
+
+    Returns ``{"manifest": synced_deep_copy, "divergences": [...],
+    "unscored": [...]}``. Each divergence row carries entry_id, recorded and
+    recomputed values; entries whose file yields no score keep their recorded
+    value and are reported separately under ``unscored``. Never writes
+    anything: republishing the manifest with synced confidences is a release
+    decision, not a side effect of this tool.
+    """
+    entries_dir = Path(entries_dir)
+    synced = copy.deepcopy(manifest)
+    divergences: list[dict[str, Any]] = []
+    unscored: list[dict[str, Any]] = []
+    entries = synced.get("entries") if isinstance(synced, dict) else None
+    if not isinstance(entries, list):
+        return {"manifest": synced, "divergences": divergences, "unscored": unscored}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        name = entry.get("file")
+        recomputed = recompute_entry_confidence(entries_dir / name) if isinstance(name, str) and name else None
+        recorded = entry.get("confidence")
+        if recomputed is None:
+            unscored.append({"entry_id": entry.get("entry_id"), "recorded": recorded})
+            continue
+        entry["confidence"] = recomputed
+        if recorded != recomputed:
+            divergences.append({
+                "entry_id": entry.get("entry_id"),
+                "recorded": recorded,
+                "recomputed": recomputed,
+            })
+    return {"manifest": synced, "divergences": divergences, "unscored": unscored}
 
 
 class CorpusIntegrityError(ValueError):

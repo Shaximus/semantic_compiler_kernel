@@ -63,11 +63,14 @@ class PassThroughTests(unittest.TestCase):
                 self.assertIsNone(compile_semantic_packet(text).forward_text)
 
     def test_existing_decision_values_unchanged(self) -> None:
-        # PASS_THROUGH is appended; existing integer values must not move.
+        # Preserve the pre-audit public integer IDs. The retired phantom
+        # COMPILED_PRIVATE_REDACTED_ONLY leaves value 4 reserved, not reused.
         self.assertEqual(Decision.NEEDS_REVISION.value, 5)
         self.assertEqual(Decision.REJECT.value, 9)
         self.assertEqual(Decision.PASS_THROUGH.value, 10)
         self.assertEqual(Decision.AMBIGUOUS.value, 11)
+        with self.assertRaises(ValueError):
+            Decision(4)
 
     def test_empty_input_stays_reject(self) -> None:
         pkt = compile_semantic_packet("   ")

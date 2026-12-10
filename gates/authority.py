@@ -217,7 +217,15 @@ def scan_approval_vectors(packet: Any) -> dict[str, Any]:
 
         if auth_level >= AuthorityType.FOUNDER_OVERRIDE:
             requires_founder = True
-        elif auth_level >= AuthorityType.APPROVE:
+        elif auth_level >= AuthorityType.APPROVE and auth_level != AuthorityType.EXECUTE:
+            # Coherence audit K-7, scoped to EXECUTE only: EXECUTE-level
+            # requirements are supervision-scoped, so they must not also set
+            # requires_named_approver — that made decision precedence 3
+            # (ROUTE_FOR_APPROVAL) always shadow precedence 8
+            # (COMPILED_SUPERVISED_ONLY) for EXECUTE overrides. Every other
+            # level keeps its pre-K-7 flag semantics exactly: MUTATE/DEPLOY
+            # remain named-approval + supervised, FOUNDER_OVERRIDE remains
+            # founder + supervised, APPROVE remains named-approval only.
             requires_named_approver = True
         if auth_level >= AuthorityType.EXECUTE:
             supervised_only = True

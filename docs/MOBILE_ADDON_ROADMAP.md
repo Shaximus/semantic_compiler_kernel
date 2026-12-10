@@ -89,7 +89,7 @@ Grounded in the current pipeline stages (`core/pipeline.py`):
 
 ## 5. Licensing (AGPL-3.0 + Commercial dual license)
 
-- **[Code]** The repo is `AGPL-3.0-or-later` with a separate `COMMERCIAL_LICENSE.md`.
+- **[Code]** The repo is `AGPL-3.0` with a separate `COMMERCIAL_LICENSE.md`.
 - **Closed-source mobile apps** that embed the kernel (options C/D/E/G) would have to release their app source under AGPL — in practice that means almost every commercial app vendor needs the commercial license. This is the revenue lever for the add-on.
 - **Hosted API/MCP (A/B)**: AGPL §13 obliges whoever operates a modified network service to offer its source to users. If Reflexion Software runs the API itself, it is the copyright holder and is not bound the same way [Assumption — get legal confirmation]. Third parties self-hosting need AGPL compliance or a commercial license.
 - **Contributor rights**: dual licensing only works cleanly if Reflexion holds rights to all contributions. Commit history includes AI-tool co-author trailers (Claude, Cursor Agent) and imported patch sets (`patches/`); a CLA/DCO policy should be in place before selling commercial licenses for the add-on [Assumption — needs legal review].

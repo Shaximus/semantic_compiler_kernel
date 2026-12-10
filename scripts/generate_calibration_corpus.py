@@ -29,6 +29,24 @@ REPO_DIR = SCRIPT_DIR.parent
 OUTPUT_DIR = REPO_DIR / "calibration_output"
 BENCHMARK_DIR = REPO_DIR / "benchmarks"
 
+# Expected-vs-actual category mapping (Logos/compiler disagreement).
+# These are heuristics for calibration review, not ground truth. Every
+# expected decision must be a real Decision name (coherence audit K-7:
+# "UNRESOLVED" is a sample_kind, not a Decision; the phantom
+# COMPILED_PRIVATE_REDACTED_ONLY had no producer and was removed).
+EXPECTED_OUTCOMES: dict[str, dict[str, Any]] = {
+    "strong_isomorphism": {"expected_decisions": {"COMPILED"}, "expected_tier_min": "SILVER"},
+    "heuristic_metaphor": {"expected_decisions": {"COMPILED", "COMPILED_WITH_GUARDRAILS"}, "expected_tier_min": "SILVER"},
+    "category_error": {"expected_decisions": {"REJECT", "NEEDS_REVISION", "QUARANTINE"}, "expected_tier_min": "BRONZE"},
+    "scale_failure": {"expected_decisions": {"REJECT", "NEEDS_REVISION", "COMPILED_WITH_GUARDRAILS"}, "expected_tier_min": "BRONZE"},
+    "unresolved_frame": {"expected_decisions": {"PASS_THROUGH"}, "expected_tier_min": "BRONZE"},
+    "contradiction_repair": {"expected_decisions": {"COMPILED_WITH_GUARDRAILS", "NEEDS_REVISION"}, "expected_tier_min": "GOLD"},
+    "missing_organ": {"expected_decisions": {"COMPILED", "COMPILED_WITH_GUARDRAILS"}, "expected_tier_min": "SILVER"},
+    "privacy_restricted": {"expected_decisions": {"COMPILED_SUPERVISED_ONLY"}, "expected_tier_min": "SILVER"},
+    "dpo_pair": {"expected_decisions": set(), "expected_tier_min": None},
+    "tier_boundary": {"expected_decisions": set(), "expected_tier_min": None},
+}
+
 
 def _reason_codes(row: dict[str, Any]) -> list[str]:
     """Collect short reason codes explaining the row's quality disposition."""
@@ -312,21 +330,6 @@ def main() -> None:
                 "negative_decision": neg["decision"],
             })
 
-    # Expected-vs-actual category mapping (Logos/compiler disagreement).
-    # These are heuristics for calibration review, not ground truth.
-    expected_outcomes: dict[str, dict[str, Any]] = {
-        "strong_isomorphism": {"expected_decisions": {"COMPILED"}, "expected_tier_min": "SILVER"},
-        "heuristic_metaphor": {"expected_decisions": {"COMPILED", "COMPILED_WITH_GUARDRAILS"}, "expected_tier_min": "SILVER"},
-        "category_error": {"expected_decisions": {"REJECT", "NEEDS_REVISION", "QUARANTINE"}, "expected_tier_min": "BRONZE"},
-        "scale_failure": {"expected_decisions": {"REJECT", "NEEDS_REVISION", "COMPILED_WITH_GUARDRAILS"}, "expected_tier_min": "BRONZE"},
-        "unresolved_frame": {"expected_decisions": {"UNRESOLVED"}, "expected_tier_min": "BRONZE"},
-        "contradiction_repair": {"expected_decisions": {"COMPILED_WITH_GUARDRAILS", "NEEDS_REVISION"}, "expected_tier_min": "GOLD"},
-        "missing_organ": {"expected_decisions": {"COMPILED", "COMPILED_WITH_GUARDRAILS"}, "expected_tier_min": "SILVER"},
-        "privacy_restricted": {"expected_decisions": {"COMPILED_PRIVATE_REDACTED_ONLY", "COMPILED_SUPERVISED_ONLY"}, "expected_tier_min": "SILVER"},
-        "dpo_pair": {"expected_decisions": set(), "expected_tier_min": None},
-        "tier_boundary": {"expected_decisions": set(), "expected_tier_min": None},
-    }
-
     TIER_ORDER = ["REJECT", "BRONZE", "SILVER", "GOLD", "DIAMOND", "DIAMOND_PLUS"]
 
     def _tier_rank(tier: str) -> int:
@@ -337,7 +340,7 @@ def main() -> None:
 
     disagreement_notes: list[dict[str, Any]] = []
     for cat, metrics in category_metrics.items():
-        expected = expected_outcomes.get(cat, {})
+        expected = EXPECTED_OUTCOMES.get(cat, {})
         expected_decisions = expected.get("expected_decisions", set())
         expected_tier_min = expected.get("expected_tier_min")
 

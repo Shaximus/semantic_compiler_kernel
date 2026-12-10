@@ -31,7 +31,16 @@ class PackagingConfigTests(unittest.TestCase):
         found = {"semantic_compiler"}
         for init in REPO.rglob("__init__.py"):
             relative = init.parent.relative_to(REPO)
-            if not relative.parts or relative.parts[0] in {"tests", "scripts", "build"}:
+            if not relative.parts:
+                continue
+            # Keep the walk repository-dependent: the documented setup creates
+            # an in-repo .venv (README installation section), and packaging
+            # outputs land in build/ and dist/. Hidden directories are never
+            # importable package components. Without these skips the gate
+            # fails on the documented setup itself (coherence audit K-11).
+            if relative.parts[0] in {"tests", "scripts", "build", "dist"} or any(
+                part.startswith(".") for part in relative.parts
+            ):
                 continue
             found.add("semantic_compiler." + ".".join(relative.parts))
         self.assertEqual(found - listed, set(), "package directories missing from pyproject")
@@ -96,6 +105,39 @@ class PackagingConfigTests(unittest.TestCase):
         if funding.exists():
             text = funding.read_text()
             self.assertNotIn("mailto:", text, "GitHub FUNDING.yml rejects mailto: custom URIs")
+
+
+class CanarySnapshotPinTests(unittest.TestCase):
+    """CANARY.json is a frozen historical snapshot, not a live watermark (audit D-3).
+
+    The canary token was minted at the 2026-11-16 AGPL-transition event while
+    the package was 3.5.0, and README's version table documents it as a static
+    provenance snapshot that is not kept in lockstep with releases. These pins
+    keep the file's version/date fields and the package docstring token equal
+    to that documented snapshot, so the token cannot drift silently; a
+    deliberate re-mint must update this test.
+    """
+
+    SNAPSHOT_VERSION = "3.5.0"
+    SNAPSHOT_DATE = "2026-11-16"
+    SNAPSHOT_TOKEN = "CANARY-SCK-v3.5.0-20261116-REFLEXION-PROVENANCE-b891e4a830"
+
+    def test_canary_fields_match_the_documented_snapshot(self) -> None:
+        import json
+
+        from semantic_compiler import __canary_token__
+
+        canary = json.loads((REPO / "CANARY.json").read_text(encoding="utf-8"))
+        self.assertEqual(canary["version"], self.SNAPSHOT_VERSION)
+        self.assertTrue(
+            canary["release_timestamp"].startswith(self.SNAPSHOT_DATE),
+            canary["release_timestamp"],
+        )
+        self.assertEqual(canary["canary_token"], self.SNAPSHOT_TOKEN)
+        self.assertEqual(__canary_token__, canary["canary_token"])
+        # The token embeds its own version and date; keep all three consistent.
+        self.assertIn(f"v{self.SNAPSHOT_VERSION}", canary["canary_token"])
+        self.assertIn(self.SNAPSHOT_DATE.replace("-", ""), canary["canary_token"])
 
 
 if __name__ == "__main__":

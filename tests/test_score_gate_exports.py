@@ -84,6 +84,40 @@ class AssessmentExportTests(unittest.TestCase):
         self.assertFalse(packet.measurement_integrity["any_degraded"])
         self.assertEqual(detect_sovereignty_threat(packet)["threats"], [])
 
+    def test_sovereignty_threat_fails_the_gate_and_blocks_training_ready(self):
+        # Coherence audit K-10 / T4-F1: the firing path of the wired
+        # substrate_sovereignty gate had zero verification. A declared-modified
+        # measurement path must fail the gate, warn, and block training
+        # readiness through the live export path.
+        packet = compile_semantic_packet(POSITIVE, context={**APPROVED, "measurement_path_modified": True})
+        sovereignty = packet.substrate_sovereignty
+        self.assertEqual(sovereignty["gate_status"], "THREAT_DETECTED")
+        self.assertFalse(sovereignty["sovereignty_intact"])
+        self.assertEqual([t["type"] for t in sovereignty["threats"]], ["MEASUREMENT_PATH_MODIFIED"])
+        self.assertEqual(packet.gate_execution["substrate_sovereignty"]["result"], "failed")
+        self.assertIn(
+            "SOVEREIGNTY THREAT DETECTED: ['MEASUREMENT_PATH_MODIFIED']",
+            packet.compiler_warnings,
+        )
+        gate = packet.dataset_row["semantic_compilation"]["gates"]["substrate_sovereignty"]
+        self.assertTrue(gate["applicable"])
+        self.assertFalse(gate["passed"])
+        self.assertFalse(packet.dataset_row["quality"]["training_ready"])
+        self.assertIn(
+            "substrate_sovereignty",
+            packet.dataset_row["semantic_compilation"]["v2_extensions"]["training_gate_blockers"],
+        )
+
+    def test_j_space_penetration_threat_detected_from_observer_flag(self):
+        # The wave-function observer's sovereignty flag is the second threat
+        # source (gates/wave_function.py propagates it); it had no coverage.
+        packet = SemanticPacket()
+        packet.wave_function_coherence = {"observer": {"sovereignty_threat": True}}
+        result = detect_sovereignty_threat(packet)
+        self.assertEqual([t["type"] for t in result["threats"]], ["J_SPACE_PENETRATION"])
+        self.assertFalse(result["sovereignty_intact"])
+        self.assertEqual(result["gate_status"], "THREAT_DETECTED")
+
     def test_extractor_integrity_key_is_consumed_without_false_alias_pass(self):
         self.assertEqual(evaluate_measurement_path({"measurement_path_integrity": "modified"})["status"], "DEGRADED")
         conflicting = {"measurement_path_integrity": "modified", "integrity": "verified"}
@@ -177,6 +211,123 @@ class AssessmentExportTests(unittest.TestCase):
         result = gate.confirm_absent_from_locked_corpus(**valid)
         self.assertFalse(result["independently_verified"])
         self.assertEqual(result["evidence_origin"], "caller_declared")
+
+
+class DraftAdmissionSchemaTests(unittest.TestCase):
+    """Exercise the full draft against live rows and independently forged fields."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        from pathlib import Path
+        from jsonschema import Draft202012Validator
+
+        path = (Path(__file__).resolve().parent.parent / "schemas"
+                / "logos_semantic_training_sample_v3_6_0_DRAFT.schema.json")
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        cls.validator = Draft202012Validator(schema)
+        cls.clean = cls._draft(compile_semantic_packet(POSITIVE, context=APPROVED).dataset_row)
+        cls.gate_names = tuple(cls.clean["semantic_compilation"]["gates"])
+        assert cls.clean["quality"]["training_ready"] is True
+        assert cls.clean["semantic_compilation"]["v2_extensions"]["training_gate_blockers"] == []
+
+    @staticmethod
+    def _draft(row):
+        # This adapter is for explicit successor-schema testing only; the
+        # live exporter and its published version remain unchanged.
+        row = deepcopy(row)
+        row["schema_version"] = "3.6.0"
+        row["audit"]["validator_versions"]["logos_sample_schema"] = "3.6.0"
+        return row
+
+    def assert_valid(self, row):
+        errors = list(self.validator.iter_errors(row))
+        self.assertFalse(errors, [e.message for e in errors])
+
+    @staticmethod
+    def _block(row, names, passed):
+        for name in names:
+            row["semantic_compilation"]["gates"][name].update(applicable=True, passed=passed)
+        row["semantic_compilation"]["v2_extensions"]["training_gate_blockers"] = list(names)
+        row["quality"]["training_ready"] = False
+        row["quality"]["isomorphism_quality"]["hard_gate_passed"] = False
+        for mapping in row["isomorphism_analysis"]["mappings"]:
+            mapping["training_ready"] = False
+        metadata = row["training_payloads"]["sft"]["metadata"]
+        metadata.update(qwen_sft_ready=False, review_status="draft")
+        return row
+
+    def test_explicit_draft_validates_clean_and_live_failed_exports(self):
+        self.assertEqual(len(self.gate_names), 9)
+        self.assert_valid(self.clean)
+        packet = compile_semantic_packet(
+            POSITIVE, context={**APPROVED, "measurement_path_modified": True}
+        )
+        row = self._draft(packet.dataset_row)
+        self.assertTrue(row["semantic_compilation"]["v2_extensions"]["training_gate_blockers"])
+        self.assert_valid(row)
+        # The original live row is still a published 3.5.0 artifact.
+        self.assertEqual(packet.dataset_row["schema_version"], "3.5.0")
+        self.assertTrue(validate_dataset_row(packet.dataset_row)["valid"])
+        self.assertFalse(self.validator.is_valid(packet.dataset_row))
+
+    def test_each_gate_false_or_null_requires_exact_blocker_and_negative_admission(self):
+        for name in self.gate_names:
+            for passed in (False, None):
+                with self.subTest(gate=name, passed=passed):
+                    row = self._block(deepcopy(self.clean), [name], passed)
+                    self.assert_valid(row)
+                    forged = deepcopy(row)
+                    forged["quality"]["training_ready"] = True
+                    self.assertFalse(self.validator.is_valid(forged))
+                    forged = deepcopy(row)
+                    forged["quality"]["isomorphism_quality"]["hard_gate_passed"] = True
+                    self.assertFalse(self.validator.is_valid(forged))
+                    forged = deepcopy(row)
+                    forged["semantic_compilation"]["v2_extensions"]["training_gate_blockers"] = [
+                        next(g for g in self.gate_names if g != name)
+                    ]
+                    self.assertFalse(self.validator.is_valid(forged))
+                    forged = deepcopy(row)
+                    forged["semantic_compilation"]["v2_extensions"].pop("training_gate_blockers")
+                    self.assertFalse(self.validator.is_valid(forged))
+                    forged = deepcopy(row)
+                    forged["training_payloads"]["sft"]["metadata"]["qwen_sft_ready"] = True
+                    self.assertFalse(self.validator.is_valid(forged))
+
+    def test_multiple_blockers_no_spurious_names_and_no_duplicate_names(self):
+        first, second = self.gate_names[:2]
+        row = self._block(deepcopy(self.clean), [first, second], False)
+        row["semantic_compilation"]["gates"][second]["passed"] = None
+        self.assert_valid(row)
+        for names in ([first], [first, second, self.gate_names[2]], [first, second, first],
+                      [first, second, "not_a_gate"]):
+            with self.subTest(names=names):
+                forged = deepcopy(row)
+                forged["semantic_compilation"]["v2_extensions"]["training_gate_blockers"] = names
+                self.assertFalse(self.validator.is_valid(forged))
+
+    def test_passing_and_inapplicable_gates_do_not_create_blockers(self):
+        for applicable, passed in ((True, True), (False, False), (False, None), (False, True)):
+            with self.subTest(applicable=applicable, passed=passed):
+                row = deepcopy(self.clean)
+                name = self.gate_names[0]
+                row["semantic_compilation"]["gates"][name].update(applicable=applicable, passed=passed)
+                self.assert_valid(row)
+                row["semantic_compilation"]["v2_extensions"]["training_gate_blockers"] = [name]
+                self.assertFalse(self.validator.is_valid(row))
+
+    def test_blocked_mapping_and_sft_review_state_cannot_claim_readiness(self):
+        row = self._block(deepcopy(self.clean), [self.gate_names[0]], None)
+        self.assertTrue(row["isomorphism_analysis"]["mappings"], "fixture must contain a mapping")
+        forged = deepcopy(row)
+        forged["isomorphism_analysis"]["mappings"][0]["training_ready"] = True
+        self.assertFalse(self.validator.is_valid(forged))
+        forged = deepcopy(row)
+        forged["training_payloads"]["sft"]["metadata"]["review_status"] = "approved"
+        self.assertFalse(self.validator.is_valid(forged))
+        self.assert_valid(row)
 
 
 if __name__ == "__main__":

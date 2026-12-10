@@ -207,5 +207,52 @@ class BuildcraftResolverRegressionTests(unittest.TestCase):
         self.assertIn("BUILD_010", self._structural_ids("The LLM and MTP consume VRAM."))
 
 
+class RegistryReferenceStatusTests(unittest.TestCase):
+    """The non-buildcraft registry modules are frozen reference snapshots.
+
+    Coherence audit K-8: no production module may import them. The compiler's
+    single source for fractal translations is translation.fractal.UNIVERSAL_ISOMORPHISM.
+    Wiring a reference module into runtime code is a deliberate change and must
+    come with its own tests; this guard makes accidental wiring fail loudly.
+    """
+
+    REFERENCE_MODULES = {
+        "terms",
+        "rules",
+        "negative_samples",
+        "isomorphism_table",
+        "cosmological_constants",
+        "universal_departments",
+    }
+
+    def test_no_production_importer_of_reference_registry_modules(self) -> None:
+        import ast
+        from pathlib import Path
+
+        import semantic_compiler
+
+        pkg_root = Path(semantic_compiler.__file__).resolve().parent
+        offenders: list[str] = []
+        for path in sorted(pkg_root.rglob("*.py")):
+            relative = path.relative_to(pkg_root)
+            if relative.parts[0] in {"registry", "tests"}:
+                continue  # the registry package is self-contained; tests may exercise reference material
+            tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ImportFrom):
+                    module = node.module or ""
+                    if node.level == 0 and module.startswith("semantic_compiler.registry."):
+                        leaf = module.rsplit(".", 1)[-1]
+                        if leaf in self.REFERENCE_MODULES:
+                            offenders.append(f"{relative}: from {module}")
+                elif isinstance(node, ast.Import):
+                    for alias in node.names:
+                        if alias.name.startswith("semantic_compiler.registry."):
+                            leaf = alias.name.rsplit(".", 1)[-1]
+                            if leaf in self.REFERENCE_MODULES:
+                                offenders.append(f"{relative}: import {alias.name}")
+        self.assertEqual(offenders, [], "production code imports reference-only registry modules")
+
+
 if __name__ == "__main__":
     unittest.main()

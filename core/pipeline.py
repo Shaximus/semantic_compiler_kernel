@@ -39,7 +39,7 @@ from semantic_compiler.core.scoring import (
     record_score_provenance,
     score_packet,
 )
-from semantic_compiler.core.decisions import decide_packet, route_packet
+from semantic_compiler.core.decisions import SEMANTIC_REJECT_CLASSES, decide_packet, route_packet
 from semantic_compiler.core.audit import build_audit_record
 from semantic_compiler.core.dataset import build_dataset_row
 
@@ -91,6 +91,7 @@ _GATE_METHODS = {
     "contradiction_repair": ("pre_routing", "gates.contradiction_repair.classify_semantic_error"),
     "substrate_confusion": ("reference", "gates.substrate_confusion.evaluate_substrate_confusion"),
     "binary_resolution": ("reference", "gates.binary_resolution.resolve_to_binary"),
+    "self_report_integrity": ("reference", "gates.measurement.check_self_report_contradiction"),
     "category_errors": ("adversarial", "core.pipeline.detect_category_errors"),
 }
 
@@ -315,13 +316,18 @@ def resolve_mode(
 
 
 def build_noun_translation(packet: SemanticPacket, registry: Any = None) -> list[dict[str, Any]]:
-    """Build noun translation layer from structural skeleton."""
+    """Build noun translation layer from structural skeleton.
+
+    The ``registry`` parameter is accepted for API compatibility and is
+    currently unused by every build_*_translation function: the translation
+    layer is a deterministic placeholder with no registry validation step.
+    """
     skeleton = packet.structural_skeleton
     translations = []
     for actor in skeleton.get("actors", []):
         translations.append({
             "source_noun": actor,
-            "target_noun": actor,  # placeholder — LLM proposes, registry validates
+            "target_noun": actor,  # placeholder — deterministic identity translation
             "confidence": 0.5,
         })
     return translations
@@ -391,7 +397,16 @@ def detect_category_errors(packet: SemanticPacket) -> list[dict[str, Any]]:
     Detect category errors (type mismatches treated as valid mappings).
 
     Example: "Magnetism explains the Moon's orbit because opposites attract."
-    → SYMBOLIC_TO_PHYSICAL_CATEGORY_ERROR
+    → PHYSICAL_CATEGORY_ERROR, emitted by the semantic-error and contradiction
+    gates and consumed here as a typed finding.
+
+    Mapping-typed classes (SYMBOLIC_TO_PHYSICAL_CATEGORY_ERROR,
+    EMOTIONAL_TO_PHYSICAL_CATEGORY_ERROR) arise only from caller-constructed
+    mappings declaring CAUSAL_MAPPING/MATERIAL_IDENTITY with typed
+    source_type/target_type endpoints: the compiler's own fractal stage always
+    declares STRUCTURAL_ANALOGY, and compile_semantic_packet replaces
+    packet.fractal_mappings with that output. This function is public, so
+    hosts can evaluate hand-assembled packets through it.
     """
     errors = []
     # The semantic-error and contradiction gates already emit typed findings.
@@ -964,8 +979,6 @@ def generate_executive_translation(packet: SemanticPacket) -> str:
     risk_scan = packet.risk_scan
     if risk_scan.get("quarantine_required"):
         risk_items.append("QUARANTINE_REQUIRED")
-    if risk_scan.get("security_concern"):
-        risk_items.append("SECURITY_CONCERN")
     if risk_items:
         lines.append(f"Key risks: {', '.join(risk_items)}.")
     else:
@@ -996,7 +1009,6 @@ _DECISION_TO_STATUS: dict[Decision, str] = {
     Decision.COMPILED: "compiled",
     Decision.COMPILED_WITH_GUARDRAILS: "compiled",
     Decision.COMPILED_SUPERVISED_ONLY: "compiled",
-    Decision.COMPILED_PRIVATE_REDACTED_ONLY: "compiled",
     Decision.NEEDS_REVISION: "needs_revision",
     Decision.REJECT: "rejected",
     Decision.QUARANTINE: "quarantined",
@@ -1375,14 +1387,6 @@ ROUTED_DOMAIN_WARNING_PREFIX = "ROUTED_DOMAIN:"
 # confidence goes ahead of the table targets. Routing confidence, not fit.
 WEAK_FRAMES_ROUTER_CONFIDENCE = 0.8
 
-_NO_TARGET_REJECT_CLASSES = frozenset({
-    "ANTHROPOMORPHIC_CAUSATION",
-    "PHYSICAL_CATEGORY_ERROR",
-    "FALSE_MECHANISM",
-    "UNSUPPORTED_CAUSAL_TRANSFER",
-    "IDENTITY_ANALOGY_CONFUSION",
-})
-
 
 def _discover_targets(packet: SemanticPacket, text: str, explicit_mode: bool = False) -> Any:
     """Router-first target discovery; the 8-frame table is a high-precision fast path.
@@ -1609,7 +1613,7 @@ def compile_semantic_packet(
         and routing.outcome == ROUTING_AMBIGUOUS
         and not packet.target_systems
         and not packet.risk_scan.get("quarantine_required")
-        and packet.semantic_error_class not in _NO_TARGET_REJECT_CLASSES
+        and packet.semantic_error_class not in SEMANTIC_REJECT_CLASSES
     ):
         names = [c["domain"] for c in packet.routing_candidates[:2]]
         packet.decision = Decision.AMBIGUOUS
@@ -1648,7 +1652,7 @@ def compile_semantic_packet(
         # v2.1.3: A semantic error can reject the input even when no target
         # frame resolves. Route hard reject classes to REJECT; otherwise keep
         # the legacy NEEDS_REVISION behavior.
-        if packet.semantic_error_class in _NO_TARGET_REJECT_CLASSES:
+        if packet.semantic_error_class in SEMANTIC_REJECT_CLASSES:
             packet.decision = Decision.REJECT
             packet.status = "rejected"
             packet.compiler_warnings.append(

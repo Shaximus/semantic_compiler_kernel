@@ -23,7 +23,9 @@ Source, publication and schema versions are distinct. V5.1.0 integrates public d
 |---|---|---|
 | This source/package/kernel | **5.1.0** | [Package metadata](pyproject.toml), [kernel version](core/packet.py), [V5.1 release manifest](calibration_output/RELEASE_MANIFEST_V5_1_0.json). |
 | Latest published GitHub Release at the 2026-12-01 checkpoint | **v3.8.0** | [Historical release](https://github.com/Shaximus/semantic_compiler_kernel/releases/tag/v3.8.0). Source integration does not publish a tag, GitHub Release or registry artifact. |
-| Training-sample schema | **3.5.0** | [Schema](schemas/logos_semantic_training_sample_v3_5_0.schema.json). Independent of package version. |
+| Training-sample schema (published/default) | **3.5.0** | [Schema](schemas/logos_semantic_training_sample_v3_5_0.schema.json). Independent of package version. |
+| Training-admission successor (unreleased) | **3.6.0 DRAFT** | [Draft schema](schemas/logos_semantic_training_sample_v3_6_0_DRAFT.schema.json). Explicit CI validation only; not selected by the live exporter. |
+| Provenance canary (historical snapshot) | **3.5.0 / 2026-11-16** | [CANARY.json](CANARY.json). Static attribution token pinned to the 2026-11-16 AGPL-transition event; not cryptographic, not machine-verifiable, and not kept in lockstep with package or schema releases. |
 
 **This checkout:** V5.1.0. The canonical [compiled-entry manifest](calibration_output/compiled_entries/manifest.json) lists **69 entries (12 GOLD + 57 SILVER)**, with unchanged payloads and grades in this release. The expansion directory contains **48 YAML domain templates** (47 concrete domains and `universal_generic`), including `symbolic_correspondence` and `coordination_coherence`. Their **18 source candidates remain PROPOSED_UNGRADED**, outside canonical entry loading and training admission. Grades are existing compiler classifications, not independent empirical or production certification.
 
@@ -39,7 +41,11 @@ All current score records are uncalibrated. The compact `summary_v1` API adds
 `score_provenance`; the six characterization fixtures now use a 3 KiB budget.
 The execution trace distinguishes checks that ran, were skipped or remain
 reference-only. Dataset export does not run gates, and failed or incomplete
-applicable checks block positive training readiness. See the
+applicable checks block positive training readiness. The 3.6.0 draft pins
+the same failed/incomplete gate predicate, exact blocker membership, and
+negative row, mapping and embedded SFT admission in explicit schema tests.
+The published 3.5.0 schema and frozen corpora are unchanged; see the
+[known historical inconsistencies](docs/KNOWN_INCONSISTENCIES.md) and
 [integration contract and examples](docs/SCORE_PROVENANCE_AND_GATE_WIRING.md).
 
 ## V5 reference capabilities
@@ -370,7 +376,7 @@ semantic_compiler_kernel/
 ├── extraction/           # Skeleton, relationships, claims, evidence, frames
 ├── sov_trade/            # SC-SOV-TRADE-001 bilateral authentication exchange (reference)
 ├── gates/                # Hard logical gates & repair logic
-├── registry/             # Terms, constants, departments, buildcraft ontology (V3.5.0)
+├── registry/             # Buildcraft ontology (live); other modules are frozen V3.5.0 reference snapshots
 ├── translation/          # Fractal translation + structural resolver
 ├── modes/                # Operating modes (coherence, reality orientation, defense pathology)
 ├── expansion/            # Domain decompression, Domain Elevator, gem_decode/forge, corpus, advisor
@@ -388,7 +394,7 @@ semantic_compiler_kernel/
 ├── calibration_output/   # Generated corpora, release manifests, reports, 69 compiled entries
 ├── docs/                 # Provenance docs, invariants, 25-class invariant catalog, Ego-Lineup & FLRW notes
 ├── tests/                # Unit & integration tests (pytest + unittest)
-├── CANARY.json           # Cryptographic provenance watermark
+├── CANARY.json           # Static provenance snapshot token (frozen 2026-11-16; not cryptographic)
 ├── COMMERCIAL_LICENSE.md # Enterprise / closed-source dual-licensing terms
 ├── MANIFEST.in           # Source distribution inclusion manifest
 └── pyproject.toml

@@ -229,20 +229,20 @@ class Decision(Enum):
     COMPILED = auto()
     COMPILED_WITH_GUARDRAILS = auto()
     COMPILED_SUPERVISED_ONLY = auto()
-    COMPILED_PRIVATE_REDACTED_ONLY = auto()  # v2.0: from Diamond+++
-    NEEDS_REVISION = auto()
-    ROUTE_FOR_APPROVAL = auto()
-    ESCALATE = auto()
-    QUARANTINE = auto()
-    REJECT = auto()
+    # Value 4 belonged to the removed, never-emitted private-redacted decision.
+    # Reserve it; existing consumers may persist the public enum's numeric IDs.
+    NEEDS_REVISION = 5
+    ROUTE_FOR_APPROVAL = 6
+    ESCALATE = 7
+    QUARANTINE = 8
+    REJECT = 9
     # v3.8.x: no target system resolved; the input is outside every domain the
     # compiler knows. Not an error: the host should forward the prompt unchanged.
-    # Appended last so existing auto() values are unchanged.
-    PASS_THROUGH = auto()
+    PASS_THROUGH = 10
     # Two or more domains matched with no clear winner; candidates are listed in
     # SemanticPacket.routing_candidates. Not NEEDS_REVISION: the input is fine,
     # the host or user must pick the domain.
-    AMBIGUOUS = auto()
+    AMBIGUOUS = 11
 
 
 # ---------------------------------------------------------------------------

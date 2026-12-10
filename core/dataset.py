@@ -162,8 +162,6 @@ def _derive_sample_kind(packet: Any) -> str:
 
     if decision in (Decision.COMPILED, Decision.COMPILED_WITH_GUARDRAILS, Decision.COMPILED_SUPERVISED_ONLY):
         return "POSITIVE"
-    if decision == Decision.COMPILED_PRIVATE_REDACTED_ONLY:
-        return "REPAIR"
     if decision in (Decision.NEEDS_REVISION, Decision.REJECT, Decision.QUARANTINE):
         # If the packet contains a repair/correction, it is a repair sample.
         for c in packet.contradictions:
@@ -623,7 +621,7 @@ def _gates(packet: Any) -> dict[str, Any]:
     )
     security_score = scores.get("security_safety")
     if security_score is None and rs:
-        security_score = 0.0 if rs.get("quarantine_required") else 0.3 if rs.get("security_concern") else 0.8
+        security_score = 0.0 if rs.get("quarantine_required") else 0.8
 
     corpus_applicable = bool(corpus.get("applicable")) or bool(packet.cosmological_anchors) or any(
         str(c.get("claim_type", "")).upper() in {"COSMOLOGICAL_CLAIM", "FRACTAL_ISOMORPHISM"}

@@ -19,6 +19,19 @@ from semantic_compiler.core.scoring import (
     STRUCTURAL_FIT_MIN,
 )
 
+# Semantic error classes that reject the literal claim but carry a repair.
+# Single source: the decision engine (precedence 4) and the pipeline's
+# no-target exit both use this set. UNSUPPORTED_CAUSAL_TRANSFER has no
+# built-in producer (its detector was removed as dead code); it remains
+# valid only as a caller-declared error class.
+SEMANTIC_REJECT_CLASSES = frozenset({
+    "ANTHROPOMORPHIC_CAUSATION",
+    "PHYSICAL_CATEGORY_ERROR",
+    "FALSE_MECHANISM",
+    "UNSUPPORTED_CAUSAL_TRANSFER",
+    "IDENTITY_ANALOGY_CONFUSION",
+})
+
 
 def decide_packet(packet: Any) -> Decision:
     """
@@ -38,6 +51,12 @@ def decide_packet(packet: Any) -> Decision:
       6. COMPILED_WITH_GUARDRAILS — analogy-only mapping or rhetorical personification
       7. COMPILED_SUPERVISED_ONLY — supervised execution required
       8. COMPILED — full compilation success
+
+    Note on precedence 5 (high ambiguity): through compile_semantic_packet the
+    ambiguity dimension stays at its unassessed default (0.3, provenance
+    unassessed_default), below AMBIGUITY_FAIL_THRESHOLD, so the rule is silent
+    for compiled inputs by design. It fires when a caller supplies an assessed
+    ambiguity at or above the threshold (decide_packet is public).
     """
     scores = packet.scores
 
@@ -55,13 +74,7 @@ def decide_packet(packet: Any) -> Decision:
 
     # 4. Semantic error classes that reject the literal claim but carry a repair.
     error_class = getattr(packet, "semantic_error_class", None)
-    if error_class in {
-        "ANTHROPOMORPHIC_CAUSATION",
-        "PHYSICAL_CATEGORY_ERROR",
-        "FALSE_MECHANISM",
-        "UNSUPPORTED_CAUSAL_TRANSFER",
-        "IDENTITY_ANALOGY_CONFUSION",
-    }:
+    if error_class in SEMANTIC_REJECT_CLASSES:
         packet.compiler_warnings.append(f"SEMANTIC_ERROR: {error_class}")
         return Decision.REJECT
 
@@ -80,7 +93,12 @@ def decide_packet(packet: Any) -> Decision:
         ])
         return Decision.NEEDS_REVISION
 
-    # 5b. High ambiguity
+    # 5b. High ambiguity — assessed ambiguity only. Through
+    # compile_semantic_packet the ambiguity dimension stays at its unassessed
+    # default (0.3, provenance unassessed_default), below
+    # AMBIGUITY_FAIL_THRESHOLD by design, so this rule is silent for compiled
+    # inputs. It fires when a caller supplies an assessed ambiguity (or a
+    # future scorer derives one) at or above the threshold.
     if scores.get("ambiguity", 0.0) >= AMBIGUITY_FAIL_THRESHOLD:
         return Decision.NEEDS_REVISION
 
@@ -178,7 +196,6 @@ def _has_unresolved_contradictions(packet: Any) -> bool:
 
 # Citation: v1.0 Spec Section 20 — Routing
 ROUTING_TABLE: dict[str, list[str]] = {
-    "unknown_binary": ["Aegis", "Argus"],
     "suspicious_artifact": ["Aegis", "Argus"],
     "approval_dispute": ["Arbiter", "Curtis"],
     "authority_dispute": ["Arbiter", "Curtis"],
@@ -219,8 +236,6 @@ def route_packet(packet: Any) -> list[str]:
     rs = packet.risk_scan
     if rs.get("quarantine_required"):
         routes.extend(ROUTING_TABLE.get("suspicious_artifact", []))
-    if rs.get("security_concern"):
-        routes.extend(ROUTING_TABLE.get("unknown_binary", []))
 
     # Check approval scan routing
     aps = packet.approval_scan

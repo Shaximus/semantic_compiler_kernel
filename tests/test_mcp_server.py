@@ -150,6 +150,115 @@ class AssessSystemTests(unittest.TestCase):
         self.assertNotIn("filler sentence about nothing. filler sentence about nothing.", blob)
 
 
+_AUDIT_PATHS: list[str] = []
+_AUDIT_HOOK_INSTALLED = False
+_AUDIT_RECORDING = False
+_MUTATING_AUDIT_EVENTS = frozenset(
+    {
+        "os.mkdir",
+        "os.remove",
+        "os.rmdir",
+        "os.replace",
+        "os.rename",
+        "shutil.copyfile",
+        "shutil.move",
+        "shutil.copytree",
+    }
+)
+
+
+def _audit_hook(event: str, args: tuple) -> None:
+    if not _AUDIT_RECORDING:
+        return
+    if event == "open":
+        path = args[0]
+        flags = args[2] if len(args) > 2 else 0
+        if isinstance(path, str) and flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+            _AUDIT_PATHS.append(path)
+    elif event in _MUTATING_AUDIT_EVENTS:
+        _AUDIT_PATHS.extend(a for a in args if isinstance(a, str))
+
+
+def _start_audit_recording() -> None:
+    global _AUDIT_HOOK_INSTALLED, _AUDIT_RECORDING
+    if not _AUDIT_HOOK_INSTALLED:
+        sys.addaudithook(_audit_hook)
+        _AUDIT_HOOK_INSTALLED = True
+    del _AUDIT_PATHS[:]
+    _AUDIT_RECORDING = True
+
+
+def _stop_audit_recording() -> None:
+    global _AUDIT_RECORDING
+    _AUDIT_RECORDING = False
+
+
+def _paths_under_repo() -> list[str]:
+    hits = []
+    for path in _AUDIT_PATHS:
+        try:
+            resolved = Path(path).resolve()
+        except OSError:
+            continue
+        if resolved == REPO or REPO in resolved.parents:
+            hits.append(path)
+    return hits
+
+
+class ReadOnlyCacheContractTests(unittest.TestCase):
+    """compile_summary is annotated readOnlyHint: the compile path must not write under the repo.
+
+    The only disk write on the compile path is the template sidecar cache, which by
+    default lives in a private per-user directory under the system temp directory
+    (or SEMANTIC_COMPILER_CACHE_DIR). These tests pin that contract.
+    """
+
+    def test_compile_summary_writes_nothing_under_repo_with_cold_cache(self) -> None:
+        import tempfile
+
+        from semantic_compiler.expansion.elevator import get_default_elevator
+        from semantic_compiler.expansion.registry import loader
+        from semantic_compiler.mcp_server import compile_summary
+
+        # Warm every import the compile path touches so module bytecode writes
+        # (a source-tree artifact, not tool behavior) stay outside the recorded window.
+        compile_summary(SAMPLE)
+
+        with tempfile.TemporaryDirectory() as cache_dir:
+            with mock.patch.dict(os.environ, {loader._CACHE_DIR_ENV: cache_dir}):
+                get_default_elevator().invalidate()
+                with loader._MEM_CACHE_LOCK:
+                    loader._MEM_CACHE.clear()
+                _start_audit_recording()
+                try:
+                    result = compile_summary(SAMPLE)
+                finally:
+                    _stop_audit_recording()
+            self.assertEqual(result["schema"], "summary_v1")
+            # Non-vacuity: the hook recorded activity and the cold cache really
+            # was written, into the sanctioned dir.
+            self.assertTrue(list(_AUDIT_PATHS), "audit hook recorded nothing; the test proved nothing")
+            self.assertTrue(
+                list(Path(cache_dir).glob("semantic_compiler_templates_v*.json")),
+                "cold-cache sidecar was not written; the test proved nothing",
+            )
+            self.assertEqual(
+                _paths_under_repo(),
+                [],
+                "compile_summary wrote under the repo tree with a cold cache",
+            )
+
+    def test_default_sidecar_cache_root_is_under_system_tempdir(self) -> None:
+        import tempfile
+
+        from semantic_compiler.expansion.registry import loader
+
+        ambient = {k: v for k, v in os.environ.items() if k != loader._CACHE_DIR_ENV}
+        with mock.patch.dict(os.environ, ambient, clear=True):
+            root = loader._sidecar_cache_root()
+        self.assertTrue(root.is_relative_to(Path(tempfile.gettempdir())))
+
+
 @unittest.skipUnless(HAVE_MCP, "mcp package not installed")
 class ProtocolTests(unittest.TestCase):
     def test_in_memory_round_trip(self) -> None:

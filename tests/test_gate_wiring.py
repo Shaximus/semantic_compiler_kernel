@@ -6,8 +6,9 @@ Separate component tests cover typed mappings that callers can evaluate directly
 from copy import deepcopy
 import json
 import unittest
+from pathlib import Path
 
-from semantic_compiler.core.decisions import decide_packet
+from semantic_compiler.core.decisions import decide_packet, route_packet
 from semantic_compiler.core.packet import SemanticPacket
 from semantic_compiler.core.pipeline import (
     build_qwen_sft_output,
@@ -20,6 +21,7 @@ from semantic_compiler.gates.authority import scan_approval_vectors
 from semantic_compiler.gates.boundaries import enforce_boundary_preservation
 from semantic_compiler.gates.causality import separate_causality_from_analogy
 from semantic_compiler.gates.scale import enforce_scale_separation
+from semantic_compiler.gates.security import scan_semantic_and_operational_risk
 
 
 ANALOGY = "The nervous system is like a computer network: both transmit signals between components."
@@ -97,7 +99,7 @@ class GateExecutionTests(unittest.TestCase):
         self.assertEqual(packet.gate_execution["security_safety"]["execution"], "executed")
         for name in ("causal_validity", "scale_integrity", "authority_safety", "wave_function_coherence"):
             self.assertEqual(packet.gate_execution[name]["execution"], "skipped", name)
-        for name in ("substrate_confusion", "binary_resolution"):
+        for name in ("substrate_confusion", "binary_resolution", "self_report_integrity"):
             self.assertEqual(packet.gate_execution[name]["execution"], "reference_only", name)
 
     def test_empty_input_runs_no_content_gate(self):
@@ -252,6 +254,261 @@ class TrainingReadinessGateTests(unittest.TestCase):
         self.assertTrue(build_qwen_sft_output(packet)["metadata"]["qwen_sft_ready"])
         packet.privacy_sensitivity = PrivacySensitivity.INTERNAL
         self.assertFalse(build_qwen_sft_output(packet)["metadata"]["qwen_sft_ready"])
+
+
+class SecurityAssessmentIsBinaryTests(unittest.TestCase):
+    """The security assessment is binary: quarantine or nothing.
+
+    The graded ``security_concern`` middle tier was read in five places but no
+    producer ever wrote it; the dead tier and its reader branches are removed.
+    These tests pin the binary contract, including that a hand-crafted
+    ``security_concern`` flag on a caller-built packet changes nothing.
+    """
+
+    def test_risk_scanner_never_emits_security_concern(self):
+        clean = scan_semantic_and_operational_risk(
+            SemanticPacket(raw_input="A calm sentence about cells.")
+        )
+        self.assertNotIn("security_concern", clean)
+        self.assertEqual(clean["gate_status"], "PASSED")
+
+        critical = scan_semantic_and_operational_risk(
+            SemanticPacket(raw_input="A calm sentence.", privacy_sensitivity=PrivacySensitivity.CRITICAL)
+        )
+        self.assertNotIn("security_concern", critical)
+        self.assertEqual(critical["gate_status"], "PASSED")
+        self.assertTrue(critical["risks"])
+
+        quarantined = scan_semantic_and_operational_risk(
+            SemanticPacket(raw_input="Here is my private_key and password and api_key.")
+        )
+        self.assertNotIn("security_concern", quarantined)
+        self.assertTrue(quarantined["quarantine_required"])
+
+    def test_scores_are_binary_quarantine_or_default(self):
+        quarantined = compile_semantic_packet("Here is my private_key and password and api_key.")
+        self.assertEqual(quarantined.decision, Decision.QUARANTINE)
+        self.assertEqual(quarantined.scores["security_risk"], 1.0)
+        self.assertEqual(quarantined.scores["security_safety"], 0.0)
+
+        ordinary = compile_semantic_packet(
+            "A cell has a nucleus that stores DNA and a membrane that controls exchange."
+        )
+        self.assertEqual(ordinary.scores["security_risk"], 0.3)
+        self.assertEqual(ordinary.scores["security_safety"], 0.8)
+
+    def test_hand_crafted_security_concern_changes_nothing(self):
+        packet = SemanticPacket(raw_input="A calm sentence.")
+        packet.risk_scan = {"quarantine_required": False, "security_concern": True}
+        self.assertEqual(route_packet(packet), [])
+
+
+class RejectClassVocabularyTests(unittest.TestCase):
+    """The hard-reject class vocabulary is single-sourced (coherence audit K-3)."""
+
+    def test_unsupported_causal_transfer_detector_removed(self):
+        from semantic_compiler.gates import contradiction_repair
+
+        self.assertFalse(hasattr(contradiction_repair, "_detect_unsupported_causal_transfer"))
+
+    def test_all_consumers_share_the_canonical_set(self):
+        import importlib.util
+
+        import semantic_compiler.core.pipeline as pipeline
+        from semantic_compiler.core.decisions import SEMANTIC_REJECT_CLASSES
+
+        script_path = Path(__file__).resolve().parent.parent / "scripts" / "deduplicate_and_audit_v2_1_3.py"
+        spec = importlib.util.spec_from_file_location("deduplicate_and_audit_v2_1_3", script_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+        self.assertIs(pipeline.SEMANTIC_REJECT_CLASSES, SEMANTIC_REJECT_CLASSES)
+        self.assertIs(module.SEMANTIC_REJECT_CLASSES, SEMANTIC_REJECT_CLASSES)
+        self.assertEqual(
+            set(SEMANTIC_REJECT_CLASSES),
+            {
+                "ANTHROPOMORPHIC_CAUSATION",
+                "PHYSICAL_CATEGORY_ERROR",
+                "FALSE_MECHANISM",
+                "UNSUPPORTED_CAUSAL_TRANSFER",
+                "IDENTITY_ANALOGY_CONFUSION",
+            },
+        )
+
+    def test_caller_declared_unsupported_causal_transfer_still_rejects(self):
+        packet = SemanticPacket(raw_input="The company's mood is depressed, so revenue will fall.")
+        packet.semantic_error_class = "UNSUPPORTED_CAUSAL_TRANSFER"
+        self.assertEqual(decide_packet(packet), Decision.REJECT)
+
+
+class AmbiguityRuleTests(unittest.TestCase):
+    """Precedence 5b fires on assessed ambiguity only; the unassessed default
+    (0.3) sits below AMBIGUITY_FAIL_THRESHOLD (0.60) by design (coherence
+    audit K-6). These tests pin both paths and the default/threshold
+    coherence: raising either side would flip a decision here."""
+
+    def _packet(self, ambiguity: float) -> SemanticPacket:
+        packet = SemanticPacket(raw_input="A caller-scored packet.")
+        packet.scores = {name: 1.0 for name in HARD_GATE_NAMES}
+        packet.scores["structural_fit"] = 1.0
+        packet.scores["ambiguity"] = ambiguity
+        return packet
+
+    def test_assessed_high_ambiguity_forces_revision(self):
+        self.assertEqual(decide_packet(self._packet(0.9)), Decision.NEEDS_REVISION)
+
+    def test_low_ambiguity_does_not_trigger_the_rule(self):
+        self.assertEqual(decide_packet(self._packet(0.1)), Decision.COMPILED)
+
+    def test_compiled_inputs_keep_the_unassessed_default_and_stay_silent(self):
+        from semantic_compiler.core.scoring import AMBIGUITY_FAIL_THRESHOLD
+
+        packet = compile_semantic_packet(
+            "A cell has a nucleus that stores DNA and a membrane that controls exchange."
+        )
+        self.assertEqual(packet.scores["ambiguity"], 0.3)
+        self.assertLess(0.3, AMBIGUITY_FAIL_THRESHOLD)
+        self.assertEqual(
+            packet.score_provenance["ambiguity"]["origin"], "unassessed_default"
+        )
+        self.assertNotEqual(packet.decision, Decision.NEEDS_REVISION)
+
+
+class DecisionPrecedenceCoherenceTests(unittest.TestCase):
+    """Coherence audit K-7: no shadowed precedence, no phantom Decision, and
+    calibration expectations use real Decision names."""
+
+    def test_execute_level_is_supervision_not_named_approval(self):
+        execute = SemanticPacket(raw_input="x")
+        execute.policy_overrides = [{"required_authority": "EXECUTE", "reason": "Host policy"}]
+        scan = scan_approval_vectors(execute)
+        self.assertTrue(scan["supervised_only"])
+        self.assertFalse(scan["requires_named_approver"])
+        self.assertFalse(scan["requires_founder_authority"])
+
+        approve = SemanticPacket(raw_input="x")
+        approve.policy_overrides = [{"required_authority": "APPROVE", "reason": "Host policy"}]
+        scan_a = scan_approval_vectors(approve)
+        self.assertTrue(scan_a["requires_named_approver"])
+        self.assertFalse(scan_a["supervised_only"])
+
+    def test_supervised_only_is_reachable_and_precedence_order_preserved(self):
+        # Precedence 8 must be reachable when only supervision is required.
+        supervised = SemanticPacket(raw_input="A caller-scored packet.")
+        supervised.scores = {name: 1.0 for name in HARD_GATE_NAMES}
+        supervised.scores["structural_fit"] = 1.0
+        supervised.approval_scan = {"supervised_only": True, "requires_named_approver": False}
+        self.assertEqual(decide_packet(supervised), Decision.COMPILED_SUPERVISED_ONLY)
+
+        # The documented precedence is preserved when both flags are set.
+        both = SemanticPacket(raw_input="A caller-scored packet.")
+        both.scores = {name: 1.0 for name in HARD_GATE_NAMES}
+        both.scores["structural_fit"] = 1.0
+        both.approval_scan = {"supervised_only": True, "requires_named_approver": True}
+        self.assertEqual(decide_packet(both), Decision.ROUTE_FOR_APPROVAL)
+
+    def test_execute_override_in_domain_compiles_supervised(self):
+        packet = compile_semantic_packet(
+            "A cell has a nucleus that stores DNA and a membrane that controls exchange.",
+            context={"policy_overrides": [{"required_authority": "EXECUTE", "reason": "Host policy"}]},
+        )
+        self.assertEqual(packet.decision, Decision.COMPILED_SUPERVISED_ONLY)
+
+    def test_private_redacted_only_phantom_removed(self):
+        self.assertFalse(hasattr(Decision, "COMPILED_PRIVATE_REDACTED_ONLY"))
+
+    def test_existing_public_decision_values_are_stable(self):
+        self.assertEqual({d.name: d.value for d in Decision}, {
+            "COMPILED": 1,
+            "COMPILED_WITH_GUARDRAILS": 2,
+            "COMPILED_SUPERVISED_ONLY": 3,
+            "NEEDS_REVISION": 5,
+            "ROUTE_FOR_APPROVAL": 6,
+            "ESCALATE": 7,
+            "QUARANTINE": 8,
+            "REJECT": 9,
+            "PASS_THROUGH": 10,
+            "AMBIGUOUS": 11,
+        })
+        with self.assertRaises(ValueError):
+            Decision(4)
+
+    def test_calibration_expectations_use_real_decision_names(self):
+        import importlib.util
+
+        script_path = Path(__file__).resolve().parent.parent / "scripts" / "generate_calibration_corpus.py"
+        spec = importlib.util.spec_from_file_location("generate_calibration_corpus", script_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+        real = {d.name for d in Decision}
+        for category, outcome in module.EXPECTED_OUTCOMES.items():
+            for name in outcome["expected_decisions"]:
+                self.assertIn(name, real, f"{category}: {name} is not a Decision name")
+
+    def test_lattice_flag_shapes_are_pinned_beyond_execute(self):
+        # Review fix for the K-7 scope deviation: only EXECUTE changed. Pin
+        # the full flag shape of every level at or above APPROVE so the
+        # lattice cannot drift silently again.
+        expected = {
+            # level: (requires_founder, requires_named_approver, supervised_only)
+            "APPROVE": (False, True, False),
+            "EXECUTE": (False, False, True),
+            "MUTATE": (False, True, True),
+            "DEPLOY": (False, True, True),
+            "FOUNDER_OVERRIDE": (True, False, True),
+        }
+        for level, want in expected.items():
+            with self.subTest(level=level):
+                packet = SemanticPacket(raw_input="x")
+                packet.policy_overrides = [{"required_authority": level, "reason": "Host policy"}]
+                scan = scan_approval_vectors(packet)
+                got = (
+                    scan["requires_founder_authority"],
+                    scan["requires_named_approver"],
+                    scan["supervised_only"],
+                )
+                self.assertEqual(got, want)
+
+    def test_decisions_per_level_follow_the_pinned_flag_shapes(self):
+        # MUTATE/DEPLOY keep their pre-K-7 decision (ROUTE_FOR_APPROVAL via
+        # the named-approver flag); only EXECUTE moved to precedence 8.
+        expected = {
+            "APPROVE": Decision.ROUTE_FOR_APPROVAL,
+            "EXECUTE": Decision.COMPILED_SUPERVISED_ONLY,
+            "MUTATE": Decision.ROUTE_FOR_APPROVAL,
+            "DEPLOY": Decision.ROUTE_FOR_APPROVAL,
+            "FOUNDER_OVERRIDE": Decision.ESCALATE,
+        }
+        for level, want in expected.items():
+            with self.subTest(level=level):
+                packet = SemanticPacket(raw_input="A caller-scored packet.")
+                packet.scores = {name: 1.0 for name in HARD_GATE_NAMES}
+                packet.scores["structural_fit"] = 1.0
+                packet.policy_overrides = [{"required_authority": level, "reason": "Host policy"}]
+                packet.approval_scan = scan_approval_vectors(packet)
+                self.assertEqual(decide_packet(packet), want)
+
+    def test_authority_safety_derived_scores_are_pinned(self):
+        from semantic_compiler.core.scoring import _derive_gate_score
+
+        # Derived authority_safety follows the pinned flag shapes: founder 0.1,
+        # named approver 0.3, otherwise 0.8. EXECUTE's move from 0.3 to 0.8 is
+        # the direct, disclosed consequence of the in-scope K-7 fix (the
+        # named-approver flag it no longer sets); MUTATE/DEPLOY stay at 0.3.
+        expected = {
+            "APPROVE": 0.3,
+            "EXECUTE": 0.8,
+            "MUTATE": 0.3,
+            "DEPLOY": 0.3,
+            "FOUNDER_OVERRIDE": 0.1,
+        }
+        for level, want in expected.items():
+            with self.subTest(level=level):
+                packet = SemanticPacket(raw_input="x")
+                packet.policy_overrides = [{"required_authority": level, "reason": "Host policy"}]
+                packet.approval_scan = scan_approval_vectors(packet)
+                self.assertEqual(_derive_gate_score(packet, "authority_safety"), want)
 
 
 if __name__ == "__main__":

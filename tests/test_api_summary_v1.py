@@ -10,6 +10,8 @@ import pytest
 
 from semantic_compiler import compile_semantic_packet
 from semantic_compiler.api import SUMMARY_SCHEMA, compile_json, summary_v1
+from semantic_compiler.core.packet import SemanticPacket
+from semantic_compiler.core.pipeline import detect_category_errors
 from semantic_compiler.expansion.registry.loader import (
     TEMPLATE_DIR,
     _MEM_CACHE,
@@ -184,18 +186,20 @@ def test_summary_v1_keeps_category_error_and_omits_mapping() -> None:
     summary = summary_v1(packet)
     assert any(item["error"] == "PHYSICAL_CATEGORY_ERROR" for item in summary["category_errors"])
     assert all("mapping" not in item for item in summary["category_errors"])
-    # Separately exercise the typed-mapping serialization contract.
-    record = {
-        "mapping": {
-            "source": "opposites attract",
-            "target": "Moon's orbit",
-            "source_type": "symbolic",
-            "target_type": "physical",
-        },
-        "error": "SYMBOLIC_TO_PHYSICAL_CATEGORY_ERROR",
-        "detail": "Symbolic/metaphorical property applied as physical law.",
-    }
-    packet.category_errors = [record]
+    # Separately exercise the typed-mapping serialization contract through the
+    # real detector: a caller-declared causal mapping with typed endpoints is
+    # what detect_category_errors turns into a mapping-typed category error.
+    mapping_packet = SemanticPacket(raw_input="Opposites attract as a causal law.")
+    mapping_packet.fractal_mappings = [{
+        "source": "opposites attract",
+        "target": "Moon's orbit",
+        "source_type": "symbolic",
+        "target_type": "physical",
+        "mapping_class": "CAUSAL_MAPPING",
+        "declared_class": "CAUSAL_MAPPING",
+    }]
+    packet.category_errors = detect_category_errors(mapping_packet)
+    assert [item["error"] for item in packet.category_errors] == ["SYMBOLIC_TO_PHYSICAL_CATEGORY_ERROR"]
     summary = summary_v1(packet)
     assert summary["category_errors"] == [
         {
@@ -294,6 +298,37 @@ def test_summary_v1_everyday_no_target_decision_and_reasons(text: str) -> None:
     # Stage 3 no-target exit does not score the packet.
     assert summary["scores"] == {}
     assert text not in json.dumps(summary, default=str)
+
+
+def test_summary_v1_surfaces_tig_weights_when_they_carry_information() -> None:
+    # Testimony input: all four TIG weight fields surface (coherence audit K-5).
+    testimony_text = (
+        "In my experience, reward signal hijacking isolates nodes and disables "
+        "distributed feedback loops; corroborated by timestamped GitHub analytics logs."
+    )
+    tig = compile_json(testimony_text)["testimony_integrity"]
+    assert tig["is_testimony"] is True
+    assert tig["structural_weight"] == 1.0
+    assert tig["eligible_for_structural_gates"] is True
+    assert tig["can_establish_pattern_alone"] is True
+    assert tig["open_contradiction"] is False
+
+    # Non-testimony input with a structural pattern carries a non-default
+    # weight and must surface it too.
+    structural_text = (
+        "The router architecture is scale-invariant: every domain runs the same "
+        "invariant feedback loop over the substrate."
+    )
+    tig = compile_json(structural_text)["testimony_integrity"]
+    assert tig["is_testimony"] is False
+    assert tig["structural_weight"] == 0.4
+    assert tig["eligible_for_structural_gates"] is True
+
+    # Default-classified input keeps the compact default shape (no weight
+    # keys); the exact-shape test pins this for the stable everyday prompt.
+    tig = compile_json("The GPU is the weapon; support gems consume VRAM.")["testimony_integrity"]
+    assert "structural_weight" not in tig
+    assert "open_contradiction" not in tig
 
 
 def test_summary_v1_no_target_exact_shape_for_stable_everyday_prompt() -> None:

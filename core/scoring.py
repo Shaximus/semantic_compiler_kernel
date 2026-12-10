@@ -467,8 +467,6 @@ def score_packet(packet: Any) -> dict[str, float]:
         rs = getattr(packet, "risk_scan", None) or {}
         if rs.get("quarantine_required"):
             scores["security_risk"] = 1.0
-        elif rs.get("security_concern"):
-            scores["security_risk"] = 0.7
         if "security_risk" in scores:
             provenance["security_risk"] = _provenance_record(
                 scores["security_risk"], origin="rule_derived", method="risk_scan_rule",
@@ -559,8 +557,6 @@ def _derive_gate_score(packet: Any, gate_name: str) -> float:
         rs = packet.risk_scan
         if rs.get("quarantine_required"):
             return 0.0
-        if rs.get("security_concern"):
-            return 0.3
         return 0.8
 
     if gate_name == "measurement_integrity":

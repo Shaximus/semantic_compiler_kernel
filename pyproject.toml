@@ -8,9 +8,9 @@ version = "5.1.0"
 description = "Reflexion Semantic Compiler: evidence-conditioned semantic compilation, cross-domain invariants, schema-validated training data and governance reference checks"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "AGPL-3.0-or-later" }
+license = { text = "AGPL-3.0" }
 classifiers = [
-    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "License :: OSI Approved :: GNU Affero General Public License v3 (AGPLv3)",
     "Programming Language :: Python :: 3",
     "Operating System :: POSIX :: Linux",
     "Intended Audience :: Developers",

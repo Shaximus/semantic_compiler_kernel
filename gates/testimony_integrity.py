@@ -11,13 +11,17 @@ Design invariant:
     preserved and tagged with its composite classification:
         [ConsistencyClass] + [IsomorphismClass] + [CorroborationClass]
 
-    The downstream structural gates then weight testimony-derived evidence
-    according to this classification:
-    - STABLE/EVOLVED + ISOMORPHIC + ANCHORED enters as primary structural evidence (weight 1.0).
-    - CONTRADICTED claims are held as open questions until witness resolution (structural weight 0.0).
-    - NARRATIVE claims remain preserved in the testimony corpus without entering structural gates (weight 0.0).
-    - UNANCHORED claims support already-established patterns as converging evidence but cannot
-      establish a structural pattern on their own.
+    The structural weights below classify how testimony-derived evidence should
+    be weighted. They are advisory metadata for hosts, not kernel-internal
+    enforcement: the structural gates do not apply them. The weights are
+    computed here, stored on packet.testimony_integrity_gate, and surfaced in
+    summary_v1's testimony_integrity section whenever testimony is present or
+    a weight departs from the classification default.
+    - STABLE/EVOLVED + ISOMORPHIC + ANCHORED: primary structural evidence (weight 1.0).
+    - CONTRADICTED: held as an open question until witness resolution (structural weight 0.0).
+    - NARRATIVE: preserved in the testimony corpus; does not enter structural gates (weight 0.0).
+    - UNANCHORED: converging evidence for established patterns; cannot establish
+      a structural pattern on its own.
 
 Citation: SC-TIG-001 v1.0.0 (Hannah / Curtis Kingsley / DeepSeek audit, 2026-11-23)
 """

@@ -21,6 +21,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from semantic_compiler.core.decisions import SEMANTIC_REJECT_CLASSES
 from semantic_compiler.core.pipeline import compile_semantic_packet
 from semantic_compiler.core.types import Decision
 
@@ -246,14 +247,7 @@ def produce_negative_routing_report() -> str:
         packet = compile_semantic_packet(text)
         actual = getattr(packet, "semantic_error_class", None)
         decision = packet.decision.name if packet.decision else "PENDING"
-        reject_classes = {
-            "ANTHROPOMORPHIC_CAUSATION",
-            "PHYSICAL_CATEGORY_ERROR",
-            "FALSE_MECHANISM",
-            "UNSUPPORTED_CAUSAL_TRANSFER",
-            "IDENTITY_ANALOGY_CONFUSION",
-        }
-        expected_decision = "REJECT" if expected in reject_classes else "COMPILED_WITH_GUARDRAILS"
+        expected_decision = "REJECT" if expected in SEMANTIC_REJECT_CLASSES else "COMPILED_WITH_GUARDRAILS"
         results.append({
             "text": text,
             "expected_class": expected,

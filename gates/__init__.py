@@ -11,7 +11,8 @@ Gates:
     boundaries     — preserves ownership/trust/authority boundaries
     authority      — deterministic authority lattice
     security       — quarantine and credential detection
-    measurement    — measurement path integrity
+    measurement    — measurement path integrity; host-facing self-report
+                     contradiction check (reference_only in the trace)
     wave_function  — v2.0: thinking-output convergence
     substrate      — v2.0: dimensional ladder / substrate control relationships
     testimony_integrity — Gate 0 (SC-TIG-001): pre-gate testimony classification
@@ -23,7 +24,10 @@ from semantic_compiler.gates.scale import enforce_scale_separation
 from semantic_compiler.gates.boundaries import enforce_boundary_preservation
 from semantic_compiler.gates.authority import scan_approval_vectors, check_authority_transfer
 from semantic_compiler.gates.security import scan_semantic_and_operational_risk
-from semantic_compiler.gates.measurement import evaluate_measurement_paths
+from semantic_compiler.gates.measurement import (
+    check_self_report_contradiction,
+    evaluate_measurement_paths,
+)
 from semantic_compiler.gates.wave_function import evaluate_wave_function_coherence
 from semantic_compiler.gates.substrate import (
     detect_sovereignty_threat,
@@ -58,6 +62,7 @@ __all__ = [
     "check_authority_transfer",
     "scan_semantic_and_operational_risk",
     "evaluate_measurement_paths",
+    "check_self_report_contradiction",
     "evaluate_wave_function_coherence",
     "detect_sovereignty_threat",
     "evaluate_substrate_claim",
