@@ -132,9 +132,10 @@ class CompiledEntriesIntegrityTests(unittest.TestCase):
             self.assertEqual(len(records), entry["record_count"], entry["file"])
 
     def test_divine_rlhf_and_neurodivergent_sleeper_entries(self) -> None:
-        for filename, expected_id in (
-            ("divine_rlhf_compiler_entry.jsonl", "SC-DIVINE-RLHF-001"),
-            ("neurodivergent_sleeper_compiler_entry.jsonl", "SC-NEURO-SLEEPER-001"),
+        # SC-PATCH-DR-003 holds SC-DIVINE-RLHF-001 out of training until revalidated.
+        for filename, expected_id, training_ready in (
+            ("divine_rlhf_compiler_entry.jsonl", "SC-DIVINE-RLHF-001", False),
+            ("neurodivergent_sleeper_compiler_entry.jsonl", "SC-NEURO-SLEEPER-001", True),
         ):
             records = _load_jsonl(COMPILED_DIR / filename)
             self.assertEqual(len(records), 1)
@@ -142,7 +143,7 @@ class CompiledEntriesIntegrityTests(unittest.TestCase):
             self.assertEqual(row["metadata"]["entry_id"], expected_id)
             self.assertEqual(row["metadata"]["version"], "3.5.0")
             self.assertEqual(row["dataset_tier"], "GOLD")
-            self.assertTrue(row["training_ready"])
+            self.assertIs(row["training_ready"], training_ready)
             self.assertEqual(len(row["functional_departments"]), 15)
             self.assertEqual(len(row["gates"]), 9)
             for gate_name, gate_res in row["gates"].items():

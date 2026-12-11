@@ -20,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "calibration_output/compiled_entries"
 INCOMING = ROOT / "patches/incoming-20261201"
 NEW_IDS = ("SC-LU-ASHBORN-001", "SC-LU-YUTA-001")
+# Entries deliberately held out of training after the score baseline was recorded,
+# mapped to the patch that holds them. The baseline itself stays historical.
+TRAINING_HOLDS = {"SC-DIVINE-RLHF-001": "SC-PATCH-DR-003"}
 
 
 def read_entry(eid):
@@ -59,7 +62,12 @@ class IncomingProvenanceTests(unittest.TestCase):
         for eid, item in baseline["entries"].items():
             with self.subTest(entry=eid):
                 current = json.loads((ROOT / item["path"]).read_text(encoding="utf-8"))
-                self.assertEqual(score_projection(current), item["scoring"])
+                expected = dict(item["scoring"])
+                if eid in TRAINING_HOLDS:
+                    addenda = current["metadata"]["addenda"]
+                    self.assertIn(TRAINING_HOLDS[eid], [a["patch_id"] for a in addenda])
+                    expected["training_ready"] = False
+                self.assertEqual(score_projection(current), expected)
                 if "source_path" in item:
                     self.assertEqual(hashlib.sha256((ROOT / item["source_path"]).read_bytes()).hexdigest(), item["source_sha256"])
 
