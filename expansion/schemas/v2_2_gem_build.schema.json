@@ -83,7 +83,7 @@
       "required": ["check_id", "status", "reason", "values"],
       "properties": {
         "check_id": {"type": "string"},
-        "status": {"enum": ["PASS", "WARN", "FAIL", "SKIP"]},
+        "status": {"enum": ["PASS", "WARN", "FAIL", "SKIP", "N/A"]},
         "reason": {"type": "string"},
         "values": {"type": "object"}
       },

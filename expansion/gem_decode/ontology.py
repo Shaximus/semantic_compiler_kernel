@@ -150,14 +150,41 @@ _ENTRIES: tuple[ComponentEntry, ...] = (
         "MTP speculative drafting: additional units at reduced per-unit effectiveness (BUILD_017)",
         aliases=("gmp", "greater multiple projectiles support"),
         build_refs=("BUILD_017",),
-        note="net DPS gain only if accuracy holds — acceptance rate = accuracy rating; same breakpoint math",
+        note=(
+            "net DPS gain only if accuracy holds — acceptance rate = accuracy rating; "
+            "projectile count K obeys the MEASURED marginal-yield law "
+            "(throughput_law.marginal_yield_boundary): 4B optimum K=4, 27B optimum K=6, "
+            "both over-invert one step past it"
+        ),
+    ),
+    ComponentEntry(
+        "Arcane Surge Support", "Support gem",
+        "threshold-triggered temporary speculative-width / issue-rate buff",
+        aliases=("arcane surge", "arcane surge support"),
+        note=(
+            "FRG_ARCANE_SURGE_THRESHOLD_UPTIME: threshold MUST sit below typical "
+            "spend or the buff never uptimes and claimed K change is fiction"
+        ),
+    ),
+    ComponentEntry(
+        "Spell Echo Support", "Support gem",
+        "CUDA-graph replay of the decode microstep (shape-static in K)",
+        aliases=("spell echo", "spell echo support"),
+        note=(
+            "FRG_SPELL_ECHO_GRAPH_K: captured K must equal executed K; "
+            "changing GMP width without recapture is stale replay"
+        ),
     ),
     ComponentEntry(
         "MTP (multi-token prediction)", "Support gem",
         "Greater Multiple Projectiles support: drafts additional tokens at reduced per-token acceptance (BUILD_017)",
         aliases=("mtp", "multi-token prediction", "multi token prediction", "speculative decoding", "speculative decoder"),
         build_refs=("BUILD_017", "BUILD_008"),
-        note="net throughput gain only if the acceptance rate holds",
+        note=(
+            "net throughput gain only if the acceptance rate holds; width K is governed by "
+            "the measured round-cost law T_round(K) = t_fixed + t_step*K (throughput_law), "
+            "NOT by a flat acceptance threshold — production optimum runs at 51-56% acceptance"
+        ),
         trigger_engine=True,
     ),
     ComponentEntry(
@@ -186,9 +213,23 @@ _ENTRIES: tuple[ComponentEntry, ...] = (
         build_refs=("BUILD_009",),
     ),
     ComponentEntry(
+        "Blood Magic Support", "Support gem",
+        "pay persistent residency from host RAM instead of VRAM (alternate ledger)",
+        aliases=("blood magic", "blood magic support"),
+        note=(
+            "FRG_BLOOD_MAGIC: V_used and H_used stay separate. On this stack "
+            "KV offload is a false floor, not Blood Magic (LI-02 MEASURED REJECTED). "
+            "Failure mode false_capacity: host tokens counted as Discipline reserve"
+        ),
+    ),
+    ComponentEntry(
         "expert compression / quantization", "Support gem",
         "quantization runtime support: capacity-for-precision trade (BUILD_008)",
-        aliases=("expert compression", "quantization", "quantization runtime", "compression"),
+        # 'decompression' is a deliberate strong alias: the decompression kernel
+        # is the cost side of the same capacity-for-precision trade (Omni-Trigger
+        # build sheet §4.1 adjudicated it load-bearing). 'compression' alone is
+        # weak — context compression is not weight quantization (§1.2 row 38).
+        aliases=("expert compression", "quantization", "quantization runtime", "compression", "decompression"),
         build_refs=("BUILD_008",),
     ),
     ComponentEntry(
@@ -237,9 +278,22 @@ _ENTRIES: tuple[ComponentEntry, ...] = (
     ),
     ComponentEntry(
         "system prompt / doctrine", "Aura",
-        "Discipline aura: behavior, tone, boundaries",
-        aliases=("system prompt", "doctrine", "discipline"),
+        "doctrine aura: behavior, tone, boundaries",
+        aliases=("system prompt", "doctrine"),
         scope="behavior, tone, boundaries",
+    ),
+    ComponentEntry(
+        "Discipline", "Aura",
+        "resident KV/VRAM headroom reserve: admit_concurrency_max = floor(gpu_kv_pool_tokens / max_model_len)",
+        aliases=("discipline",),
+        note=(
+            "founder canon FRG_DISCIPLINE_RESIDENT_KV_001 (measured boundary cases both sides, "
+            "LI-02 2026-08-02): reserve is only reserve if the execution surface can address it — "
+            "host-offloaded KV under vLLM 0.24 FLASHINFER+spec-decode is a false floor, not Blood Magic. "
+            "Earlier ontology revisions aliased 'discipline' to system prompt / doctrine; "
+            "superseded by the measured mapping."
+        ),
+        scope="KV/VRAM headroom, admission control",
     ),
     ComponentEntry(
         "Semantic Compiler", "Aura",
@@ -396,7 +450,11 @@ _ENTRIES: tuple[ComponentEntry, ...] = (
         "Dying Sun", "Flask",
         "auxiliary compute fan-out: +2 full speculative trajectories converging on one verifier",
         aliases=("dying sun",),
-        note="breakpoint: effective fan-out = MIN(draft, verifier, network, scheduler, memory, merge bandwidth)",
+        note=(
+            "breakpoint: effective fan-out = MIN(draft, verifier, network, scheduler, "
+            "memory, merge bandwidth); extra-K compose with GMP must still sit at/under "
+            "the marginal-yield boundary (dying_sun_gmp_overinvert)"
+        ),
         proxy_compute=True,
     ),
     ComponentEntry(
@@ -470,33 +528,201 @@ _LAYER_OVERRIDES: dict[tuple[str, str], str] = {
 }
 
 
-def lookup_component(name: str, layer: Optional[str] = None) -> Optional[ComponentEntry]:
-    """Resolve a component name (either dialect) to its ontology entry.
+# ---------------------------------------------------------------------------
+# Evidence-graded fallback matching
+#
+# The raw-substring fallback this replaces produced audited force-fits on the
+# Omni-Trigger 50-component inventory (moe-precognition/docs/
+# BUILD_SHEET_OMNI_TRIGGER_AURABOT.md §1.2, 2026-08-02): 'mana' matched inside
+# "ma-nager" -> Mana flask; generic single-token aliases ('model', 'verifier',
+# 'memory', 'compression', 'qwen') claimed slots on long descriptive names;
+# and a longest-key tie-break sent "confidence-gated prefetch scheduler" to
+# the scheduler aura because 'scheduler' (9 chars) beat 'prefetch' (8).
+# 7 of 20 raw matches had to be demoted to NOVEL by hand.
+#
+# This matcher encodes that adjudication:
+#   - aliases match at TOKEN boundaries only (contiguous phrase, or ordered
+#     subsequence for multi-token aliases), with singular/plural folding —
+#     'mana' can no longer hit 'manager';
+#   - WEAK aliases (generic tokens) never win a fallback match; they still
+#     resolve as exact whole-name lookups, and they still count as rival
+#     candidates so a name they appear in cannot be silently claimed by an
+#     equally weak signal from another entry;
+#   - when two distinct entries tie, the lookup returns None (NOVEL) and the
+#     candidates are preserved for audit — per gem_forge's NOVEL-effect
+#     protection ("never force-fit") — unless the caller's ``layer`` context
+#     singles one candidate out.
+# ---------------------------------------------------------------------------
+
+# Generic tokens demoted by the build-sheet adjudication (rows 18, 29, 38, 39,
+# 49, 50 and the 'qwen' draft-vs-verifier ambiguity of rows 4-5).
+_WEAK_ALIASES: frozenset[str] = frozenset(
+    {"model", "verifier", "memory", "qwen", "compression"}
+)
+
+# Unchanged from the substring era: keys shorter than this ('mtp', 'gmp',
+# 'coc', 'bcc', 'i9'...) resolve as exact whole-name matches only.
+_MIN_FALLBACK_KEY_LEN = 4
+
+
+def _fold_token(token: str) -> str:
+    """Singular/plural fold so 'receipts' matches 'receipt' (and cospri's -> cospri)."""
+    if token.endswith("'s"):
+        return token[:-2]
+    if len(token) >= _MIN_FALLBACK_KEY_LEN and token.endswith("s"):
+        return token[:-1]
+    return token
+
+
+def _fold_tokens(text: str) -> tuple[str, ...]:
+    return tuple(_fold_token(t) for t in text.split())
+
+
+@dataclass(frozen=True)
+class LookupCandidate:
+    """One audited fallback match: kept in the record even when demoted."""
+
+    entry: ComponentEntry
+    matched_key: str
+    score: int      # matched token count
+    kind: str       # "PHRASE" | "SUBSEQUENCE"
+    weak: bool      # weak aliases can veto rivals but never win
+
+
+@dataclass(frozen=True)
+class LookupResult:
+    """Graded lookup outcome; ``candidates`` preserves the audit trail."""
+
+    entry: Optional[ComponentEntry]
+    grade: str      # "EXACT" | "PHRASE" | "SUBSEQUENCE" | "AMBIGUOUS" | "NONE"
+    candidates: tuple[LookupCandidate, ...] = ()
+
+
+_KEY_INDEX: tuple[tuple[str, tuple[str, ...], "ComponentEntry", bool], ...] = tuple(
+    (key, _fold_tokens(key), entry, key in _WEAK_ALIASES)
+    for key, entry in _LOOKUP.items()
+    if len(key) >= _MIN_FALLBACK_KEY_LEN
+)
+
+
+def _token_matches(name_token: str, key_token: str) -> bool:
+    """Whole-token equality, plus the version-suffix form of a model family.
+
+    'qwen' matches 'qwen3.5' (remainder starts with a digit or '.') because
+    the spec dialect writes model names as versioned tokens. 'mana' does NOT
+    match 'manager' (remainder 'ger') — the audited force-fit stays dead.
+    """
+    if name_token == key_token:
+        return True
+    if name_token.startswith(key_token):
+        rest = name_token[len(key_token):]
+        return rest[0].isdigit() or rest[0] == "."
+    return False
+
+
+def _phrase_at_boundaries(name_tokens: tuple[str, ...], key_tokens: tuple[str, ...]) -> bool:
+    span = len(key_tokens)
+    if span == 0 or span > len(name_tokens):
+        return False
+    return any(
+        all(
+            _token_matches(name_tokens[i + j], key_tokens[j])
+            for j in range(span)
+        )
+        for i in range(len(name_tokens) - span + 1)
+    )
+
+
+def _ordered_subsequence(name_tokens: tuple[str, ...], key_tokens: tuple[str, ...]) -> bool:
+    position = 0
+    for key_token in key_tokens:
+        while position < len(name_tokens) and not _token_matches(name_tokens[position], key_token):
+            position += 1
+        if position == len(name_tokens):
+            return False
+        position += 1
+    return True
+
+
+def _fallback_candidates(name_tokens: tuple[str, ...]) -> list[LookupCandidate]:
+    best_by_entry: dict[str, LookupCandidate] = {}
+    for key, key_tokens, entry, weak in _KEY_INDEX:
+        if _phrase_at_boundaries(name_tokens, key_tokens):
+            kind = "PHRASE"
+        elif len(key_tokens) >= 2 and _ordered_subsequence(name_tokens, key_tokens):
+            kind = "SUBSEQUENCE"
+        else:
+            continue
+        candidate = LookupCandidate(entry, key, len(key_tokens), kind, weak)
+        current = best_by_entry.get(entry.canonical)
+        if (
+            current is None
+            or (not candidate.weak, candidate.score) > (not current.weak, current.score)
+        ):
+            best_by_entry[entry.canonical] = candidate
+    return sorted(
+        best_by_entry.values(),
+        key=lambda c: (not c.weak, c.score, c.matched_key),
+        reverse=True,
+    )
+
+
+def lookup_component_detailed(name: str, layer: Optional[str] = None) -> LookupResult:
+    """Graded resolve of a component name; preserves demoted candidates for audit.
 
     When ``layer`` (the parsed section layer, e.g. "Flask") is given,
-    layer-context overrides are applied first so position-dependent
-    components resolve to the role they actually play in this build.
+    layer-context overrides apply first, and layer agreement breaks
+    candidate ties (a support-gem-position 'prefetch scheduler' is the
+    expert-precognition support, not the scheduler aura).
     """
     normalized = _norm(name)
     if not normalized:
-        return None
+        return LookupResult(None, "NONE")
     if layer is not None:
         override = _LAYER_OVERRIDES.get((normalized, layer))
         if override is not None:
-            return _LOOKUP[_norm(override)]
+            return LookupResult(_LOOKUP[_norm(override)], "EXACT")
     entry = _LOOKUP.get(normalized)
     if entry is not None:
-        return entry
-    # Substring fallback: the spec may decorate a canonical name
-    # ("RTX PRO 6000 target model verified execution").
-    matches = [
-        (len(key), e) for key, e in _LOOKUP.items()
-        if len(key) >= 4 and (key in normalized or normalized in key)
+        return LookupResult(entry, "EXACT")
+
+    candidates = _fallback_candidates(_fold_tokens(normalized))
+    if not candidates:
+        return LookupResult(None, "NONE")
+    if layer is not None:
+        in_layer = [c for c in candidates if c.entry.layer == layer]
+        if in_layer:
+            candidates = in_layer
+
+    # Layer corroboration promotes a weak alias: a weak token plus an
+    # agreeing declared position ("verifier: Qwen3.5-27B dense" in active-
+    # skill position) is two independent signals. The audited force-fits
+    # were all BARE lookups of long inventory names — no layer context.
+    strong = [
+        c for c in candidates
+        if not c.weak or (layer is not None and c.entry.layer == layer)
     ]
-    if matches:
-        matches.sort(key=lambda m: m[0], reverse=True)
-        return matches[0][1]
-    return None
+    if not strong:
+        # Weak-only evidence never claims a slot (rows 18, 38, 39, 49, 50).
+        return LookupResult(None, "NONE", tuple(candidates))
+    top = strong[0]
+    rivals = [c for c in candidates if c.entry.canonical != top.entry.canonical]
+    if rivals and max(c.score for c in rivals) >= top.score:
+        # Two distinct entries with equal evidence: never force-fit (row 16).
+        return LookupResult(None, "AMBIGUOUS", tuple(candidates))
+    return LookupResult(top.entry, top.kind, tuple(candidates))
+
+
+def lookup_component(name: str, layer: Optional[str] = None) -> Optional[ComponentEntry]:
+    """Resolve a component name (either dialect) to its ontology entry.
+
+    Exact alias/canonical matches (and Flask-position layer overrides)
+    resolve as before. Fallback matching is evidence-graded: token-boundary
+    phrase/subsequence hits with weak-alias demotion and ambiguity refusal —
+    a wrong slot is strictly worse than no slot. Use
+    :func:`lookup_component_detailed` to see demoted candidates.
+    """
+    return lookup_component_detailed(name, layer=layer).entry
 
 
 LAYER_ORDER = ("Equipment", "Active skill", "Support gem", "Aura", "Anointment", "Flask")
