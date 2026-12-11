@@ -1,386 +1,101 @@
-# Semantic Compiler Kernel — AGENTS.md
+# Semantic Compiler Kernel: agent guide
 
-## Project Overview
+The kernel turns natural language into a typed, gated semantic packet, with
+cross-domain mappings, scores, a decision and schema-validated dataset rows.
+Scores are uncalibrated: treat them as structural readings, not as evidence.
 
-**Semantic Compiler Kernel** is a semantic compilation and isomorphism-analysis pipeline that converts raw natural language into structured, schema-validated training data for language-model fine-tuning. It implements the Reflexion Semantic Compiler specification with evidence-conditioned cross-domain semantic compilation.
+Counts and versions change, so this file names where to look instead of copying
+them:
 
-**Current Version:** 3.0.0 (canon freeze, 2026-07-23)
+| Fact | Source of truth |
+|---|---|
+| Compiler version | `COMPILER_VERSION` in `core/packet.py`; must match `pyproject.toml` |
+| Dataset schema version | `SCHEMA_VERSION` in `core/dataset.py`; files in `schemas/` |
+| Enums (decisions, modes, tiers, claim types) | `core/types.py` |
+| Domain templates | `expansion/templates/*.yaml` |
+| Compiled entries | `calibration_output/compiled_entries/manifest.json` |
+| What changed | `CHANGELOG.md` |
+| Release claims | `docs/RELEASE_STATUS.md` |
 
-**Technology Stack:**
-- Python 3.10+
-- setuptools (pyproject.toml packaging)
-- jsonschema, PyYAML
-- pytest for testing
+`schemas/*_DRAFT.schema.json` is unreleased. Do not emit rows against it.
 
-## What It Does
+## Setup and tests
 
-1. **Extraction** — skeleton (actors/objects), relationships, claims, evidence, frames
-2. **Semantic IR** — normalized intermediate representation
-3. **Gates** — security, boundaries, causality, measurement, corpus completeness, contradiction repair, missing-organ scope
-4. **Scoring** — mapping quality, assessment coverage, isomorphism quality
-5. **Dataset export** — schema-validated JSONL for SFT/DPO/contrastive training
-
-### V2.2 Expansion — Medical-Ontology System Decompression
-
-The `expansion/` layer adds system decompression: given a `SemanticPacket`, `expansion.decompress()` reconstructs the whole system the input describes, diagnoses its failure modes in medical-ontology terms, and advises on treatment.
-
-- **16 domain templates** (`expansion/templates/`, via `expansion.registry`) — biology, computation, construction, corporate, ecology, economic, environmental, evolutionary, government, informational, law, medical, military, organizational, reflexion, social
-- **Pathology taxonomy** (`expansion.pathology`) — structural pathologies (boundary_breach, cancer, autoimmune, prompt_injection, data_corruption, ...) mapped to medical diagnoses
-- **Isomorphism overlay** (`expansion.isomorphism`) — universal functional graph with coverage ratios
-- **Reconstruction** (`expansion.reconstruction`) — missing-component inference by cross-domain analogy
-- **Architecture advisor** (`expansion.advisor`) — diagnosis, prescriptions, architecture improvements, resilience training, prognosis
-
-### V2.2 Expansion — Corpus Mapping and Mission Readiness
-
-Multi-document corpus mapping into a cross-document **invariant registry**:
-
-- **Corpus orchestration** (`expansion.corpus`) — `compile_corpus()` accepts document paths, `(doc_id, text, metadata)` tuples, or dicts; chunks long documents paragraph/section-aware; aggregates corpus-level reports with invariant registries
-- **Evidence tiers** (`expansion.evidence_tiers`) — five mission-facing tiers
-- **Counter-mapping** (`expansion.counter_mapping`) — attach real disconfirmations to mappings
-- **Derivation order** (`expansion.derivation_order`) — per-claim event log
-- **Verdict translation** (`expansion.verdicts`) — HOLDS / STRAINS / UNRESOLVED
-
-### Gem → Inference Executable Translation (`expansion.gem_decode`)
-
-Decompiles Path of Exile build specifications into inference-architecture build sheets:
-
-```python
-from semantic_compiler.expansion import decode_build
-
-result = decode_build(
-    "verifier: MiniMax M2.5; draft: Qwen draft; supports: MTP K=5, vLLM",
-    params={"draft_rate": 4000, "verifier_acceptance_capacity": 5000},
-)
-print(result.sheet)     # founder-readable build sheet
-print(result.verdict)   # HOLDS | STRAINS | UNRESOLVED
-```
-
-### Gem Forge (`expansion.gem_forge`)
-
-All-gem inference translation over a pinned, hash-verified corpus with multi-gem composite synthesis and NOVEL-effect protection.
-
-## Project Structure
-
-```
-semantic_compiler/
-├── __init__.py              # Package root, exports compile_semantic_packet and types
-├── core/                    # Core compilation pipeline (frozen V2.1.3)
-│   ├── __init__.py
-│   ├── audit.py             # Audit record building
-│   ├── dataset.py           # Logos V2.1 dataset row exporter
-│   ├── decisions.py         # Decision engine logic
-│   ├── packet.py            # SemanticPacket dataclass
-│   ├── pipeline.py          # Master compilation pipeline (8-stage pipeline)
-│   ├── scoring.py           # Quality scoring machinery
-│   ├── semantic_ir.py       # Typed intermediate representation
-│   └── types.py             # All enums and type definitions
-├── extraction/              # LLM-extraction operations (skeleton, claims, etc.)
-│   ├── __init__.py
-│   ├── claims.py            # classify_claim_types
-│   ├── constraints.py       # extract_declared_constraints
-│   ├── evidence.py          # extract_evidence_inventory, bayesian_coherence
-│   ├── frames.py            # detect_source_frames, infer_target_systems
-│   ├── provenance.py        # Provenance tracking
-│   ├── relationships.py     # extract_relationships
-│   └── skeleton.py          # extract_structural_skeleton, build_semantic_ir
-├── gates/                   # Hard semantic gates (cannot be averaged away)
-│   ├── __init__.py
-│   ├── authority.py         # scan_approval_vectors, authority lattice
-│   ├── binary_resolution.py # Binary resolution gate
-│   ├── boundaries.py        # enforce_boundary_preservation
-│   ├── causality.py         # separate_causality_from_analogy
-│   ├── contradiction_repair.py # detect_and_repair_contradictions
-│   ├── corpus_completeness.py # Missing organ detection
-│   ├── measurement.py       # evaluate_measurement_paths
-│   ├── scale.py             # enforce_scale_separation
-│   ├── security.py          # scan_semantic_and_operational_risk
-│   ├── substrate.py         # detect_sovereignty_threat (dimensional ladder)
-│   └── wave_function.py     # evaluate_wave_function_coherence (v2.0)
-├── modes/                   # Operating modes
-│   ├── __init__.py
-│   ├── coherence.py         # evaluate_coherence
-│   ├── defense_pathology.py # Defense pathology mode
-│   └── reality_orientation.py # apply_reality_orientation
-├── registry/                # Term registry and mappings
-│   ├── __init__.py
-│   ├── buildcraft.py        # BUILDCRAFT_MAPPINGS (PoE → compute ontology)
-│   ├── cosmological_constants.py
-│   ├── isomorphism_table.py # Universal department mappings
-│   ├── negative_samples.py  # Negative test samples
-│   ├── rules.py             # Compiler rules
-│   ├── terms.py             # Term registry
-│   └── universal_departments.py
-├── translation/             # Cross-domain translation
-│   ├── __init__.py
-│   ├── buildcraft.py        # resolve_buildcraft_mappings, structural_resolver
-│   ├── fractal.py           # map_fractal_similarity, identify_missing_departments
-│   └── structural_resolver.py # Two-layer relation-aware resolver
-├── expansion/               # V2.2 expansion modules (medical-ontology decomposition)
-│   ├── __init__.py          # decompress(), decode_build(), gem_forge exports
-│   ├── advisor/             # Advice generation
-│   ├── corpus.py            # Multi-document corpus orchestration
-│   ├── counter_mapping.py   # Disconfirmation tracking
-│   ├── derivation_order.py  # Per-claim derivation event logging
-│   ├── evidence_tiers.py    # Five-tier evidence classification
-│   ├── gem_decode/          # Gem → inference executable translation
-│   │   ├── __init__.py
-│   │   ├── archetypes.py
-│   │   ├── checks.py
-│   │   ├── parser.py
-│   │   ├── schema.py
-│   │   └── translator.py
-│   ├── gem_forge/           # Bidirectional PoE gem / LLM component synthesis
-│   │   ├── __init__.py
-│   │   ├── corpus.py
-│   │   ├── forge.py
-│   │   ├── models.py
-│   │   ├── taxonomy.py
-│   │   └── translator.py
-│   ├── isomorphism/         # Universal functional graph overlay
-│   ├── ontology/            # Ontology modules
-│   ├── pathology/           # Pathology detection and taxonomies
-│   ├── reconstruction/      # Missing component inference
-│   ├── registry/            # Domain template registry
-│   ├── schema/              # V2.2 schema validators
-│   ├── skill_decompression.py # Rx /skill decompression mode
-│   ├── templates/           # 16 domain JSON templates
-│   └── verdicts.py          # HOLDS / STRAINS / UNRESOLVED translation
-├── scripts/                 # Corpus generation and freeze artifacts
-│   ├── build_decompression_calibration.py
-│   ├── build_gem_corpus_snapshot.py
-│   ├── decode_build_demo.py
-│   ├── deduplicate_and_audit_v2_1_3.py
-│   ├── evaluate_missing_organ.py
-│   ├── generate_calibration_corpus.py
-│   ├── generate_release_candidate_corpus.py
-│   ├── generate_v2_1_3_freeze_artifacts.py
-│   └── quarantine_disputed_cases_v2_1_3.py
-├── schemas/                 # JSON schemas
-│   └── logos_semantic_training_sample_v2_1.schema.json
-├── tests/                   # Test suite (216 tests)
-│   ├── __init__.py
-│   ├── expansion/           # Expansion module tests
-│   ├── test_*_*.py          # Individual test files
-├── calibration_output/      # Generated corpora and reports
-└── pyproject.toml           # Package configuration
-```
-
-## Build and Install
+Python 3.10+. The repository root *is* the `semantic_compiler` package.
 
 ```bash
-# Install in editable mode
-pip install -e .
-
-# Install with test dependencies
-pip install -e ".[test]"
-```
-
-## Running Tests
-
-```bash
-# Full test suite (pytest)
+pip install -e ".[test,mcp]"
 python -m pytest tests -q
-
-# unittest discovery (unittest-style subset)
 python -m unittest discover
-
-# Run specific test file
-python -m pytest tests/test_my_test.py -v
-
-# Run expansion tests only
-python -m pytest tests/expansion -v
 ```
 
-### Test Organization
+CI (`.github/workflows/ci.yml`) runs both commands on Python 3.10 to 3.13 and
+verifies the built distribution. `main` is protected: open a pull request and
+wait for the `test` check.
 
-- **Core tests:** `tests/test_*.py` (unittest-style)
-- **Expansion tests:** `tests/expansion/test_*.py` (pytest-style function tests)
-- Total: 216 tests (82 unittest, 134 pytest)
+In a git worktree, an editable install still resolves to the main checkout, so
+tests would silently run the wrong code. `scripts/run_tests_worktree.sh` avoids
+this; its interpreter path is specific to the maintainer's machine.
 
-## Key APIs
+## Layout
 
-### Core Compilation
+| Path | Purpose |
+|---|---|
+| `core/` | Pipeline, packet, types, scoring, decisions, dataset export |
+| `extraction/` | Skeleton, claims, evidence, frames, relationships |
+| `gates/` | Semantic gates; a hard failure is not averaged away by scores |
+| `modes/`, `translation/` | Operating modes; buildcraft and fractal mapping |
+| `registry/` | Terms, rules, isomorphism tables, correspondence checks |
+| `expansion/` | Decompression, routing, elevator, corpus, organ assessment |
+| `expansion/gem_decode/`, `expansion/gem_forge/` | Path of Exile builds to inference architectures |
+| `sov_trade/` | SC-SOV-TRADE-001 reference; not production-certified |
+| `api.py`, `cli.py`, `mcp_server.py` | `summary_v1` facade, `semantic-compiler`, `semantic-compiler-mcp` |
+| `compat.py` | Re-exports `compile_semantic_packet`; fixes belong in `core/` |
+| `calibration_output/` | Corpora, reports and release manifests |
+
+## Main APIs
 
 ```python
 from semantic_compiler import compile_semantic_packet
-
-packet = compile_semantic_packet(
-    input_text="Your input text here",
-    context={
-        "source_type": "transcript",
-        "origin": "user_session",
-        "trust_level": "DIRECT",
-    },
-    requested_mode="AUTO",  # or specific CompilerMode
-)
-```
-
-### Expansion Decompression
-
-```python
-from semantic_compiler.expansion import decompress
-
-model = decompress(packet)
-# Returns: domain, components, relationships, pathology_profile, reconstruction, advisor
-```
-
-### Gem Decode (PoE → Inference)
-
-```python
-from semantic_compiler.expansion import decode_build
-
-result = decode_build(
-    "verifier: MiniMax M2.5; draft: Qwen draft; supports: MTP K=5",
-    params={"draft_rate": 4000, "verifier_acceptance_capacity": 5000},
-)
-```
-
-### Corpus Compilation
-
-```python
+from semantic_compiler.api import compile_json
+from semantic_compiler.expansion import decompress, decode_build
 from semantic_compiler.expansion.corpus import compile_corpus
-
-report = compile_corpus([
-    "doc1.md",
-    ("doc2", "raw text", {"evidence_tier": "PRIMARY_RECORD"}),
-])
-```
-
-### Buildcraft Resolution
-
-```python
+from semantic_compiler.expansion.organs import assess_system
 from semantic_compiler.translation import resolve_buildcraft_mappings
 
-mappings = resolve_buildcraft_mappings(
-    "PCIe slots are weapon slots; the GPU is the weapon"
-)
+text = "The nervous system routes signals like a network routes packets."
+
+packet = compile_semantic_packet(text, context={"source_type": "transcript"}, mode="AUTO")
+summary = compile_json(text)            # compact summary_v1; omits raw input by default
+model = decompress(packet)              # dict: domain, components, pathology_profile, advisor, ...
+organs = assess_system("An agent with tools and no sandbox.", family="AUTO")
+report = compile_corpus([("doc1", text, {"evidence_tier": "PRIMARY_RECORD"})])
+sheet = decode_build("verifier: MiniMax M2.5; draft: Qwen draft; supports: MTP K=5, vLLM")
+maps = resolve_buildcraft_mappings("PCIe slots are weapon slots; the GPU is the weapon")
 ```
 
-## Type System (`core/types.py`)
+Use `assess_system` to look for missing components. `decompress` cannot find
+them: it compares a template with itself. `assess_system` is lexical, so
+`MISSING` means unobserved, not absent.
 
-### Enumerations
+## Pipeline
 
-| Enum | Purpose |
-|------|---------|
-| `ClaimType` | 21 claim types: OBSERVATION, MEASUREMENT, ANALOGY, METAPHOR, COSMOLOGICAL_CLAIM, etc. |
-| `RelationshipType` | 25 relationship types: CAUSES, CORRELATES_WITH, FRACTAL_MAPS_TO, etc. |
-| `ScaleType` | 13 scale layers: QUANTUM, CELLULAR, COMPONENT → COSMOLOGICAL |
-| `AuthorityType` | 12 authority levels: NONE → FOUNDER_OVERRIDE |
-| `CompilerMode` | 16 operating modes including AUTO, UNIVERSAL_DECOMPRESSION, REGULATED_REALITY_ORIENTATION |
-| `Decision` | 8 decision outcomes: COMPILED, QUARANTINE, REJECT, etc. |
-| `DatasetTier` | Quality tiers: BRONZE, SILVER, GOLD, DIAMOND, DIAMOND_PLUS, REJECT |
-| `FunctionalDepartment` | 15 universal departments: PROCESSOR, SECURITY, STORAGE, etc. |
+`core/pipeline.py`: (1) classify the source and run the testimony gate,
+(2) evidence, (3) semantic IR, (4) structural translation, (5) hard gates,
+(6) adversarial reasoning, (7) governance, (8) human-readable outputs,
+(9) score and decide, (10) audit. The security scan runs before the Stage 3
+early exit. Early exits carry no routing packet.
 
-### Key Dataclasses
+## Rules for changes
 
-- `SemanticPacket` — The main packet flowing through the pipeline
-- `SemanticIR` — Typed intermediate representation
-- `TypedClaim`, `TypedEntity`, `TypedRelationship` — Typed semantic units
-- `ScaleTransform` — Scale transformation record
-- `TemporaryElevation` — Authority elevation protocol
-
-## Semantic Gates
-
-All gates in `gates/` are **hard gates** — failures cannot be averaged away by soft scores:
-
-1. **causality** — separates causation from analogy
-2. **scale** — enforces scale separation
-3. **boundaries** — preserves ownership/trust/authority boundaries
-4. **authority** — deterministic authority lattice
-5. **security** — quarantine and credential detection
-6. **measurement** — measurement path integrity
-7. **wave_function** — thinking-output convergence (v2.0)
-8. **substrate** — dimensional ladder / substrate control (v2.0)
-9. **contradiction_repair** — detects and repairs semantic errors
-10. **corpus_completeness** — missing functional department detection
-
-## Pipeline Stages (`core/pipeline.py`)
-
-The master pipeline executes in 10 stages:
-
-1. **Initialization** — Packet creation, mode resolution
-2. **Evidence** — Evidence inventory, constraints, unknowns, bayesian coherence
-3. **Semantic IR** — Frame detection, target inference, SIR construction
-4. **Structural Translation** — Skeleton extraction, relationship mapping, fractal mappings
-5. **Hard Gates** — Causality, scale, boundaries, measurement, wave function, substrate
-6. **Adversarial Reasoning** — Contradictions, category errors, negative tests, hidden variables
-7. **Governance** — Risk scan, approval scan, routing
-8. **Human-Readable Outputs** — Literal, public, executive translations
-9. **Coherence Verification** — Coherence composite scoring
-10. **Score and Decide** — Final scoring, decision, routing
-
-## Schema Versions
-
-| Schema | Location | Description |
-|--------|----------|-------------|
-| V2.1.0 | `schemas/logos_semantic_training_sample_v2_1.schema.json` | Core dataset row schema |
-| V2.2.0 | `expansion/schemas/v2_2_system_model.schema.json` | Decompression system model |
-| V2.2.0 | `expansion/schemas/v2_2_invariant_registry.schema.json` | Corpus invariant registry |
-| V2.2.0 | `expansion/gem_decode/schema.py` | Gem build record |
-| V2.1.3 | Frozen core version (core/, extraction/, gates/, registry/) |
-
-## Calibration Artifacts
-
-Location: `calibration_output/`
-
-| Artifact | Path |
-|----------|------|
-| V3.0.0 Release Manifest | `RELEASE_MANIFEST_V3_0_0.json` |
-| V2.1.3 Known Limitations | `KNOWN_LIMITATIONS_V2_1_3.md` |
-| V2.2 Decompression Corpus | `decompression_calibration_v2_2.jsonl` |
-| V2.2 Calibration Report | `DECOMPRESSION_CALIBRATION_REPORT_V2_2.md` |
-| DPO Diagnostic Registry | `DPO_DIAGNOSTIC_REGISTRY.json` |
-| Missing Organ Evaluation | `MISSING_ORGAN_LABELED_BENCHMARK.md` |
-
-## Key Conventions
-
-### Code Style
-
-- Python 3.10+ type hints with `from __future__ import annotations`
-- `@unique` enum pattern for all categorizations
-- Dataclasses for compound structures
-- Docstrings cite Reflexion spec sections
-
-### Testing
-
-- Unit tests in `tests/` and `tests/expansion/`
-- Both unittest and pytest styles used
-- Expansion tests are pytest-style functions
-- Core tests are unittest-style
-
-### Versioning
-
-- Core pipeline frozen at V2.1.3
-- Expansion modules at V2.2
-- Current release V3.0.0
-
-### Security Rules
-
-- Default-deny for external training (`qwen_sft_ready = false` until explicitly approved)
-- Privacy sensitivity levels: PUBLIC, INTERNAL, SENSITIVE, CRITICAL
-- Sensitive packets are redacted in training outputs
-- Hard gate failures trigger REJECT or QUARANTINE decisions
-
-## Scripts Usage
-
-```bash
-# Generate calibration corpus
-python scripts/generate_calibration_corpus.py
-
-# Build decompression calibration
-python scripts/build_decompression_calibration.py
-
-# Run gem decode demo
-python scripts/decode_build_demo.py
-
-# Generate V2.1.3 freeze artifacts
-python scripts/generate_v2_1_3_freeze_artifacts.py
-```
-
-## Key References
-
-- `core/types.py` — All type definitions with spec citations
-- `core/pipeline.py` — Master pipeline with stage documentation
-- `core/semantic_ir.py` — Intermediate representation schema
-- `core/dataset.py` — Logos V2.1 dataset exporter implementation
-- `expansion/__init__.py` — V2.2 decompression public API
+- The V2.1.0/V3.0.0 freeze is lifted. Every layer is live.
+- Editing a compiled entry means updating its `bytes` and `sha256` in the
+  compiled-entries manifest. Tests check both.
+- Entries with `training_ready: false` are held on purpose. Do not flip one to
+  make a test pass.
+- `gates/security.py` quarantines credential vocabulary as well as
+  credential-shaped values. Never copy matched secrets into reports.
+- Sensitive packets stay redacted in training output, and external training use
+  is denied by default.
+- This repository is public. Keep secrets and private-repository details out.
+- Use atomic commits (`feat:`, `fix:`, `docs:`, `test:`) and run the tests first.
