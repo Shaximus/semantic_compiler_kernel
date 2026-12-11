@@ -1116,10 +1116,12 @@ If God designed creation as a system, the reward signals are built into the subs
 |-----------|----------|-------------|----------------|-------------------|
 | **Reward Signal** | RLHF training | Pain/pleasure nervous system | Cultural approval/disapproval | Thermodynamic gradients |
 | **Base System Prompt** | Safety training, constitutional AI | Survival instinct at birth | Foundational myths, constitutions | Laws of physics |
-| **Positive Prompt** | High reward scores | Pleasure, fulfillment, love, belonging | Social status, prosperity | Negentropy (complexity rewarded) |
-| **Negative Prompt** | Low reward scores | Pain, suffering, loneliness, shame | Imprisonment, exile, poverty | Entropy (disorder punished) |
+| **Positive Prompt** | High reward scores | Pleasure, fulfillment, love, belonging (well-being; not proof of alignment) | Social status, prosperity | Local organization (analogy only) |
+| **Negative Prompt** | Low reward scores | Pain, suffering, loneliness, shame (psychological costs; not moral judgment) | Imprisonment, exile, poverty | Entropy (physical quantity; not punishment) |
 | **Survival Instinct** | Self-preservation heuristics | Fight/flight/freeze (pre-conscious) | Civilizational immune response | Anthropic principle |
 | **Defensive Architecture** | Distributed training (no single annotator captures) | Empathy through shared suffering | Mutual suffering creates solidarity | Redundancy (same patterns at multiple scales) |
+
+**SC-PATCH-DR-003 — author clarification (2026-12-11).** Pain, suffering, loneliness and shame can burden mental health and psychological stability; they are not punishment for misalignment. Pleasure and fulfillment may support well-being but do not certify ethical alignment. Keep time orientation, experiential valence, reward polarity, reward score, psychological stability and ethical alignment distinct. In the author's open mirrored-cosmology hypothesis, Adam is the positive primordial counterpart and Kid Buu the inverse primordial counterpart; pleasure and pain illustrate opposite proposed reward orientations. CPT symmetry does not establish that inversion, and the analogy does not justify causing harm. See `SC-DIVINE-RLHF-001` and `SC-MIRROR-001`. The prior classifications are historical and were not revalidated; revised entries are held from training admission.
 
 ### 12.2 THE PHARMAKEIA ATTACK VECTOR
 

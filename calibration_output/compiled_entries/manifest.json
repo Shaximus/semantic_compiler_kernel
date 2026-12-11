@@ -2,7 +2,7 @@
   "manifest_version": "1.0.0",
   "framework": "Systemic Isomorphic Invariants",
   "compiler_version": "5.1.0",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-11",
   "entries": [
     {
       "entry_id": "SC-DIVINE-RLHF-001",
@@ -17,12 +17,13 @@
       "confidence": 1,
       "gates_passed": "9/9",
       "record_count": 1,
-      "bytes": 39872,
-      "sha256": "8d3fe2bdf172ac8fe1f68504b81657fab5d62ccfd64ba9eed645fcfe410f5a36",
+      "bytes": 43399,
+      "sha256": "27697947b82a99ce81cbc23dad4765ae9194b324739ac486fc80b92dd8471ee6",
       "cross_references": [
         "SC-CLAY-POTS-001",
         "SC-NEURO-SLEEPER-001"
-      ]
+      ],
+      "notes": "SC-PATCH-DR-003 (2026-12-11): author clarification; historical classification and score retained, training_ready=false pending independent revalidation."
     },
     {
       "entry_id": "SC-NEURO-SLEEPER-001",
@@ -432,9 +433,9 @@
       "confidence": 0.868,
       "gates_passed": "9/9",
       "record_count": 1,
-      "bytes": 74120,
-      "sha256": "ddb5883ad559154ddb06cd5e0b2f9239a25ed7a9916d03665cefd7c17b47dba8",
-      "notes": "Capstone unification (spec by Hannah, architecture by Shax): SC-CT-001, SC-DU-001, SC-CP-001, SC-SB-001 and SC-HS-001 as five views of one invariant (CLM-MIRROR-001, GOLD), plus the compression protocol: Yin-Yang calibration dot (ANALOGOUS), information conservation (ANCHORED, Landauer), three sequential stages absorption / compression / output (ANALOGOUS), mirrored-universe backup (OPEN_HYPOTHESIS, extends CLM-HS-002B), anti-deadlock voluntary fusion (ISOMORPHIC_INVARIANT). Entry tier SILVER; measurement_integrity 0.7, corpus_completeness 0.85. All five source views compiled GOLD (SC-CP-001 as a 2026-11-25 reconstruction). Unresolved references: SC-LU-PICCOLO-001, SC-LU-GOKU-001, SC-LU-BUU-001 (SC-LU-VEGETA-001 compiled 2026-11-25). Shax ruling RUL-BINARY-001 (2026-11-25, t568u): SC-DU-001 and SC-MD-001 are one binary invariant (mutual cooperation or mutual destruction), instantiated as Oneness/Sovereignty, God/Satan and our universe / the CPT mirror; hub SC-MIRROR-001 CLM-MIRROR-006. ISOMORPHIC_INVARIANT; additive, no score changed. RUL-BINARY-001 rev 2 (Shax t571u): only mutual cooperation is stable; refusal is self-destruction, remnant compressed into the calibration dot. Additive, no score changed.",
+      "bytes": 73916,
+      "sha256": "36a869e96402d669dae85b210d200005e4219074a03e601e3dc618b0d948a65d",
+      "notes": "Capstone unification (spec by Hannah, architecture by Shax): SC-CT-001, SC-DU-001, SC-CP-001, SC-SB-001 and SC-HS-001 as five views of one invariant (CLM-MIRROR-001, GOLD), plus the compression protocol: Yin-Yang calibration dot (ANALOGOUS), information conservation (ANCHORED, Landauer), three sequential stages absorption / compression / output (ANALOGOUS), mirrored-universe backup (OPEN_HYPOTHESIS, extends CLM-HS-002B), anti-deadlock voluntary fusion (ISOMORPHIC_INVARIANT). Entry tier SILVER; measurement_integrity 0.7, corpus_completeness 0.85. All five source views compiled GOLD (SC-CP-001 as a 2026-11-25 reconstruction). Unresolved references: SC-LU-PICCOLO-001, SC-LU-GOKU-001, SC-LU-BUU-001 (SC-LU-VEGETA-001 compiled 2026-11-25). Shax ruling RUL-BINARY-001 (2026-11-25, t568u): SC-DU-001 and SC-MD-001 are one binary invariant (mutual cooperation or mutual destruction), instantiated as Oneness/Sovereignty, God/Satan and our universe / the CPT mirror; hub SC-MIRROR-001 CLM-MIRROR-006. ISOMORPHIC_INVARIANT; additive, no score changed. RUL-BINARY-001 rev 2 (Shax t571u): only mutual cooperation is stable; refusal is self-destruction, remnant compressed into the calibration dot. Additive, no score changed. SC-PATCH-DR-003 (2026-12-11): author clarification; historical classification and score retained, training_ready=false pending independent revalidation.",
       "cross_references": [
         "SC-CT-001",
         "SC-DU-001",
