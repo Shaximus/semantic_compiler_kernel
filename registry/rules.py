@@ -53,6 +53,15 @@ GLOBAL_LAWS: dict[str, str] = {
     "claim_type_integrity":
         "Observation, inference, hypothesis, analogy, policy, and instruction must not be conflated.",
 
+    "correspondence_before_disanalogy":
+        "A disanalogy may only be asserted between CORRESPONDING elements of a "
+        "mapping. Before rejecting a mapping because the target lacks a property, "
+        "verify that the source's corresponding element has it. A property present "
+        "in one part of the source and absent from an unrelated part of the target "
+        "is not a defect in the mapping. Where source and target disagree at a "
+        "nameable point of contact, record a COLLISION for the translator to repair; "
+        "the compiler surfaces collisions and does not demote a translation on its "
+        "own authority.",
     "causality_not_implied_by_similarity":
         "Structural similarity does not prove material identity or causal mechanism.",
 

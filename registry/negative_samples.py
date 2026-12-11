@@ -278,6 +278,136 @@ CORPUS_GAP_NEGATIVE_SAMPLES: list[NegativeSample] = [
 # --- end swarm additions (corpus_mapping_2026-07-24) ---
 
 
+# ---------------------------------------------------------------------------
+# BLACK-HOLE-CONTAINMENT FAMILY — collision record (Curtis Kingsley)
+#
+# The family (COSMO_011..COSMO_017 in isomorphism_table.py) maps VM sandbox /
+# container escape onto black hole containment as a FORCE-BALANCE claim
+# (corrected brief 2026-08-22): gravity is the containment mechanic, escape is
+# a force exceeding that binding, and neither boundary has agency. The
+# privilege-escalation component collides with the target domain at one named
+# point of contact; per the compiler's role, the author is the translator and
+# the compiler surfaces collisions for repair — it does not demote a
+# translation on its own authority. This record names the collision.
+# ---------------------------------------------------------------------------
+BLACKHOLE_CONTAINMENT_NEGATIVE_SAMPLES: list[NegativeSample] = [
+    NegativeSample(
+        sample_id="NEG_015",
+        category="translation_collision_no_outward_traversal",
+        description=(
+            "COLLISION: black-hole 'escape' = privilege escalation (a process "
+            "acquiring host-level execution rights). Point of contact: the "
+            "guest-acts-on-host end-state has no black-hole counterpart."
+        ),
+        raw_input=(
+            "The black hole escapes its own containment the way a sandboxed "
+            "process escalates to host privilege."
+        ),
+        why_it_fails=(
+            "Named collision point: privilege escalation's defining end-state is "
+            "that the confined process itself ends up executing on the substrate "
+            "— the interior actor relocates its action to the host while the "
+            "container persists. The black-hole side has no counterpart for that "
+            "end-state: classically nothing traverses outward from within the "
+            "horizon; semiclassically the outward flux originates at the "
+            "boundary, and even unitarity-preserving accounts return scrambled "
+            "correlations in exterior radiation, never an interior entity acting "
+            "on the exterior; and evaporation ends with the container dissolving, "
+            "not with the guest running on the host. The shared word 'escape' "
+            "does not supply this traversal mechanism or end-state. NOTE: an "
+            "earlier revision rejected this component on the ground 'a black "
+            "hole has no agency' — that premise was defective: the source-side "
+            "container (a sandbox) has no agency either; agency belongs to the "
+            "escaping process, and the author's claim was force-balance, not "
+            "black-hole agency. The collision stands on the traversal/end-state "
+            "ground above, not on agency."
+        ),
+        violated_law="causality_not_implied_by_similarity",
+        source=(
+            "blackhole_containment_family (Curtis Kingsley); corrected brief "
+            "2026-08-22 — collision surfaced for repair by the translator"
+        ),
+        positive_alternative=(
+            "Repair route: the containment-and-breach content is carried by the "
+            "accepted members — COSMO_011 (one-way boundary), COSMO_015 "
+            "(containment as binding mechanic), COSMO_016 (threshold escape, "
+            "valid outside the horizon), and COSMO_017 (containment model "
+            "believed complete, breached by a mechanism outside its own "
+            "description — the historical 1915/1974 anchor). None requires the "
+            "guest-acts-on-host end-state. If that end-state is essential to the "
+            "intended claim, the translation needs a target with an actual "
+            "outward traversal, which the black-hole side does not supply."
+        ),
+        confidence=0.9,
+    ),
+]
+# --- end black-hole-containment additions ---
+
+
+# ---------------------------------------------------------------------------
+# GEOPHYSICS <-> POLITICAL-STRUCTURE FAMILY — rejected form (Curtis Kingsley,
+# translator; family POLI_001..POLI_005 in registry/political_separation.py).
+#
+# The family's accepted members carry the accumulation/accommodation/
+# construction structure with the schedule refutation as a mandatory
+# companion (POLI_005). The FORECAST form — reading the mapping as a timing
+# or outcome prediction about a real polity — is rejected outright: it
+# imports a claim the source domain itself falsified, and it breaks the
+# family's political-neutrality requirement. Per NEG_015's lesson, the
+# rejection ground is checked between corresponding elements: the schedule
+# claim fails IN THE SOURCE (prospective tests), so its absence from the
+# target is not the defect — its USE anywhere is.
+# ---------------------------------------------------------------------------
+POLITICAL_SEPARATION_NEGATIVE_SAMPLES: list[NegativeSample] = [
+    NegativeSample(
+        sample_id="NEG_016",
+        category="political_forecast_overclaim",
+        description=(
+            "Reading the plate-tectonics/secession mapping as a forecast: "
+            "'grievance has accumulated for decades in <polity>, therefore "
+            "rupture is imminent/inevitable'"
+        ),
+        raw_input=(
+            "Pressure has been building in <polity> for decades; by the "
+            "tectonic mapping, secession is now imminent."
+        ),
+        why_it_fails=(
+            "Two independent failures. (1) The timing inference is refuted in "
+            "the SOURCE domain: the seismic gap hypothesis failed prospective "
+            "statistical tests (Kagan & Jackson 1991; Rong et al. 2003) and "
+            "the Parkfield prediction window missed by eleven years (Bakun et "
+            "al. 2005) — storage gives the size of the eventual invoice, not "
+            "the due date, even for rock. Importing the schedule claim into a "
+            "domain with weaker statistics and a non-conserved store (actors "
+            "can demobilise; rock cannot) is strictly less defensible. "
+            "(2) Attaching the mapping to a named real polity converts a "
+            "structural analogy into a political forecast, violating the "
+            "family's neutrality requirement: structure only, no outcome "
+            "prediction for any real polity. The correspondence gate was "
+            "applied: the schedule property fails on the SOURCE side, so this "
+            "is a defect in the claim's use, not a disanalogy between "
+            "corresponding elements."
+        ),
+        violated_law="calibrated_uncertainty",
+        source=(
+            "political_separation family (translator: Curtis Kingsley); "
+            "research/nature_ontology/03_fault_mechanics.md §0, §4; mandatory "
+            "companion POLI_005"
+        ),
+        positive_alternative=(
+            "Quote the budget structure only, and only with its companion: "
+            "retrieve via get_political_mapping_with_companions('POLI_001'), "
+            "which returns POLI_001 together with POLI_005's refutation of "
+            "the schedule claim. State 'accumulation continues under "
+            "un-accommodated forcing' with no date, no 'overdue', no named "
+            "live polity."
+        ),
+        confidence=0.9,
+    ),
+]
+# --- end political-separation additions ---
+
+
 class NegativeSampleRegistry:
     """Registry of known bad mappings and category errors."""
 
@@ -287,6 +417,12 @@ class NegativeSampleRegistry:
             self._samples[sample.sample_id] = sample
         # Swarm corpus-gap additions (corpus_mapping_2026-07-24) load with defaults.
         for sample in CORPUS_GAP_NEGATIVE_SAMPLES:
+            self._samples[sample.sample_id] = sample
+        # Black-hole-containment family rejected component (Curtis Kingsley).
+        for sample in BLACKHOLE_CONTAINMENT_NEGATIVE_SAMPLES:
+            self._samples[sample.sample_id] = sample
+        # Political-separation family rejected forecast form (Curtis Kingsley).
+        for sample in POLITICAL_SEPARATION_NEGATIVE_SAMPLES:
             self._samples[sample.sample_id] = sample
 
     def register(self, sample: NegativeSample) -> None:

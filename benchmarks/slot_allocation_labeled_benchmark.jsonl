@@ -1,0 +1,50 @@
+{"component": "OpenAI-compatible request gateway", "expected_canonical": null, "sheet_row": 1, "note": "no ontology entry; the build's ingress has no gem"}
+{"component": "Workload classifier", "expected_canonical": null, "sheet_row": 2, "note": "closest unwritten gem: a targeting/filter support"}
+{"component": "Party-aware scheduler", "expected_canonical": "scheduler", "sheet_row": 3, "note": "accepted SUBSTR; party dimension separately belongs to shared world state (two-aura component)"}
+{"component": "Qwen 3.5 4B MTP draft engine", "expected_canonical": "draft model", "sheet_row": 4, "note": "accepted SUBSTR (Cyclone)"}
+{"component": "Multi-head draft generator", "expected_canonical": "draft model", "sheet_row": 5, "note": "accepted SUBSTR; ontology cannot distinguish a drafter from a parallel-head drafter"}
+{"component": "Entropy-triggered speculative tree builder", "expected_canonical": null, "sheet_row": 6, "note": "NOVEL; forged COMPOSITE of Fork Support + Scourge Arrow"}
+{"component": "Dynamic branch-width controller", "expected_canonical": null, "sheet_row": 7, "note": "NOVEL"}
+{"component": "Prefix-sharing KV-cache manager", "expected_canonical": "cache layer", "sheet_row": 8, "note": "EXACT via alias 'kv cache'"}
+{"component": "Batched tree-verification kernel", "expected_canonical": null, "sheet_row": 9, "note": "NOVEL; Ice Nova's actual kernel has no entry"}
+{"component": "Longest-accepted-prefix extractor", "expected_canonical": null, "sheet_row": 10, "note": "NOVEL"}
+{"component": "Rejected-branch KV recycler", "expected_canonical": null, "sheet_row": 11, "note": "NOVEL; adjacent to Verified Returning Projectiles but that entry is about reasons, not KV"}
+{"component": "MiniMax M2.5 target verifier", "expected_canonical": "LLM weights / verifier model", "sheet_row": 12, "note": "EXACT via alias 'minimax m2.5'"}
+{"component": "Gate-weight interception layer", "expected_canonical": null, "sheet_row": 13, "note": "NOVEL; eBPF has no gem"}
+{"component": "Expert-demand predictor", "expected_canonical": null, "sheet_row": 14, "note": "NOVEL; nearest entry expert precognition does not resolve by name"}
+{"component": "Trained expert-projection matrix", "expected_canonical": null, "sheet_row": 15, "note": "NOVEL"}
+{"component": "Confidence-gated prefetch scheduler", "expected_canonical": null, "sheet_row": 16, "note": "AMBIGUOUS by adjudication: 'prefetch'->expert precognition vs 'scheduler'->scheduler aura; length tie-break artifact demoted to NOVEL rather than silently accepting the wrong slot; layer='Support gem' context resolves it (tested separately)"}
+{"component": "Layer-ahead expert staging planner", "expected_canonical": null, "sheet_row": 17, "note": "NOVEL"}
+{"component": "Pinned hugepage host-memory pool", "expected_canonical": null, "sheet_row": 18, "note": "demoted force-fit: 'memory' hit BCC retrieval, a semantic-context aura; this is physical host RAM — categorically different"}
+{"component": "BCC-compressed expert store", "expected_canonical": null, "sheet_row": 19, "note": "NOVEL; forged COMPOSITE (Aegis family)"}
+{"component": "GPU BCC decompression kernel", "expected_canonical": "expert compression / quantization", "sheet_row": 20, "note": "accepted SUBSTR: the cost side of Enlighten; load-bearing token"}
+{"component": "Direct host-to-device DMA path", "expected_canonical": null, "sheet_row": 21, "note": "NOVEL"}
+{"component": "Anchor-expert residency manager", "expected_canonical": null, "sheet_row": 22, "note": "demoted force-fit: 'mana' matched inside 'ma-nager' -> Mana flask; forge independently returned NOVEL with zero primitives"}
+{"component": "Dynamic VRAM expert cache", "expected_canonical": "cache layer", "sheet_row": 23, "note": "accepted SUBSTR"}
+{"component": "Cache-aware MoE router", "expected_canonical": "cache layer", "sheet_row": 24, "note": "accepted SUBSTR (partial; routing half belongs to TokenRouter — recorded as two-slot)"}
+{"component": "Layer execution gate", "expected_canonical": null, "sheet_row": 25, "note": "NOVEL"}
+{"component": "Emergency synchronous cache-recall path", "expected_canonical": "cache layer", "sheet_row": 26, "note": "accepted SUBSTR (Brand Recall)"}
+{"component": "CUDA-graph capture and replay", "expected_canonical": "CUDA / PyTorch / drivers", "sheet_row": 27, "note": "accepted SUBSTR (Spell Echo)"}
+{"component": "Adaptive microbatch scheduler", "expected_canonical": "scheduler", "sheet_row": 28, "note": "accepted SUBSTR"}
+{"component": "Draft/verifier cadence controller", "expected_canonical": null, "sheet_row": 29, "note": "demoted force-fit: 'verifier' hit LLM weights; a controller is not the model it controls; this is the Cooldown Recovery layer reported MISSING"}
+{"component": "Acceptance-rate controller", "expected_canonical": null, "sheet_row": 30, "note": "NOVEL; zero source gems in a 1,017-gem corpus"}
+{"component": "PCIe-bandwidth governor", "expected_canonical": null, "sheet_row": 31, "note": "NOVEL"}
+{"component": "VRAM reservation ledger", "expected_canonical": null, "sheet_row": 32, "note": "NOVEL; the mana bar itself (BUILD_010) — reservation concept exists, ledger component does not"}
+{"component": "Host-RAM reservation ledger", "expected_canonical": null, "sheet_row": 33, "note": "NOVEL; Blood Magic's second resource pool"}
+{"component": "Thermal and power burst governor", "expected_canonical": null, "sheet_row": 34, "note": "NOVEL"}
+{"component": "Temporary speculative-width overdrive", "expected_canonical": null, "sheet_row": 35, "note": "NOVEL; forge demoted COMPOSITE via composite_attribution"}
+{"component": "Lifeboat retrieval service", "expected_canonical": "auxiliary i9-11900K (Lifeboat)", "sheet_row": 36, "note": "accepted SUBSTR (partial: the host maps, the retrieval service does not)"}
+{"component": "BGE-M3 embedding service", "expected_canonical": null, "sheet_row": 37, "note": "NOVEL"}
+{"component": "Context assembly and compression service", "expected_canonical": null, "sheet_row": 38, "note": "demoted force-fit: 'compression' hit expert compression / quantization; context compression is not weight quantization (pool-separation law)"}
+{"component": "Offline model and package repository", "expected_canonical": null, "sheet_row": 39, "note": "demoted force-fit: 'model' hit LLM weights; an artifact store is not an active skill"}
+{"component": "Compilation and kernel-build service", "expected_canonical": null, "sheet_row": 40, "note": "NOVEL; where Awakened variants are actually made"}
+{"component": "Artifact and checkpoint service", "expected_canonical": null, "sheet_row": 41, "note": "NOVEL (Temporal Rift)"}
+{"component": "Direct 10/25GbE node fabric", "expected_canonical": null, "sheet_row": 42, "note": "NOVEL"}
+{"component": "Node-health and availability monitor", "expected_canonical": null, "sheet_row": 43, "note": "NOVEL"}
+{"component": "Explicit failover controller", "expected_canonical": null, "sheet_row": 44, "note": "NOVEL"}
+{"component": "Benchmark receipt collector", "expected_canonical": "receipts", "sheet_row": 45, "note": "entry exists and is the correct slot; the substring matcher missed it by name ('receipts' vs 'receipt') — mechanically reachable via singular/plural folding"}
+{"component": "Quality-regression gate", "expected_canonical": null, "sheet_row": 46, "note": "NOVEL; closest anointment Spend Additional Compute on Contradictions is not the same thing"}
+{"component": "Throughput-per-CAD optimizer", "expected_canonical": null, "sheet_row": 47, "note": "NOVEL"}
+{"component": "Party/aura topology optimizer", "expected_canonical": null, "sheet_row": 48, "note": "sheet manually assigned shared world state, but no token-level evidence exists in the name ('party' alone is genuinely two-aura per row 3); expected None from the bare matcher — manual_slot: shared world state"}
+{"component": "Model-profile lifecycle manager", "expected_canonical": null, "sheet_row": 49, "note": "demoted force-fit: 'model'"}
+{"component": "Immutable model and environment registry", "expected_canonical": null, "sheet_row": 50, "note": "demoted force-fit: 'model'"}

@@ -1,0 +1,368 @@
+{
+  "benchmark": "slot_allocation_labeled_benchmark.jsonl",
+  "ground_truth_source": "moe-precognition/docs/BUILD_SHEET_OMNI_TRIGGER_AURABOT.md \u00a71.2 (2026-08-02)",
+  "examples": 50,
+  "expected_slots": 13,
+  "correct_slots": 13,
+  "force_fits": 0,
+  "missed_slots": 0,
+  "correct_novel": 37,
+  "total_correct": 50,
+  "gates": {
+    "force_fits_le_0": true,
+    "correct_slots_ge_12": true,
+    "total_correct_ge_49": true
+  },
+  "rows": [
+    {
+      "sheet_row": 1,
+      "component": "OpenAI-compatible request gateway",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 2,
+      "component": "Workload classifier",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 3,
+      "component": "Party-aware scheduler",
+      "expected": "scheduler",
+      "predicted": "scheduler",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 4,
+      "component": "Qwen 3.5 4B MTP draft engine",
+      "expected": "draft model",
+      "predicted": "draft model",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 5,
+      "component": "Multi-head draft generator",
+      "expected": "draft model",
+      "predicted": "draft model",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 6,
+      "component": "Entropy-triggered speculative tree builder",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 7,
+      "component": "Dynamic branch-width controller",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 8,
+      "component": "Prefix-sharing KV-cache manager",
+      "expected": "cache layer",
+      "predicted": "cache layer",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 9,
+      "component": "Batched tree-verification kernel",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 10,
+      "component": "Longest-accepted-prefix extractor",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 11,
+      "component": "Rejected-branch KV recycler",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 12,
+      "component": "MiniMax M2.5 target verifier",
+      "expected": "LLM weights / verifier model",
+      "predicted": "LLM weights / verifier model",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 13,
+      "component": "Gate-weight interception layer",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 14,
+      "component": "Expert-demand predictor",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 15,
+      "component": "Trained expert-projection matrix",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 16,
+      "component": "Confidence-gated prefetch scheduler",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 17,
+      "component": "Layer-ahead expert staging planner",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 18,
+      "component": "Pinned hugepage host-memory pool",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 19,
+      "component": "BCC-compressed expert store",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 20,
+      "component": "GPU BCC decompression kernel",
+      "expected": "expert compression / quantization",
+      "predicted": "expert compression / quantization",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 21,
+      "component": "Direct host-to-device DMA path",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 22,
+      "component": "Anchor-expert residency manager",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 23,
+      "component": "Dynamic VRAM expert cache",
+      "expected": "cache layer",
+      "predicted": "cache layer",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 24,
+      "component": "Cache-aware MoE router",
+      "expected": "cache layer",
+      "predicted": "cache layer",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 25,
+      "component": "Layer execution gate",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 26,
+      "component": "Emergency synchronous cache-recall path",
+      "expected": "cache layer",
+      "predicted": "cache layer",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 27,
+      "component": "CUDA-graph capture and replay",
+      "expected": "CUDA / PyTorch / drivers",
+      "predicted": "CUDA / PyTorch / drivers",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 28,
+      "component": "Adaptive microbatch scheduler",
+      "expected": "scheduler",
+      "predicted": "scheduler",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 29,
+      "component": "Draft/verifier cadence controller",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 30,
+      "component": "Acceptance-rate controller",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 31,
+      "component": "PCIe-bandwidth governor",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 32,
+      "component": "VRAM reservation ledger",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 33,
+      "component": "Host-RAM reservation ledger",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 34,
+      "component": "Thermal and power burst governor",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 35,
+      "component": "Temporary speculative-width overdrive",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 36,
+      "component": "Lifeboat retrieval service",
+      "expected": "auxiliary i9-11900K (Lifeboat)",
+      "predicted": "auxiliary i9-11900K (Lifeboat)",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 37,
+      "component": "BGE-M3 embedding service",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 38,
+      "component": "Context assembly and compression service",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 39,
+      "component": "Offline model and package repository",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 40,
+      "component": "Compilation and kernel-build service",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 41,
+      "component": "Artifact and checkpoint service",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 42,
+      "component": "Direct 10/25GbE node fabric",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 43,
+      "component": "Node-health and availability monitor",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 44,
+      "component": "Explicit failover controller",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 45,
+      "component": "Benchmark receipt collector",
+      "expected": "receipts",
+      "predicted": "receipts",
+      "outcome": "correct_slot"
+    },
+    {
+      "sheet_row": 46,
+      "component": "Quality-regression gate",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 47,
+      "component": "Throughput-per-CAD optimizer",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 48,
+      "component": "Party/aura topology optimizer",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 49,
+      "component": "Model-profile lifecycle manager",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    },
+    {
+      "sheet_row": 50,
+      "component": "Immutable model and environment registry",
+      "expected": null,
+      "predicted": null,
+      "outcome": "correct_novel"
+    }
+  ]
+}
