@@ -1,3 +1,15 @@
+# ==============================================================================
+# WARNING — GAME NUMBERS ARE NOT SYSTEMIC INVARIANTS OR INFERENCE LIMITS
+# Caps, durations, cooldowns, counts, and percentages from Path of Exile are
+# game-balance inventions. They are NEVER systemic invariants and NEVER
+# inference limits. Only the INTERACTION is mapped (what multiplies, adds,
+# converts, gates, caps-in-principle, excludes, requires, amortizes, stages).
+# Every real limit is measured on hardware and labeled [measured]/[reported]/[predicted].
+# Examples:
+#   - Lightning Rod max count (e.g. 10) -> WRONG: concurrency cap 10; RIGHT: batch amortization, measure cap [measured].
+#   - Skill duration (e.g. 20 s) -> WRONG: 20 s KV TTL; RIGHT: bounded retention, measure turn gaps [measured].
+#   - Reservation % (e.g. 50% aura) -> WRONG: 50% VRAM cap; RIGHT: finite-pool reservation, budget GiB/tokens [measured].
+# ==============================================================================
 domain: poe_chaos_inoculation
 version: 1.1
 description: >-
@@ -88,7 +100,7 @@ invariants:
   - "the keystone is one trade: maximum life becomes 1 and the character becomes immune to chaos damage, with neither half available alone (PoE 1 and PoE 2) [POEDB-CI][MOBA-ES]"
   - "damage is dealt to energy shield first and reaches life only once energy shield is depleted, with bypass exceptions (PoE 1 and PoE 2) [FANDOM-ES][MOBA-ES]"
   - "chaos damage ignores energy shield in PoE 1, so a character whose only life is 1 is exposed to it unless it is immune [FANDOM-ES][FANDOM-EB][POEDB-CI]"
-  - "in PoE 2 (January 2025 guide) chaos damage removes twice as much energy shield, and poison and bleeding damage skip energy shield and hit life directly [MOBA-ES]"
+  - "in PoE 2 (January 2025 guide) chaos damage removes twice as much energy shield [game-balance-not-invariant: factor is patch-tunable, not a systemic constant], and poison and bleeding damage skip energy shield and hit life directly [MOBA-ES]"
   - "in PoE 2 (January 2025 guide) a hit must deal damage to life to inflict bleeding, so an intact buffer blocks it, and chaos immunity leaves poison with no damage to deal [MOBA-ES]"
   - "energy shield recharge starts only after a delay with no damage taken, and any new damage interrupts it and restarts the delay (PoE 1 and PoE 2) [FANDOM-ES][MOBA-ES]"
   - "recharge numbers are patch-dependent while the delay-rate-interrupt structure persists: PoE 1 halved the recharge rate in 3.5.0 and PoE 2 lowered many faster-start and recharge-rate modifiers in 0.5.0 (notes dated 2026-06-08) [FANDOM-EB][POE2-PATCH-0-5-0]"
@@ -104,7 +116,7 @@ invariants:
   - "life reductions apply before Chaos Inoculation resets life to 1, so the override is the last step of the life calculation (PoE 1) [FANDOM-CI]"
   - "reserving life is an excluded subsystem: Blood Magic makes skills reserve life, and its interaction with the keystone was patched to remove a bugged death state (PoE 1) [FANDOM-CI]"
   - "the buffer can take over a life-based scaling job: Valyrium makes stun threshold based on energy shield instead of life (PoE 1) [FANDOM-CI]"
-  - "bypass channels are not only damage types: before a PoE 2 0.5.x change the Runemastered Revered Vestments let a share of hit damage bypass energy shield while energy shield was below half, and that clause was replaced [FEXTRA-POE2-050]"
+  - "bypass channels are not only damage types: before a PoE 2 0.5.x change the Runemastered Revered Vestments let a share of hit damage bypass energy shield while energy shield was below half [game-balance-not-invariant: threshold is a patch-tunable item value, not a systemic constant], and that clause was replaced [FEXTRA-POE2-050]"
   - "recharge has two separately tuned parameters, the delay before it starts and the rate once it runs: PoE 2 0.5.0 moved many modifiers from recharge rate to faster start and lowered both [FEXTRA-POE2-050]"
   - "energy shield can be spent as a skill cost: PoE 2 0.5.x fixed skills that cost a percentage of maximum energy shield being unusable [FEXTRA-POE2-050]"
   - >
