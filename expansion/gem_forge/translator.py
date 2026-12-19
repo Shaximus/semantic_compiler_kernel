@@ -3,6 +3,22 @@
 The source wording is retained exactly as supplied by the versioned corpus. Each
 line is converted independently; unsupported clauses remain UNRESOLVED instead of
 being smoothed into a persuasive but false analogue.
+
+WARNING — GAME NUMBERS ARE NOT SYSTEMIC INVARIANTS OR INFERENCE LIMITS:
+Caps, durations, cooldowns, counts, and percentages from Path of Exile are
+game-balance inventions. They are NEVER systemic invariants and NEVER inference
+limits. Only the INTERACTION is mapped (what multiplies, adds, converts, gates,
+caps-in-principle, excludes, requires, amortizes, or stages). Every real limit
+must be measured on hardware and carry a [measured] / [reported] / [predicted]
+label.
+
+Wrong import vs right reading:
+  - Lightning Rod max count (e.g. max 10): WRONG = concurrency cap of 10;
+    RIGHT = batch-amortization interaction, cap measured on hardware [measured].
+  - Skill duration (e.g. 20 s): WRONG = KV TTL or burst timer of 20 s;
+    RIGHT = bounded state-retention interaction, window measured on workload [measured].
+  - Reservation % (e.g. 50% aura / 75% resist cap): WRONG = 50% VRAM cap or 75% ceiling;
+    RIGHT = finite-pool reservation / bounded-filter interaction, budgeted in GiB/tokens [measured].
 """
 from __future__ import annotations
 
@@ -37,8 +53,8 @@ def _additional_projectiles(line: str):
     if "additional projectile" not in line.casefold():
         return None
     converted = re.sub(
-        r"(?i)(fire|fires|has|have)?\s*(\d+)\s+additional projectiles?",
-        lambda m: f"predicts {m.group(2)} additional future Token Positions per decoding step",
+        r"(?i)(?:\b(?:fire|fires|has|have)\s+)?(?:\([^)]+\)|\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)\s+additional projectiles?",
+        "predicts N additional future Token Positions per decoding step",
         line,
     )
     converted = converted.replace("Projectiles", "Token Positions").replace("projectiles", "Token Positions")
@@ -51,7 +67,7 @@ def _less_projectile_damage(line: str):
         return None
     converted = re.sub(
         r"(?i)supported skills deal\s*(\([^)]+\)|\d+(?:\.\d+)?%)\s*less projectile damage",
-        r"Additional Token Positions have \1 less Acceptance-Weighted Effectiveness",
+        "Additional Token Positions have X% less Acceptance-Weighted Effectiveness",
         line,
     )
     return converted, ("REDUCE_PER_CANDIDATE_EFFECTIVENESS", "SCALE_WITH_DISTANCE_OR_HORIZON")
@@ -63,7 +79,7 @@ def _increased_projectile_damage(line: str):
         return None
     converted = re.sub(
         r"(?i)supported skills deal\s*(\([^)]+\)|\d+(?:\.\d+)?%)\s*increased projectile damage",
-        r"Additional Token Positions have \1 increased Acceptance-Weighted Effectiveness",
+        "Additional Token Positions have X% increased Acceptance-Weighted Effectiveness",
         line,
     )
     return converted, ("REDUCE_PER_CANDIDATE_EFFECTIVENESS",)
@@ -203,7 +219,11 @@ def _annotation(line: str):
 def _maximum_cap(line: str):
     if not re.match(r"(?i)maximum \d+", line.strip()):
         return None
-    converted = re.sub(r"(?i)^maximum (\d+)", r"Concurrency cap: \1", line.strip())
+    converted = re.sub(
+        r"(?i)^maximum (\d+)",
+        "Concurrency cap: N",
+        line.strip(),
+    )
     return converted, ("CAP_CONCURRENCY",)
 
 
@@ -394,9 +414,13 @@ def _stat_id(line: str):
     stat_id, value = match.group(1), match.group(2)
     for pattern, primitive, label in _COMPILED_STAT_ID_PATTERNS:
         if pattern.search(stat_id):
-            sign = "+" if not value.startswith("-") else ""
+            # Sign is interaction (direction); magnitude is game balance.
+            if float(value) == 0:
+                direction = "no-op"
+            else:
+                direction = "-N" if value.startswith("-") else "+N"
             return (
-                f"internal stat `{stat_id}` → {sign}{value} modifier to {label}",
+                f"internal stat `{stat_id}` → {direction} modifier to {label}",
                 (primitive,),
             )
     # Boolean mechanic flags: preserve the flag verbatim without inventing
@@ -491,6 +515,43 @@ def _inference_name(gem: PoeGem, primitives: tuple[str, ...]) -> str:
     return f"{stem} Inference Skill"
 
 
+_BACKTICK_SPAN_RE = re.compile(r"(`[^`]+`)")
+_DURATION_LITERAL_RE = re.compile(
+    r"(?i)(?:\([^)]*\d[^)]*\)|[+-]?\d+(?:\.\d+)?(?:\s*(?:to|-|–)\s*[+-]?\d+(?:\.\d+)?)?)\s*(?:seconds?|secs?|milliseconds?|ms\b)"
+)
+_GAME_NUMERIC_LITERAL_RE = re.compile(
+    r"(?:\(\s*[+-]?\d+(?:\.\d+)?(?:\s*(?:to|-|–)\s*[+-]?\d+(?:\.\d+)?)?\s*\)%?|(?<!\w)[+-]?\d+(?:\.\d+)?(?:\s*(?:-|–)\s*\d+(?:\.\d+)?)?%?)"
+)
+
+
+def _strip_game_numbers(converted: str) -> str:
+    """Remove raw PoE balance numbers from converted compute wording.
+
+    Backticked stat-id identifiers and non-mechanical annotations are preserved
+    verbatim; all other numeric literals (caps, durations, percentages, counts)
+    are replaced with symbolic placeholders (``N`` count/value, ``X%`` percentage,
+    ``T`` duration) so game numbers cannot be read as compute limits. The
+    placeholders are deliberately shorter than four characters so they add no
+    wording-evidence tokens to the forge matcher floor (``forge._content_tokens``).
+    Exact source numbers remain side by side in ``source_wording``.
+    """
+    if converted.startswith("non-mechanical annotation —"):
+        return converted
+    parts = _BACKTICK_SPAN_RE.split(converted)
+    cleaned: list[str] = []
+    for part in parts:
+        if part.startswith("`") and part.endswith("`"):
+            cleaned.append(part)
+            continue
+        part = _DURATION_LITERAL_RE.sub("T", part)
+        part = _GAME_NUMERIC_LITERAL_RE.sub(
+            lambda m: "X%" if m.group(0).endswith("%") else "N", part
+        )
+        cleaned.append(part)
+    # Collapse horizontal whitespace only; multi-line source entries keep their line breaks.
+    return re.sub(r"[^\S\n]+", " ", "".join(cleaned)).strip()
+
+
 def translate_gem(gem: PoeGem) -> GemTranslation:
     """Translate one gem while preserving exact source lines side by side."""
     source_lines = tuple(line for line in (*gem.wording, *gem.quality_wording) if line)
@@ -513,7 +574,7 @@ def translate_gem(gem: PoeGem) -> GemTranslation:
             unresolved.append(source_line)
             line_pairs.append(LineTranslation(source_line, "UNRESOLVED — requires mechanic-specific converter", 0.0, "UNRESOLVED"))
             continue
-        converted = matches[0][0]
+        converted = _strip_game_numbers(matches[0][0])
         primitives = tuple(dict.fromkeys(p for _, ps in matches for p in ps))
         status = "CONVERTED" if len(matches) == 1 else "PARTIAL"
         confidence = 0.9 if status == "CONVERTED" else 0.75
@@ -535,7 +596,7 @@ def translate_gem(gem: PoeGem) -> GemTranslation:
         unresolved_clauses=tuple(unresolved),
         notes=(
             "Source wording is retained exactly as supplied by the pinned corpus snapshot.",
-            "Numeric values are not assumed to transfer literally unless separately benchmarked.",
+            "GAME_NUMBERS_ARE_NOT_INVARIANTS: raw PoE balance numbers are stripped from converted_wording; only the interaction transfers. Measure all real limits on hardware.",
         ),
     )
 

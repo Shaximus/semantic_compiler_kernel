@@ -31,7 +31,8 @@ def test_gmp_translation_preserves_source_wording_and_builds_mtp():
     assert result.inference_name == "Multi-Token Prediction Support"
     assert result.source_wording[2] == "Supported Skills fire 4 additional Projectiles"
     assert result.line_pairs[2].source == result.source_wording[2]
-    assert "4 additional future Token Positions" in result.line_pairs[2].converted
+    assert "additional future Token Positions" in result.line_pairs[2].converted
+    assert "4 additional" not in result.line_pairs[2].converted  # PoE count must not leak into compute wording
     assert "EMIT_ADDITIONAL_CANDIDATES" in result.primitives
     assert "REDUCE_PER_CANDIDATE_EFFECTIVENESS" in result.primitives
 
