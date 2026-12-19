@@ -44,14 +44,25 @@ Write `N/A` when a primitive is genuinely absent; absence is structural data.
 
 ## Reference Domain: Path of Exile (PoE) Damage Types & Defenses
 
-*(Verify patch-specific numbers before citing.)*
+> **WARNING — GAME NUMBERS ARE NOT SYSTEMIC INVARIANTS OR INFERENCE LIMITS**
+>
+> **Caps, durations, cooldowns, counts, and percentages from Path of Exile are game-balance inventions. They are NEVER systemic invariants and NEVER inference limits.**
+> Only the **interaction** is mapped — what multiplies, adds, converts, gates, caps-in-principle, excludes, requires, amortizes, or stages. Every real inference limit MUST be measured on target hardware and carry an explicit provenance label (`[measured]`, `[reported]`, or `[predicted]`).
+>
+> | Game Balance Number | Wrong Import (FORBIDDEN) | Right Reading (Interaction-Only) |
+> |---|---|---|
+> | **Lightning Rod max count** (e.g. `max 10 rods`) | Treating `10` as a max concurrent sequence or batch cap | Map **batch amortization** (`AMORT`): one trigger/forward step chains across co-resident sequences; measure actual concurrency ceiling from resident KV pool and throughput curve on hardware (`[measured]`) |
+> | **Skill / totem duration** (e.g. `20 s` or `12 s`) | Treating `20 s` as a KV-cache TTL, lease timeout, or burst window | Map **bounded state retention**: state expires unless refreshed; measure retention windows from actual workload turn gaps and memory pressure (`[measured]`) |
+> | **Reservation / resist percentage** (e.g. `50% aura`, `75% resist cap`) | Treating `50%` as a VRAM cap or `75%` as a hard mitigation ceiling | Map **persistent pool reservation** / **bounded typed filter**: persistent allocations subtract from a finite pool and compose only within the same pool; measure exact GiB/token budgets on the target hardware ledger (`[measured]`) |
+
+*(Verify patch-specific numbers before citing — and never import them as cross-domain limits.)*
 - **Physical:** Structural force, integrity loss.
 - **Fire:** Oxidation and energy release (`ignite` = self-sustaining chain reaction over time).
 - **Cold:** Energy withdrawal (`chill` and `freeze` = rate suppression).
 - **Lightning:** Sudden high-potential discharge (`shock` = vulnerability amplifier).
 - **Chaos:** Corruption that skips the outer buffer (ES) and hits the core (life); `poison` = cumulative stacking toxin.
 - **Bleed:** Load-coupled leak (amplified damage while moving).
-- **Defense layers:** Armour, evasion, Energy Shield (ES), life, typed resists (capped at 75% base), block, leech, and regeneration.
+- **Defense layers:** Armour, evasion, Energy Shield (ES), life, typed resists (bounded by a game-balance base cap, e.g. 75% in PoE — *game balance value only, never a cross-domain ceiling*), block, leech, and regeneration.
 
 ---
 
@@ -81,7 +92,7 @@ Write `N/A` when a primitive is genuinely absent; absence is structural data.
    - *Signature:* Refillable shield regenerating only after a damage-free window; sustained pressure prevents recharge start.
    - *Examples:* PoE ES recharge, sleep/recovery, cash reserves, post-rate-limit cooldown.
 8. **TYPED FILTER WITH CAP**
-   - *Signature:* Channel-specific mitigation with a hard ceiling (e.g., PoE 75% resist cap).
+   - *Signature:* Channel-specific mitigation with a hard ceiling (e.g., PoE base resist cap — the cap-existence interaction transfers; the game percentage `75%` does NOT).
    - *Examples:* Adaptive immune specificity, firewalls, specialized statutes, armour vs. evasion filter dichotomy.
 9. **VULNERABILITY AMPLIFIER**
    - *Signature:* State that multiplies all incoming pressure/damage.

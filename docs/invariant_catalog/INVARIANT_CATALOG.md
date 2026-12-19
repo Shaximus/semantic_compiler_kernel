@@ -239,7 +239,7 @@
 | `PRED-DEE-006` | `SC-IT-DOMAIN-EXPANSION-EGO-001` | **`untested`** | `STRUCTURAL_ANALOGY` | Soul Eater O(N^2) cross-link precision collapse beyond N>100 domains without pruning. |
 | `PRED-PKM-001` | `SC-IT-POKEMON-001` | **`confirmed`** | `ISOMORPHIC_INVARIANT` | Electric->Ground 0x/2x inversion / electrical earth grounding & BGP DDoS sinkholing. |
 | `PRED-PKM-002` | `SC-IT-POKEMON-001` | **`confirmed`** | `ISOMORPHIC_INVARIANT` | Absorb-Convert & hidden Grass<-Water FEEDS / weed irrigation, beta-lactamase, adversarial ML. |
-| `PRED-PKM-003` | `SC-IT-POKEMON-001` | **`confirmed`** | `ISOMORPHIC_INVARIANT` | Toxic N/16 stacking / PoE Poison, heavy-metal bioaccumulation, compounding memory leaks. |
+| `PRED-PKM-003` | `SC-IT-POKEMON-001` | **`confirmed`** | `ISOMORPHIC_INVARIANT` | Cumulative stacking drain (Pokemon Toxic `N/16` game-balance formula / PoE Poison independent stacks — game numbers do not transfer), heavy-metal bioaccumulation, compounding memory leaks. |
 | `PRED-PKM-004` | `SC-IT-POKEMON-001` | **`confirmed`** | `ISOMORPHIC_INVARIANT` | Dual-typing 4x double weakness / correlated common-mode failure in redundant engineering. |
 | `PRED-PKM-005` | `SC-IT-POKEMON-001` | **`confirmed`** | `ISOMORPHIC_INVARIANT` | Flying > Bug > Grass trophic cascade / 1958 Four Pests ecological collapse. |
 | `PRED-PKM-006` | `SC-IT-POKEMON-001` | **`untested`** | `STRUCTURAL_ANALOGY` | Gen VI Fairy insertion -> Steel/Fairy triad shift equated quantitatively to antitrust HHI. |

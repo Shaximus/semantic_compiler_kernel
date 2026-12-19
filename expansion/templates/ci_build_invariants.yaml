@@ -1,3 +1,15 @@
+# ==============================================================================
+# WARNING — INFERENCE LIMITS COME FROM HARDWARE MEASUREMENT, NEVER GAME BALANCE
+# Path of Exile caps, durations, cooldowns, counts, and percentages are
+# game-balance inventions — NEVER systemic invariants and NEVER inference limits.
+# Only the INTERACTION transfers (multiplies, adds, converts, gates,
+# caps-in-principle, excludes, requires, amortizes, stages). Every real limit
+# is measured on hardware and labeled [measured]/[reported]/[predicted].
+# Examples:
+#   - Lightning Rod max count (e.g. 10) -> WRONG: concurrency cap 10; RIGHT: batch amortization, measure cap [measured].
+#   - Skill duration (e.g. 20 s) -> WRONG: 20 s KV TTL; RIGHT: bounded retention, measure turn gaps [measured].
+#   - Reservation % (e.g. 50% aura) -> WRONG: 50% VRAM cap; RIGHT: same/split-pool reservation, budget GiB [measured].
+# ==============================================================================
 domain: ci_build_invariants
 version: 1.0
 description: >-
@@ -75,7 +87,7 @@ invariants:
   - "shared resource pools are reserved before or during execution; reserved capacity reduces what other active capabilities can coexist [BUILD_010]"
   - "capabilities compose only when compatibility requirements (runtime, ABI, driver, version) are satisfied; a powerful component remains unusable in an incompatible environment [BUILD_009]"
   - "support modifiers increase throughput, efficiency, or resilience while consuming capacity from the same pools as the primary workload [BUILD_008]"
-  - "optimization structure (multiplicative stacking, diminishing returns, breakpoints) transfers; literal mechanics and numbers do not [STATIC_VS_DYNAMIC_GUARDRAIL]"
+  - "optimization structure (multiplicative stacking, diminishing returns, breakpoints) transfers; literal mechanics and numbers do not [STATIC_VS_DYNAMIC_GUARDRAIL][GAME_NUMBERS_ARE_NOT_INVARIANTS]"
   - "refill of shared pools depends on gaps between pressure events, not solely on peak rate; continuous chip pressure prevents recovery to maximum [regulated_reservoir pattern]"
   - "every path to a protected resource (model weights, secrets, build artifacts) is mediated; an unfiltered path is a bypass that must be closed before concentrating defense [closed_bypass pattern]"
   - "the lethal outcome (OOM kill, attestation failure, secret exposure, rollback) is a hard floor; derived thresholds and scaling must use the pre-floor basis, not the overridden value [decouple_scaling pattern]"

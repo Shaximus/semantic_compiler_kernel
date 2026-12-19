@@ -38,7 +38,7 @@ Secondary transcripts of in-game text were used (poewiki, poedb, Exiled Vault, o
 
 4. **Kitava is hunger, not failed compassion.** Kitava's Hunger I (Utula): he offers to watch the feast and eats it; Tukohama blinds him. Sin: "Kitava remembers nothing and cares for nothing but his own hunger and greed." Vilenta: a primal deity of hunger. The feast "kindness" was a lie. The source's "genuinely benevolent god of abundance and care" origin is a lore error.
 
-5. **Kitava resistance penalty is −60%, not a single −30% elemental hit.** After Act 5: −30% to elemental and chaos resistances. After Act 10: another −30% (total −60%). The "lowers future resistance" moral is an interpretation of a progression mechanic.
+5. **Kitava resistance penalty is −60%, not a single −30% elemental hit.** After Act 5: −30% to elemental and chaos resistances. After Act 10: another −30% (total −60%). *(Game-balance campaign values recorded for lore/canon accuracy only — never systemic invariants or cross-domain percentages.)* The "lowers future resistance" moral is an interpretation of a progression mechanic.
 
 6. **The Beast's design is Sin's, in his own words.** He planted its seed under Highgate, succumbed himself, and gave it no ambition, which "made it vulnerable to the ambitions of others. Queen Atziri and Doryani. Emperor Chitus and Malachai." Killing it in Act 4 (to stop Malachai) released the gods.
 

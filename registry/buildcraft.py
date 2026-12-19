@@ -3,6 +3,22 @@
 The mapping preserves composition relationships while explicitly rejecting
 material identity. It separates topology, physical slots, equipped hardware,
 software components, compatibility layers, and resource reservation.
+
+WARNING — GAME NUMBERS ARE NOT SYSTEMIC INVARIANTS OR INFERENCE LIMITS:
+Caps, durations, cooldowns, counts, and percentages from Path of Exile are
+game-balance inventions. They are NEVER systemic invariants and NEVER inference
+limits. Only the INTERACTION is mapped (what multiplies, adds, converts, gates,
+caps-in-principle, excludes, requires, amortizes, or stages). Every real limit
+must be measured on hardware and carry a [measured] / [reported] / [predicted]
+label.
+
+Wrong import vs right reading:
+  - Lightning Rod max count (e.g. max 10): WRONG = concurrency cap of 10;
+    RIGHT = batch-amortization interaction, cap measured on hardware [measured].
+  - Skill duration (e.g. 20 s): WRONG = KV TTL or burst timer of 20 s;
+    RIGHT = bounded state-retention interaction, window measured on workload [measured].
+  - Reservation % (e.g. 50% aura / 75% resist cap): WRONG = 50% VRAM cap or 75% ceiling;
+    RIGHT = finite-pool reservation / bounded-filter interaction, budgeted in GiB/tokens [measured].
 """
 
 from __future__ import annotations
@@ -44,6 +60,7 @@ class BuildcraftMapping:
                 "Classify software by deployed function, not artifact format alone.",
                 "Retain physical constraints: lanes, bandwidth, latency, thermals, drivers, power, and memory.",
                 STATIC_VS_DYNAMIC_GUARDRAIL,
+                GAME_NUMBERS_ARE_NOT_INVARIANTS,
             ],
             "scores": {
                 "structural_fit": self.confidence,
@@ -70,6 +87,16 @@ STATIC_VS_DYNAMIC_GUARDRAIL = (
     "inference stacks reconfigure per request and hardware scheduling is not. "
     "These mappings preserve optimization structure (multiplicative stacking, "
     "diminishing returns, breakpoints), not literal mechanics."
+)
+
+# Machine-checkable game-number guardrail (audit 2026-12-19): caps, durations,
+# cooldowns, counts, and percentages from Path of Exile are game-balance
+# inventions — NEVER systemic invariants and NEVER inference limits.
+GAME_NUMBERS_ARE_NOT_INVARIANTS = (
+    "Path of Exile caps, durations, cooldowns, counts, and percentages are "
+    "game-balance inventions — never systemic invariants and never inference limits. "
+    "Only the interaction transfers; every real limit must be measured on hardware "
+    "and carry a [measured], [reported], or [predicted] label."
 )
 
 

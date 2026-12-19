@@ -3,6 +3,22 @@ Gem → Inference executable translation mode (gem_decode).
 
 Decompiles a build specification written in PoE skill/support-gem language
 into an inference-architecture build sheet with executable checks.
+
+WARNING — GAME NUMBERS ARE NOT SYSTEMIC INVARIANTS OR INFERENCE LIMITS:
+Caps, durations, cooldowns, counts, and percentages from Path of Exile are
+game-balance inventions. They are NEVER systemic invariants and NEVER inference
+limits. Only the INTERACTION is mapped (what multiplies, adds, converts, gates,
+caps-in-principle, excludes, requires, amortizes, or stages). Every real limit
+must be measured on hardware and carry a [measured] / [reported] / [predicted]
+label.
+
+Wrong import vs right reading:
+  - Lightning Rod max count (e.g. max 10): WRONG = concurrency cap of 10;
+    RIGHT = batch-amortization interaction, cap measured on hardware [measured].
+  - Skill duration (e.g. 20 s): WRONG = KV TTL or burst timer of 20 s;
+    RIGHT = bounded state-retention interaction, window measured on workload [measured].
+  - Reservation % (e.g. 50% aura / 75% resist cap): WRONG = 50% VRAM cap or 75% ceiling;
+    RIGHT = finite-pool reservation / bounded-filter interaction, budgeted in GiB/tokens [measured].
 """
 from __future__ import annotations
 

@@ -1,5 +1,16 @@
 # Single-buffer defense: the Path of Exile Chaos Inoculation invariant
 
+> **WARNING — GAME NUMBERS ARE NOT SYSTEMIC INVARIANTS OR INFERENCE LIMITS**
+>
+> **Caps, durations, cooldowns, counts, and percentages from Path of Exile are game-balance inventions. They are NEVER systemic invariants and NEVER inference limits.**
+> Only the **interaction** is mapped — what multiplies, adds, converts, gates, caps-in-principle, excludes, requires, amortizes, or stages. Every real inference limit MUST be measured on target hardware and carry an explicit provenance label (`[measured]`, `[reported]`, or `[predicted]`).
+>
+> | Game Balance Number | Wrong Import (FORBIDDEN) | Right Reading (Interaction-Only) |
+> |---|---|---|
+> | **Lightning Rod max count** (e.g. `max 10 rods`) | Treating `10` as a max concurrent sequence or batch cap | Map **batch amortization** (`AMORT`): one trigger/forward step chains across co-resident sequences; measure actual concurrency ceiling from resident KV pool and throughput curve on hardware (`[measured]`) |
+> | **Skill / totem duration** (e.g. `20 s` or `12 s`) | Treating `20 s` as a KV-cache TTL, lease timeout, or burst window | Map **bounded state retention**: state expires unless refreshed; measure retention windows from actual workload turn gaps and memory pressure (`[measured]`) |
+> | **Reservation / resist percentage** (e.g. `50% aura`, `75% resist cap`) | Treating `50%` as a VRAM cap or `75%` as a hard mitigation ceiling | Map **persistent pool reservation** / **bounded typed filter**: persistent allocations subtract from a finite pool and compose only within the same pool; measure exact GiB/token budgets on the target hardware ledger (`[measured]`) |
+
 Added 2026-11-06 as one domain template in `expansion/templates/`, and expanded the same day
 in a second pass (see "Changelog" at the end):
 
@@ -65,7 +76,7 @@ template follows the same rule from the other side.
   The invariant that mentions numbers is worded as "numbers are patch-dependent while the
   structure persists".
 * **PoE 1 and PoE 2 differ in the bypass channel.** PoE 1: chaos damage ignores the buffer.
-  PoE 2 (January 2025 guide): chaos damage removes twice as much buffer, and poison and
+  PoE 2 (January 2025 guide): chaos damage removes twice as much buffer *(game-balance multiplier, patch-tunable — not a systemic invariant)*, and poison and
   bleeding skip the buffer. The invariants say which version each claim was sourced for. A
   consumer should not read a PoE 1 invariant as a PoE 2 rule or the reverse.
 
@@ -135,7 +146,7 @@ Patch-dependent:     delay, rate, k(τ), E_max
    PoE 2 0.5.0 note calls the leak a fix, so the designers treat it as a defect.
 7. **Immunity closes a channel, not every channel** (`conditional_bypass_clause`). The
    pre-0.5.x Runemastered Revered Vestments clause shows that an item can open a bypass that
-   has nothing to do with damage type. Because it switched on only below half buffer, it
+   has nothing to do with damage type. Because it switched on only below half buffer *(game-balance item threshold, patch-tunable — not a systemic constant)*, it
    opened exactly when the margin was smallest. In the model, a hit the remaining buffer
    would absorb kills through the clause, and Safety 1 fails for CI under both rule sets once
    the clause is equipped. Safety 1 is therefore a property of the whole equipment set, not
