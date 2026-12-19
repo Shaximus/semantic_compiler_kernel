@@ -297,7 +297,7 @@ INVARIANT_CLASS_SIGNATURES: dict[InvariantClass, dict[str, Any]] = {
         "required_primitives": ("CHANNEL_TYPE", "FILTER_MITIGATION", "CAPACITY_CAP"),
         "supporting_primitives": ("COUNTERPLAY", "FAILURE_MODE"),
         "cues": (
-            "75%", "resist cap", "hard ceiling", "channel-specific", "typed resist",
+            "resistance cap", "mitigation ceiling", "resist cap", "hard ceiling", "channel-specific", "typed resist",
             "penetration", "armour", "evasion", "firewall", "adaptive immune",
             "mitigation cap", "typed filter",
         ),

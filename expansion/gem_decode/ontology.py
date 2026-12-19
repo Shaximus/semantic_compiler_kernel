@@ -20,6 +20,22 @@ The tables reuse the frozen registry's BUILD_001–018 mappings by reference
 RESEARCH_BRIEF.md (taxonomy + canonical anchors), COGNITIVE_COSPRI_001.md,
 AURA_STACK_ARCHITECTURE.md, ANOINTMENTS_AND_OILS.md, FLASK_ONTOLOGY.md,
 MISSING_SUPPORT_GEMS.md (the poe_buildcraft corpus, 2026-07-23).
+
+WARNING — GAME NUMBERS ARE NOT SYSTEMIC INVARIANTS OR INFERENCE LIMITS:
+Caps, durations, cooldowns, counts, and percentages from Path of Exile are
+game-balance inventions. They are NEVER systemic invariants and NEVER inference
+limits. Only the INTERACTION is mapped (what multiplies, adds, converts, gates,
+caps-in-principle, excludes, requires, amortizes, or stages). Every real limit
+must be measured on hardware and carry a [measured] / [reported] / [predicted]
+label.
+
+Wrong import vs right reading:
+  - Lightning Rod max count (e.g. max 10): WRONG = concurrency cap of 10;
+    RIGHT = batch-amortization interaction, cap measured on hardware [measured].
+  - Skill duration (e.g. 20 s): WRONG = KV TTL or burst timer of 20 s;
+    RIGHT = bounded state-retention interaction, window measured on workload [measured].
+  - Reservation % (e.g. 50% aura / 75% resist cap): WRONG = 50% VRAM cap or 75% ceiling;
+    RIGHT = finite-pool reservation / bounded-filter interaction, budgeted in GiB/tokens [measured].
 """
 
 from __future__ import annotations
@@ -448,7 +464,7 @@ _ENTRIES: tuple[ComponentEntry, ...] = (
     # ------------------------------------------------------------------
     ComponentEntry(
         "Dying Sun", "Flask",
-        "auxiliary compute fan-out: +2 full speculative trajectories converging on one verifier",
+        "auxiliary compute fan-out: additional speculative trajectories converging on one verifier (width bounded by measured hardware capacity, not PoE projectile count)",
         aliases=("dying sun",),
         note=(
             "breakpoint: effective fan-out = MIN(draft, verifier, network, scheduler, "
