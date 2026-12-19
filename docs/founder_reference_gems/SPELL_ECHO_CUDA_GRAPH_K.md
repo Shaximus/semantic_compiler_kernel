@@ -19,8 +19,8 @@ FRG_GMP_WIDTH_MARGINAL_YIELD (K is a shape).
 
 ## Pair with GMP / MTP
 
-GMP changes projectile count. CUDA graphs do not resize. Replaying a K=6
-graph at K=10 is Spell Echo of the wrong skill — the extra projectiles never
+Changing speculative width changes execution tensor shape (`K=6` `[measured]` 27B production width vs `K=10` `[synthetic-falsifier]` — hardware speculative widths, NOT PoE GMP projectile counts). CUDA graphs do not resize. Replaying a K=6
+graph at K=10 is Spell Echo of the wrong skill — the extra candidate slots never
 entered the capture. Recapture is the legal compose.
 
 ## Residual

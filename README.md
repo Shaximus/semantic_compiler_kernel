@@ -132,6 +132,18 @@ V5.0.0 incorporates the V4.1.0 source line, subsequent SC-TOL-001 and SC-SOV-TRA
 - **Domain Elevator (`expansion.elevator`):** Average-case O(1) warm direct template lookup, posting-based search, content-addressed `SemanticTicket` compression/rehydration (`park()` / `retrieve()`) and cross-domain translation (`rotate_to()`). The full source inventory has 48 templates, 69 manifest-listed entries and 14 seed classes. Query processing, scoring, refresh and I/O add costs; verify actual loaded slots.
 - **Compiled Entries (`calibration_output/compiled_entries/`):** Structured JSONL records indexed by a SHA-256 manifest (**69 entries — 12 GOLD + 57 SILVER;** 41 earlier post-V4 additions, Ashborn and RADPATH are SILVER; Yuta retains its author-declared GOLD 0.89. All are listed in `docs/invariant_catalog/DOMAIN_LEDGER.md`. **V4.0.0 set:** `SC-DIVINE-RLHF-001`, `SC-NEURO-SLEEPER-001`, `SC-TIG-001`, `SC-CT-001` v1.1.0, `SC-DOMAIN-EXPANSION-001`, `SC-SB-001`, `SC-HS-001` v1.1.0, `SC-IT-OCTO-RNA-EDIT-001`, `SC-OMNI-001` v2.0.0, `SC-DU-001`, `SC-CP-001`, `SC-MIRROR-001`, `SC-LU-SAO-LINEUP-001`, `SC-LU-SAO-KIRITO-001`, `SC-LU-SAO-ASUNA-001`, `SC-LU-SAO-YUI-001`, `SC-LU-SAO-SUGOU-001`, `SC-LU-SAO-ALICE-001`, `SC-LU-SAO-EUGEO-001`, `SC-LU-SAO-CARDINAL-001`, `SC-LU-FRIEZA-001`, `SC-LU-VEGETA-001` rev 1.2.0, `SC-LU-GOKU-001`, `SC-LU-CELL-001`, and `SC-LU-TRUNKS-001`).
 - **Sovereign Bilateral Authentication Exchange (`SC-SOV-TRADE-001`):** SILVER reference package in `sov_trade/`, signed assertions, bounded delegation, challenge-bound receipts, hash-chained ledgers and dispute handling. No external security audit or production certification; R-16 remains unmet. See [specification](docs/SC-SOV-TRADE-001_SOVEREIGN_BILATERAL_AUTH_EXCHANGE.md).
+
+> **WARNING — GAME NUMBERS ARE NOT SYSTEMIC INVARIANTS OR INFERENCE LIMITS**
+>
+> **Caps, durations, cooldowns, counts, and percentages from Path of Exile are game-balance inventions. They are NEVER systemic invariants and NEVER inference limits.**
+> Only the **interaction** is mapped — what multiplies, adds, converts, gates, caps-in-principle, excludes, requires, amortizes, or stages. Every real inference limit MUST be measured on target hardware and carry an explicit provenance label (`[measured]`, `[reported]`, or `[predicted]`).
+>
+> | Game Balance Number | Wrong Import (FORBIDDEN) | Right Reading (Interaction-Only) |
+> |---|---|---|
+> | **Lightning Rod max count** (e.g. `max 10 rods`) | Treating `10` as a max concurrent sequence or batch cap | Map **batch amortization** (`AMORT`): one trigger/forward step chains across co-resident sequences; measure actual concurrency ceiling from resident KV pool and throughput curve on hardware (`[measured]`) |
+> | **Skill / totem duration** (e.g. `20 s` or `12 s`) | Treating `20 s` as a KV-cache TTL, lease timeout, or burst window | Map **bounded state retention**: state expires unless refreshed; measure retention windows from actual workload turn gaps and memory pressure (`[measured]`) |
+> | **Reservation / resist percentage** (e.g. `50% aura`, `75% resist cap`) | Treating `50%` as a VRAM cap or `75%` as a hard mitigation ceiling | Map **persistent pool reservation** / **bounded typed filter**: persistent allocations subtract from a finite pool and compose only within the same pool; measure exact GiB/token budgets on the target hardware ledger (`[measured]`) |
+
 - **Gem Decode & Gem Forge (`expansion.gem_decode`, `expansion.gem_forge`):** Deterministic Path of Exile skill/support-gem translation into inference-architecture build sheets and multi-gem synthesis over a pinned RePoE corpus.
 - **Buildcraft Ontology (`registry` + `translation`):** `BUILD_001`–`BUILD_018` structural compute mappings resolved by a two-layer relation-aware structural + trigger-recall resolver.
 - **Manifest Chain:** `V2.1.3` → `V2.2.0-RC1` → `V2.3.0` → `V3.0.0` → `V3.1.1` → `V3.5.0` → `V3.5.1` → `V3.5.2` → `V3.8.0` → `V4.0.0` → `V4.1.0` → `V5.0.0` → **`V5.1.0`**
@@ -239,6 +251,17 @@ Prior chain: Dimensional Ladder (2026-01-24) → Divine Intervention as cross-la
 ---
 
 ## PoE Chaos Inoculation Domain
+
+> **WARNING — GAME NUMBERS ARE NOT SYSTEMIC INVARIANTS OR INFERENCE LIMITS**
+>
+> **Caps, durations, cooldowns, counts, and percentages from Path of Exile are game-balance inventions. They are NEVER systemic invariants and NEVER inference limits.**
+> Only the **interaction** is mapped — what multiplies, adds, converts, gates, caps-in-principle, excludes, requires, amortizes, or stages. Every real inference limit MUST be measured on target hardware and carry an explicit provenance label (`[measured]`, `[reported]`, or `[predicted]`).
+>
+> | Game Balance Number | Wrong Import (FORBIDDEN) | Right Reading (Interaction-Only) |
+> |---|---|---|
+> | **Lightning Rod max count** (e.g. `max 10 rods`) | Treating `10` as a max concurrent sequence or batch cap | Map **batch amortization** (`AMORT`): one trigger/forward step chains across co-resident sequences; measure actual concurrency ceiling from resident KV pool and throughput curve on hardware (`[measured]`) |
+> | **Skill / totem duration** (e.g. `20 s` or `12 s`) | Treating `20 s` as a KV-cache TTL, lease timeout, or burst window | Map **bounded state retention**: state expires unless refreshed; measure retention windows from actual workload turn gaps and memory pressure (`[measured]`) |
+> | **Reservation / resist percentage** (e.g. `50% aura`, `75% resist cap`) | Treating `50%` as a VRAM cap or `75%` as a hard mitigation ceiling | Map **persistent pool reservation** / **bounded typed filter**: persistent allocations subtract from a finite pool and compose only within the same pool; measure exact GiB/token budgets on the target hardware ledger (`[measured]`) |
 
 Single-buffer defense structure represented from Path of Exile (PoE 1 and PoE 2) in the version-scoped source note. These are model invariants, not current patch advice or medical evidence:
 

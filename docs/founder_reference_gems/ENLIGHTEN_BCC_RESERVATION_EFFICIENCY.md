@@ -47,7 +47,7 @@ Invariant:
 fraction_of_original = 1 / compression_ratio
 ```
 
-For 5.96x compression:
+For `5.96x` compression (`[CLAIMED-pending-receipt]` per `expansion/gem_decode/rig_map.py:196` — NOT a PoE Enlighten gem value and NOT yet independently measured on vLLM):
 
 ```text
 1 / 5.96 = 0.1677852349
@@ -56,7 +56,7 @@ For 5.96x compression:
 
 ## Dragonfly modifier distinction
 
-A prose label such as `50% increased efficiency` is non-canonical until converted into an operation.
+A prose label such as `50% increased efficiency` *(illustrative arithmetic example only — neither a PoE gem balance value nor a measured hardware parameter)* is non-canonical until converted into an operation.
 
 ### Case A — efficiency divisor
 
